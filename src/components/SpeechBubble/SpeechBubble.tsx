@@ -1,10 +1,14 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { sanitizeNonNegative } from '../../utils/validation';
 import {
-    buildNormalBubblePath,
+    buildNormalBubbleParts,
     buildShoutBubblePath,
     buildThoughtBubble,
+    computeClosedLoopDash,
+    computePhaseLockedDash,
     type BubbleTailPosition,
+    type NormalBubbleParts,
+    type ThoughtDot,
 } from './bubblePaths';
 import styles from './SpeechBubble.module.css';
 
@@ -17,10 +21,10 @@ export interface SpeechBubbleProps {
     children: React.ReactNode;
     /**
      * Visual style of the manga balloon.
-     * - `'normal'`: classic oval speech balloon with a seamlessly fused curved tail
+     * - `'normal'`: classic oval speech balloon with a seamlessly fused crescent tail
      * - `'shout'`: sharp concave spiky explosion balloon ("uni-flash" manga shout)
-     * - `'thought'`: circular-arc cloud balloon with curved trailing thought bubbles
-     * - `'whisper'`: continuous dashed-ink balloon with soft shadow
+     * - `'thought'`: circular-arc cloud balloon with cleanly spaced trailing thought bubbles
+     * - `'whisper'`: phase-locked dashed-ink balloon whose tail stays anchored to the outline
      * - `'narration'`: double-bordered rectangular narration / monologue box
      * @default 'normal'
      */
@@ -59,7 +63,12 @@ export interface SpeechBubbleProps {
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 // Generous bleed margin around the measured box so spikes, tails, and thought dots never clip
-const SVG_BLEED = 44;
+export const SPEECH_BUBBLE_SVG_BLEED = 68;
+
+type BubbleGeometry =
+    | { kind: 'normal' | 'whisper'; parts: NormalBubbleParts; dots: ThoughtDot[] }
+    | { kind: 'shout'; path: string; dots: ThoughtDot[] }
+    | { kind: 'thought'; path: string; dots: ThoughtDot[] };
 
 export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
     children,
@@ -101,19 +110,26 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
         return () => observer.disconnect();
     }, [variant, writingMode, children]);
 
-    const geometry = useMemo(() => {
+    const geometry = useMemo<BubbleGeometry | null>(() => {
         if (variant === 'narration') return null;
         if (variant === 'shout') {
             return {
+                kind: 'shout',
                 path: buildShoutBubblePath(box.width, box.height),
                 dots: [],
             };
         }
         if (variant === 'thought') {
-            return buildThoughtBubble(box.width, box.height, tailPosition);
+            const thought = buildThoughtBubble(box.width, box.height, tailPosition);
+            return {
+                kind: 'thought',
+                path: thought.path,
+                dots: thought.dots,
+            };
         }
         return {
-            path: buildNormalBubblePath(box.width, box.height, tailPosition, 20),
+            kind: variant,
+            parts: buildNormalBubbleParts(box.width, box.height, tailPosition, 20),
             dots: [],
         };
     }, [variant, box.width, box.height, tailPosition]);
@@ -146,8 +162,12 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
             : {}),
     };
 
-    const shadowOffset = isWhisper ? 3 : 4;
-    const shadowFill = isWhisper ? 'rgba(17, 17, 17, 0.16)' : borderColor;
+    const activeStrokeWidth = isWhisper ? Math.max(1.8, safeBorderWidth * 0.82) : safeBorderWidth;
+    const shadowOffset = isWhisper ? 2.5 : 3;
+    const dotShadowOffset = 1.8;
+    const shadowFill = isWhisper ? 'rgba(17, 17, 17, 0.14)' : borderColor;
+    const mainPathD =
+        geometry === null ? '' : 'parts' in geometry ? geometry.parts.fillPath : geometry.path;
 
     return (
         <div
@@ -163,42 +183,116 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
                         aria-hidden="true"
                         className={styles.svgLayer}
                         style={{
-                            top: -SVG_BLEED,
-                            left: -SVG_BLEED,
-                            width: box.width + SVG_BLEED * 2,
-                            height: box.height + SVG_BLEED * 2,
+                            top: -SPEECH_BUBBLE_SVG_BLEED,
+                            left: -SPEECH_BUBBLE_SVG_BLEED,
+                            width: box.width + SPEECH_BUBBLE_SVG_BLEED * 2,
+                            height: box.height + SPEECH_BUBBLE_SVG_BLEED * 2,
                         }}
-                        viewBox={`${-SVG_BLEED} ${-SVG_BLEED} ${box.width + SVG_BLEED * 2} ${box.height + SVG_BLEED * 2}`}
+                        viewBox={`${-SPEECH_BUBBLE_SVG_BLEED} ${-SPEECH_BUBBLE_SVG_BLEED} ${box.width + SPEECH_BUBBLE_SVG_BLEED * 2} ${box.height + SPEECH_BUBBLE_SVG_BLEED * 2}`}
                     >
-                        {/* Unified hard manga offset shadow (body + fused tail as one crisp contour) */}
+                        {/* Unified hard manga offset shadow matching exact outer stroke contour */}
                         {shadow && (
-                            <g transform={`translate(${shadowOffset}, ${shadowOffset})`}>
-                                <path d={geometry.path} fill={shadowFill} />
-                                {geometry.dots.map((dot, idx) => (
-                                    <circle
-                                        key={`shadow-dot-${idx}`}
-                                        cx={dot.cx}
-                                        cy={dot.cy}
-                                        r={dot.r}
+                            <>
+                                <g transform={`translate(${shadowOffset}, ${shadowOffset})`}>
+                                    <path
+                                        d={mainPathD}
                                         fill={shadowFill}
+                                        stroke={shadowFill}
+                                        strokeWidth={isWhisper ? 0 : activeStrokeWidth}
+                                        strokeLinejoin={variant === 'shout' ? 'miter' : 'round'}
+                                        strokeMiterlimit={20}
                                     />
-                                ))}
-                            </g>
+                                </g>
+                                {geometry.dots.length > 0 && (
+                                    <g
+                                        transform={`translate(${dotShadowOffset}, ${dotShadowOffset})`}
+                                    >
+                                        {geometry.dots.map((dot, idx) => (
+                                            <circle
+                                                key={`shadow-dot-${idx}`}
+                                                cx={dot.cx}
+                                                cy={dot.cy}
+                                                r={dot.r + Math.max(1, (safeBorderWidth - 0.5) / 2)}
+                                                fill={shadowFill}
+                                            />
+                                        ))}
+                                    </g>
+                                )}
+                            </>
                         )}
 
                         {/* Main inked balloon */}
-                        <path
-                            d={geometry.path}
-                            fill={backgroundColor}
-                            stroke={borderColor}
-                            strokeWidth={safeBorderWidth}
-                            strokeLinejoin={variant === 'shout' ? 'miter' : 'round'}
-                            strokeMiterlimit={6}
-                            strokeLinecap="round"
-                            strokeDasharray={isWhisper ? '6 4' : undefined}
-                        />
+                        {geometry.kind === 'whisper' ? (
+                            <>
+                                <path d={geometry.parts.fillPath} fill={backgroundColor} />
+                                <path
+                                    d={geometry.parts.bodyArcPath}
+                                    fill="none"
+                                    stroke={borderColor}
+                                    strokeWidth={activeStrokeWidth}
+                                    strokeLinecap="round"
+                                    pathLength={geometry.parts.bodyArcLength}
+                                    strokeDasharray={
+                                        geometry.parts.tailLeg1Path
+                                            ? computePhaseLockedDash(
+                                                  geometry.parts.bodyArcLength,
+                                                  7,
+                                                  4.5,
+                                                  6,
+                                              )
+                                            : computeClosedLoopDash(
+                                                  geometry.parts.bodyArcLength,
+                                                  7,
+                                                  4.5,
+                                              )
+                                    }
+                                />
+                                {geometry.parts.tailLeg1Path && geometry.parts.tailLeg2Path && (
+                                    <>
+                                        <path
+                                            d={geometry.parts.tailLeg1Path}
+                                            fill="none"
+                                            stroke={borderColor}
+                                            strokeWidth={activeStrokeWidth}
+                                            strokeLinecap="round"
+                                            pathLength={geometry.parts.tailLeg1Length}
+                                            strokeDasharray={computePhaseLockedDash(
+                                                geometry.parts.tailLeg1Length,
+                                                7.5,
+                                                4.5,
+                                                2,
+                                            )}
+                                        />
+                                        <path
+                                            d={geometry.parts.tailLeg2Path}
+                                            fill="none"
+                                            stroke={borderColor}
+                                            strokeWidth={activeStrokeWidth}
+                                            strokeLinecap="round"
+                                            pathLength={geometry.parts.tailLeg2Length}
+                                            strokeDasharray={computePhaseLockedDash(
+                                                geometry.parts.tailLeg2Length,
+                                                7.5,
+                                                4.5,
+                                                2,
+                                            )}
+                                        />
+                                    </>
+                                )}
+                            </>
+                        ) : (
+                            <path
+                                d={mainPathD}
+                                fill={backgroundColor}
+                                stroke={borderColor}
+                                strokeWidth={activeStrokeWidth}
+                                strokeLinejoin={variant === 'shout' ? 'miter' : 'round'}
+                                strokeMiterlimit={20}
+                                strokeLinecap="round"
+                            />
+                        )}
 
-                        {/* Thought trail bubbles with crisp ink outline & top highlight */}
+                        {/* Thought trail bubbles with crisp ink outline */}
                         {geometry.dots.map((dot, idx) => (
                             <circle
                                 key={`dot-${idx}`}

@@ -271,8 +271,8 @@ const InteractiveMangaPageComponent = () => {
                                             display: 'flex',
                                             flexDirection: 'column',
                                             alignItems: 'center',
-                                            paddingTop: 12,
-                                            gap: 14,
+                                            paddingTop: 10,
+                                            gap: 18,
                                         }}
                                     >
                                         <SpeechBubble
@@ -362,7 +362,7 @@ const InteractiveMangaPageComponent = () => {
                                         <SpeechBubble
                                             variant="normal"
                                             tailPosition="left"
-                                            style={{ fontSize: '0.98rem' }}
+                                            style={{ fontSize: '0.98rem', marginLeft: 12 }}
                                         >
                                             いくぞ!!
                                         </SpeechBubble>

@@ -77,9 +77,52 @@ export const ShoutExplosion: Story = {
 export const ThoughtCloud: Story = {
     args: {
         variant: 'thought',
-        tailPosition: 'bottom-right',
+        tailPosition: 'bottom-left',
         children: '（これはまずいかも…）',
     },
+};
+
+export const WhisperDialogue: Story = {
+    args: {
+        variant: 'whisper',
+        tailPosition: 'bottom-right',
+        children: 'ヒソヒソ…ここだけの話だよ',
+    },
+};
+
+export const TailDirections: Story = {
+    args: { children: '' },
+    render: () => (
+        <div
+            style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                gap: 56,
+                padding: 48,
+                alignItems: 'center',
+                justifyItems: 'center',
+            }}
+        >
+            <SpeechBubble variant="normal" tailPosition="bottom-left">
+                左下しっぽ
+            </SpeechBubble>
+            <SpeechBubble variant="normal" tailPosition="bottom-right">
+                右下しっぽ
+            </SpeechBubble>
+            <SpeechBubble variant="normal" tailPosition="left">
+                左しっぽ
+            </SpeechBubble>
+            <SpeechBubble variant="normal" tailPosition="right">
+                右しっぽ
+            </SpeechBubble>
+            <SpeechBubble variant="normal" tailPosition="top-left">
+                左上しっぽ
+            </SpeechBubble>
+            <SpeechBubble variant="normal" tailPosition="top-right">
+                右上しっぽ
+            </SpeechBubble>
+        </div>
+    ),
 };
 
 export const VerticalMangaLine: Story = {

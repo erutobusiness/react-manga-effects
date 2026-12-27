@@ -2,6 +2,15 @@
 
 All notable changes to `react-manga-effects` are documented in this file.
 
+## [0.6.1] - 2026-12-27
+
+### Fixed
+- **`SpeechBubble` (`normal`)**: fixed tail tangent/pull direction and matched drop-shadow stroke geometry so tails curve smoothly outward toward the speaker on all 6 attachment sides (`bottom-left`, `bottom-right`, `top-left`, `top-right`, `left`, `right`) with zero outline step or shadow misalignment.
+- **`SpeechBubble` (`shout`)**: switched spike valley placement to true arc-length sampling around the ellipse with outward-normal tips and `strokeMiterlimit={20}` so every spike stays razor-sharp with zero flat/trapezoid bevel fallbacks across all aspect ratios.
+- **`SpeechBubble` (`thought`)**: aligned cloud puff anchors by even arc-length half-pitch spacing so left/right cloud ends stay lushly rounded, and re-anchored the 3 trailing thought bubbles cleanly outside the cloud contour curving diagonally outward with crisp shadow-safe spacing.
+- **`SpeechBubble` (`whisper`)**: switched dashed outlines to SVG `pathLength` phase-locked sub-paths (`computePhaseLockedDash`) so dashed strokes always terminate cleanly on solid ink dashes at both tail roots and the tail tip—eliminating floating/detached tails.
+- Added automated geometric invariant tests (`bubblePaths.test.ts`) verifying tail direction symmetry, minimum spike tip angles, thought-dot clearance, SVG bleed containment, and phase-locked dash math.
+
 ## [0.6.0] - 2026-12-27
 
 ### Changed (Visual & Craft Redesign)

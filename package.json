@@ -1,6 +1,6 @@
 {
   "name": "react-manga-effects",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Lightweight React components and hooks for manga and anime visual effects: speed lines, speech bubbles, transitions, manpu emotion marks, onomatopoeia, screen tones, and comic panels",
   "keywords": [
     "react",

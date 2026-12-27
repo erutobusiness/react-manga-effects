@@ -1,0 +1,242 @@
+/* Shared transition container */
+.stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* 1. HalftoneWipe */
+.halftoneOverlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.halftoneDot {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition-property: transform;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.halftoneOpen .halftoneDot {
+    transform: scale(0);
+}
+
+.halftoneClosed .halftoneDot {
+    transform: scale(1.65);
+}
+
+/* 2. FlashFade */
+.flashLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    will-change: opacity;
+}
+
+.flashRising {
+    opacity: 1;
+    transition: opacity var(--flash-rise, 180ms) ease-in;
+}
+
+.flashFading {
+    opacity: 0;
+    transition: opacity var(--flash-fall, 420ms) ease-out;
+}
+
+/* 3. SlashCut */
+.slashOverlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.slashHalfTop,
+.slashHalfBottom {
+    position: absolute;
+    inset: 0;
+    transition: transform var(--slash-duration, 650ms) cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+}
+
+.slashHalfTop {
+    clip-path: polygon(0 0, 100% 0, 100% var(--slash-right, 40%), 0 var(--slash-left, 60%));
+}
+
+.slashHalfBottom {
+    clip-path: polygon(0 var(--slash-left, 60%), 100% var(--slash-right, 40%), 100% 100%, 0 100%);
+}
+
+.slashOpen .slashHalfTop {
+    transform: translate3d(18%, -105%, 0);
+}
+
+.slashOpen .slashHalfBottom {
+    transform: translate3d(-18%, 105%, 0);
+}
+
+.slashClosed .slashHalfTop,
+.slashClosed .slashHalfBottom {
+    transform: translate3d(0, 0, 0);
+}
+
+.slashBlade {
+    position: absolute;
+    left: -15%;
+    top: 50%;
+    width: 130%;
+    height: 6px;
+    transform-origin: center;
+    opacity: 0;
+    box-shadow: 0 0 18px currentColor, 0 0 6px currentColor;
+}
+
+.slashBladeFlash {
+    animation: slash-flash var(--slash-duration, 650ms) ease-out both;
+}
+
+@keyframes slash-flash {
+    0% {
+        opacity: 0;
+        transform: translateY(-50%) rotate(var(--slash-angle, -12deg)) scaleX(0);
+    }
+    18% {
+        opacity: 1;
+        transform: translateY(-50%) rotate(var(--slash-angle, -12deg)) scaleX(1);
+    }
+    55% {
+        opacity: 0.7;
+        transform: translateY(-50%) rotate(var(--slash-angle, -12deg)) scaleX(1.05);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50%) rotate(var(--slash-angle, -12deg)) scaleX(1.1);
+    }
+}
+
+/* 4. PanelSlide */
+.panelSlideOuter {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.panelSlideInner {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border-style: solid;
+    transition: transform var(--slide-duration, 450ms) cubic-bezier(0.22, 1, 0.36, 1),
+        opacity var(--slide-duration, 450ms) ease-out;
+    will-change: transform, opacity;
+}
+
+.slideOpen {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+}
+
+.slideClosedLeft {
+    transform: translate3d(-105%, 0, 0);
+    opacity: 0.4;
+}
+
+.slideClosedRight {
+    transform: translate3d(105%, 0, 0);
+    opacity: 0.4;
+}
+
+.slideClosedUp {
+    transform: translate3d(0, -105%, 0);
+    opacity: 0.4;
+}
+
+.slideClosedDown {
+    transform: translate3d(0, 105%, 0);
+    opacity: 0.4;
+}
+
+/* 5. PageTurn */
+.pageStage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1400px;
+}
+
+.pageCard {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform var(--page-duration, 700ms) cubic-bezier(0.45, 0.05, 0.25, 1);
+    will-change: transform;
+}
+
+.pageFace {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.pageBack {
+    transform: rotateY(180deg);
+}
+
+.pageTurnLtr {
+    transform-origin: center center;
+}
+
+.pageTurnRtl {
+    transform-origin: center center;
+}
+
+.pageFlippedLtr {
+    transform: rotateY(-180deg);
+}
+
+.pageFlippedRtl {
+    transform: rotateY(180deg);
+}
+
+.pageFoldShadow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.14) 0%,
+        rgba(255, 255, 255, 0.08) 12%,
+        transparent 35%,
+        transparent 65%,
+        rgba(0, 0, 0, 0.08) 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .halftoneDot,
+    .flashRising,
+    .flashFading,
+    .slashHalfTop,
+    .slashHalfBottom,
+    .panelSlideInner,
+    .pageCard {
+        transition-duration: 0.01ms !important;
+    }
+
+    .slashBladeFlash {
+        animation: none !important;
+    }
+}

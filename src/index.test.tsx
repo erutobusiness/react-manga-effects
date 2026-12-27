@@ -27,7 +27,7 @@ const MARKS = [
 afterEach(cleanup);
 
 describe('published exports', () => {
-    it('exports every documented component', () => {
+    it('exports every documented component and hook', () => {
         for (const name of [
             ...MARKS,
             'SpeedLines',
@@ -36,6 +36,16 @@ describe('published exports', () => {
             'IrisWipe',
             'ScreenShake',
             'Onomatopoeia',
+            'ScreenTone',
+            'PanelLayout',
+            'MangaPanel',
+            'HalftoneWipe',
+            'FlashFade',
+            'SlashCut',
+            'PanelSlide',
+            'PageTurn',
+            'useMangaShake',
+            'useSquashAndStretch',
         ]) {
             expect(api, `${name} is missing from the package entry point`).toHaveProperty(name);
         }

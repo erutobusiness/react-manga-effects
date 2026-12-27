@@ -1,20 +1,24 @@
 {
   "name": "react-manga-effects",
-  "version": "0.1.8",
-  "description": "Lightweight React components for manga/anime-style visual effects - iris wipes and speed lines",
+  "version": "0.2.0",
+  "description": "Lightweight React components for manga and anime visual effects: speed lines, transitions, manpu emotion marks, onomatopoeia, screen tones, and comic panels",
   "keywords": [
     "react",
     "manga",
     "anime",
+    "comic",
     "effects",
     "iris-wipe",
     "speed-lines",
     "focus-lines",
+    "manpu",
+    "onomatopoeia",
+    "screentone",
     "transition",
     "animation",
     "typescript"
   ],
-  "homepage": "https://github.com/erutobusiness/react-manga-effects#readme",
+  "homepage": "https://erutobusiness.github.io/react-manga-effects/",
   "bugs": {
     "url": "https://github.com/erutobusiness/react-manga-effects/issues"
   },
@@ -42,7 +46,8 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./style.css": "./dist/style.css"
+    "./style.css": "./dist/style.css",
+    "./dist/style.css": "./dist/style.css"
   },
   "publishConfig": {
     "access": "public",
@@ -64,6 +69,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@storybook/addon-docs": "^10.6.11",
     "@storybook/react": "^10.5.7",
     "@storybook/react-vite": "^10.5.7",
     "@testing-library/jest-dom": "^7.0.1",

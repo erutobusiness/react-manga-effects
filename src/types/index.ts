@@ -1,8 +1,5 @@
 import React from 'react';
 
-// Re-export existing types
-export type { PlaceholderProps } from '../components/Placeholder/Placeholder';
-
 /**
  * Represents a 2D point with coordinates.
  */

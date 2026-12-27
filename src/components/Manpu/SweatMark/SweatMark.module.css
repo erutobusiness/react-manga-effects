@@ -1,12 +1,6 @@
-.container {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    transform-origin: center top;
-}
-
 /* Animations */
 .animate-drop {
+    transform-origin: center top;
     animation: drop 1.5s ease-in-out infinite;
 }
 

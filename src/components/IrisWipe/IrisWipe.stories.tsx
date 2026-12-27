@@ -117,22 +117,38 @@ const InteractiveWrapper = ({
                             display: 'flex',
                             justifyContent: 'center',
                             alignItems: 'center',
-                            background: '#fff',
-                            backgroundImage: 'radial-gradient(circle, #e6f7ff 0%, #91d5ff 100%)'
+                            background: 'radial-gradient(circle at 50% 45%, #fffdf5 0%, #dbeafe 60%, #93c5fd 100%)',
+                            position: 'relative',
                         }}>
-                            <h1 style={{ fontSize: '4rem', color: '#0050b3' }}>{text}</h1>
-                            <img
-                                src="https://picsum.photos/800/600"
-                                alt="Random Scene"
+                            <svg
+                                aria-hidden="true"
+                                viewBox="0 0 800 600"
+                                preserveAspectRatio="xMidYMid slice"
                                 style={{
                                     position: 'absolute',
+                                    inset: 0,
                                     width: '100%',
                                     height: '100%',
-                                    objectFit: 'cover',
-                                    opacity: 0.3,
-                                    zIndex: -1
+                                    opacity: 0.22,
                                 }}
-                            />
+                            >
+                                <defs>
+                                    <pattern id="iris-demo-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+                                        <circle cx="8" cy="8" r="2.2" fill="#1e3a8a" />
+                                    </pattern>
+                                </defs>
+                                <rect width="800" height="600" fill="url(#iris-demo-dots)" />
+                                <path d="M0 440 L220 260 L430 390 L640 210 L800 360 L800 600 L0 600 Z" fill="#1d4ed8" opacity="0.35" />
+                            </svg>
+                            <h1 style={{
+                                position: 'relative',
+                                zIndex: 1,
+                                fontSize: '4rem',
+                                fontWeight: 900,
+                                letterSpacing: '0.08em',
+                                color: '#0f172a',
+                                textShadow: '4px 4px 0 #ffffff',
+                            }}>{text}</h1>
                         </div>
                     )}
                 </IrisWipe>

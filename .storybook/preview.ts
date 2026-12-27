@@ -8,6 +8,18 @@ const preview: Preview = {
                 date: /Date$/,
             },
         },
+        options: {
+            storySort: {
+                order: [
+                    "Showcase",
+                    "Effects",
+                    "Manpu",
+                    "Layout",
+                    "Transitions",
+                    "Hooks",
+                ],
+            },
+        },
     },
 };
 

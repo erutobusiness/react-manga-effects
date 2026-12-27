@@ -1,10 +1,3 @@
-.container {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    transform-origin: center center;
-}
-
 /* Animations */
 .animate-float {
     animation: float 3s ease-in-out infinite;

@@ -93,8 +93,27 @@ describe.each(MARKS)('%s', (name) => {
     it('renders an svg in both 2d and 3d modes', () => {
         for (const mode of ['2d', '3d'] as const) {
             const { container, unmount } = render(<Mark mode={mode} />);
-            expect(container.querySelector('svg'), `${mode} mode drew nothing`).not.toBeNull();
+            const svg = container.querySelector('svg');
+            expect(svg, `${mode} mode drew nothing`).not.toBeNull();
+            const defs = svg?.querySelector('defs');
+            if (mode === '3d') {
+                expect(defs?.children.length).toBeGreaterThan(0);
+            }
             unmount();
         }
+    });
+
+    it('supports custom ariaLabel and handles non-finite angle safely', () => {
+        const { container } = render(<Mark ariaLabel="Custom Emotion" angle={Number.NaN} />);
+        const root = container.firstElementChild as HTMLElement;
+        expect(root.getAttribute('aria-label')).toBe('Custom Emotion');
+        expect(root.style.transform).toBe('rotate(0deg)');
+    });
+
+    it('adds an animation class when animated variant is enabled', () => {
+        const animatedVariant = name === 'HeartMark' ? 'beat' : 'anime';
+        const { container } = render(<Mark variant={animatedVariant} />);
+        const inner = container.firstElementChild?.firstElementChild as HTMLElement;
+        expect(inner.className.trim().split(/\s+/).length).toBeGreaterThan(1);
     });
 });

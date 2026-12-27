@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useCallback } from 'react';
 import { SpeedLinesProps, Point } from '../../types';
+import { clamp, sanitizePoint, sanitizePositive, sanitizeRange } from '../../utils/validation';
 import { useAnimationLoop } from './hooks/useAnimationLoop';
 import { generateLines, drawLine } from './utils/lineGenerator';
 import { Line } from './types';
@@ -8,20 +9,26 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
     center = { x: 50, y: 50 },
     lineCount = 60,
     color = 'rgba(0, 0, 0, 0.6)',
-    minLength = 30,  // Increased from 10
-    maxLength = 60,  // Increased from 30
+    minLength = 30,
+    maxLength = 60,
     innerRadius = 0,
     animated = false,
     animationSpeed = 1,
     className = '',
     style,
 }) => {
+    const safeCenter = sanitizePoint(center);
+    const safeLineCount = Math.round(clamp(lineCount, 0, 1000, 60));
+    const [safeMinLength, safeMaxLength] = sanitizeRange(minLength, maxLength, 0, 100, 30, 60);
+    const safeInnerRadius = clamp(innerRadius, 0, 100, 0);
+    const safeAnimationSpeed = sanitizePositive(animationSpeed, 0.05, 1);
+
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     // Store multiple frames of lines for chaotic animation
     const framesRef = useRef<Line[][]>([]);
     const currentFrameRef = useRef<number>(0);
-    const centerRef = useRef<Point>(center);
+    const centerRef = useRef<Point>(safeCenter);
     const timeRef = useRef<number>(0);
     const lastFrameTimeRef = useRef<number>(0);
 
@@ -30,24 +37,29 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
     // Update center ref.
     // Depends on the coordinates, not the object: callers usually pass an inline
     // literal, so depending on `center` itself would re-run this every render.
-    const { x: centerX, y: centerY } = center;
+    const { x: centerX, y: centerY } = safeCenter;
     useEffect(() => {
         centerRef.current = { x: centerX, y: centerY };
     }, [centerX, centerY]);
 
     // Generate frames when config changes
     useEffect(() => {
+        if (safeLineCount === 0) {
+            framesRef.current = [[]];
+            currentFrameRef.current = 0;
+            return;
+        }
         // Generate 3 sets of lines for chaotic swapping
         const framesToGenerate = animated ? 3 : 1;
         framesRef.current = Array.from({ length: framesToGenerate }, () =>
             generateLines({
-                lineCount,
-                minLength,
-                maxLength
+                lineCount: safeLineCount,
+                minLength: safeMinLength,
+                maxLength: safeMaxLength,
             })
         );
         currentFrameRef.current = 0;
-    }, [lineCount, minLength, maxLength, animated]);
+    }, [safeLineCount, safeMinLength, safeMaxLength, animated]);
 
     // Handle Resize
     const handleResize = useCallback(() => {
@@ -66,7 +78,9 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
                 canvasRef.current.style.height = `${clientHeight}px`;
 
                 const ctx = canvasRef.current.getContext('2d');
-                if (ctx) ctx.scale(dpr, dpr);
+                if (ctx) {
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
 
                 setDimensions({ width: clientWidth, height: clientHeight });
             }
@@ -96,10 +110,12 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
     const draw = useCallback((deltaTime: number) => {
         const canvas = canvasRef.current;
         const container = containerRef.current;
-        const ctx = canvas?.getContext('2d');
-        if (!canvas || !container || !ctx || dimensions.width === 0) return;
+        if (!canvas || !container || dimensions.width === 0 || dimensions.height === 0) return;
 
-        // Reset transform
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // Reset transform before clearing
         ctx.save();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -117,11 +133,11 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
         const maxDistY = Math.max(absCenter.y, height - absCenter.y);
         const maxRadius = Math.hypot(maxDistX, maxDistY);
 
-        if (animated) {
+        if (animated && framesRef.current.length > 0) {
             timeRef.current += deltaTime;
 
             // Swap frames every ~80ms / animationSpeed
-            const frameInterval = 80 / Math.max(0.1, animationSpeed);
+            const frameInterval = 80 / safeAnimationSpeed;
 
             if (timeRef.current - lastFrameTimeRef.current > frameInterval) {
                 currentFrameRef.current = (currentFrameRef.current + 1) % framesRef.current.length;
@@ -137,13 +153,13 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
                 line,
                 absCenter,
                 maxRadius,
-                innerRadius,
+                safeInnerRadius,
                 color,
                 width,
                 height
             );
         });
-    }, [color, innerRadius, animated, animationSpeed, dimensions]);
+    }, [color, safeInnerRadius, animated, safeAnimationSpeed, dimensions]);
 
     useAnimationLoop(draw, animated);
 
@@ -152,12 +168,13 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
         if (!animated) {
             draw(0);
         }
-    }, [draw, animated, lineCount, minLength, maxLength, innerRadius, color, dimensions]);
+    }, [draw, animated, safeLineCount, safeMinLength, safeMaxLength, safeInnerRadius, color, dimensions, centerX, centerY]);
 
     return (
         <div
             ref={containerRef}
-            className={`speed-lines-container ${className}`}
+            className={className ? `speed-lines-container ${className}` : 'speed-lines-container'}
+            aria-hidden="true"
             style={{
                 width: '100%',
                 height: '100%',

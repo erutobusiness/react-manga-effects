@@ -25,11 +25,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint
+        run: npm run lint
+
       - name: Run tests
         run: npm test
 
       - name: Build
         run: npm run build
+
+      - name: Typecheck (next)
+        run: npm run typecheck:next
 
       - name: Publish to npm
         run: |

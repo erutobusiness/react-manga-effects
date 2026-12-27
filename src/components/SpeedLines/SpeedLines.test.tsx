@@ -45,4 +45,20 @@ describe('SpeedLines', () => {
             ),
         ).not.toThrow();
     });
+
+    it('degrades gracefully when given out-of-range props or missing canvas context', () => {
+        expect(() =>
+            render(
+                <SpeedLines
+                    center={{ x: Number.NaN, y: Number.POSITIVE_INFINITY }}
+                    lineCount={-10}
+                    minLength={90}
+                    maxLength={10}
+                    innerRadius={150}
+                    animationSpeed={-2}
+                    animated
+                />,
+            ),
+        ).not.toThrow();
+    });
 });

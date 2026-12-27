@@ -1,13 +1,19 @@
-// Main component exports
+// Main component exports (35 Components)
 export { SpeedLines } from './components/SpeedLines';
 export { ConcentrationLines } from './components/ConcentrationLines';
 export { LinearSpeedLines } from './components/LinearSpeedLines';
+export { BetaFlash } from './components/BetaFlash';
+export { SparkleAura } from './components/SparkleAura';
+export { MangaAura } from './components/MangaAura';
 export { IrisWipe } from './components/IrisWipe';
 export { ScreenShake } from './components/ScreenShake';
 export { Onomatopoeia } from './components/Onomatopoeia';
 export { SpeechBubble } from './components/SpeechBubble';
 export { ScreenTone } from './components/ScreenTone';
 export { PanelLayout, MangaPanel } from './components/PanelLayout';
+export { MangaTheme } from './components/MangaTheme';
+export { ManpuAnchor } from './components/ManpuAnchor';
+export { MangaReaction } from './components/MangaReaction';
 export {
     HalftoneWipe,
     FlashFade,
@@ -26,14 +32,21 @@ export { ShockMark } from './components/Manpu/ShockMark';
 export { SleepBubble } from './components/Manpu/SleepBubble';
 export { ExclamationMark } from './components/Manpu/ExclamationMark';
 export { QuestionMark } from './components/Manpu/QuestionMark';
+export { BlushMark } from './components/Manpu/BlushMark';
+export { LightbulbMark } from './components/Manpu/LightbulbMark';
+export { MusicNoteMark } from './components/Manpu/MusicNoteMark';
+export { BrokenHeartMark } from './components/Manpu/BrokenHeartMark';
 
-// Hooks
-export { useMangaShake, useSquashAndStretch } from './hooks';
+// Hooks (3 Hooks)
+export { useMangaShake, useSquashAndStretch, useMangaBurst } from './hooks';
 
 // Types
 export * from './types';
 export type { ConcentrationLinesProps, ConcentrationPreset } from './components/ConcentrationLines';
 export type { LinearSpeedLinesProps, LinearSpeedDirection } from './components/LinearSpeedLines';
+export type { BetaFlashProps } from './components/BetaFlash';
+export type { SparkleAuraProps, SparkleAuraVariant } from './components/SparkleAura';
+export type { MangaAuraProps, MangaAuraVariant } from './components/MangaAura';
 export type { ScreenShakeProps, ScreenShakeDirection } from './components/ScreenShake';
 export type {
     OnomatopoeiaProps,
@@ -51,6 +64,9 @@ export type {
 } from './components/SpeechBubble';
 export type { ScreenToneProps, ScreenTonePattern } from './components/ScreenTone';
 export type { PanelLayoutProps, MangaPanelProps, MangaPanelClip } from './components/PanelLayout';
+export type { MangaThemeProps, MangaThemePreset } from './components/MangaTheme';
+export type { ManpuAnchorProps, ManpuAnchorPosition } from './components/ManpuAnchor';
+export type { MangaReactionProps, MangaReactionTrigger } from './components/MangaReaction';
 export type {
     HalftoneWipeProps,
     FlashFadeProps,
@@ -67,6 +83,9 @@ export type {
     SquashStretchPreset,
     UseSquashAndStretchOptions,
     UseSquashAndStretchResult,
+    MangaBurstPreset,
+    MangaBurstOptions,
+    UseMangaBurstResult,
 } from './hooks';
 export type { ManpuBaseProps, ManpuMode, ManpuVariant } from './components/Manpu/shared';
 export type { HeartMarkProps } from './components/HeartMark';
@@ -79,3 +98,7 @@ export type { ShockMarkProps } from './components/Manpu/ShockMark';
 export type { SleepBubbleProps } from './components/Manpu/SleepBubble';
 export type { ExclamationMarkProps, ExclamationSymbol } from './components/Manpu/ExclamationMark';
 export type { QuestionMarkProps } from './components/Manpu/QuestionMark';
+export type { BlushMarkProps } from './components/Manpu/BlushMark';
+export type { LightbulbMarkProps } from './components/Manpu/LightbulbMark';
+export type { MusicNoteMarkProps } from './components/Manpu/MusicNoteMark';
+export type { BrokenHeartMarkProps } from './components/Manpu/BrokenHeartMark';

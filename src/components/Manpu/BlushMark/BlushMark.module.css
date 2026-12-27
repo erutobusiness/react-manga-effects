@@ -1,0 +1,22 @@
+@keyframes blushPulse {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.92;
+    }
+    50% {
+        transform: scale(1.06);
+        opacity: 1;
+    }
+}
+
+.animate-blush {
+    animation: blushPulse 1.4s ease-in-out infinite;
+    transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-blush {
+        animation: none !important;
+    }
+}

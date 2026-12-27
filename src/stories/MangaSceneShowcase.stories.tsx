@@ -24,6 +24,10 @@ import {
     SleepBubble,
     ExclamationMark,
     QuestionMark,
+    BlushMark,
+    LightbulbMark,
+    MusicNoteMark,
+    BrokenHeartMark,
     useSquashAndStretch,
 } from '../index';
 
@@ -79,7 +83,7 @@ const InteractiveMangaPageComponent = () => {
                         react-manga-effects — Interactive Manga Page
                     </div>
                     <div style={{ fontSize: '0.8rem', color: '#475569' }}>
-                        26 components &amp; 2 hooks composed into a live comic spread. Click any
+                        35 components &amp; 3 hooks composed into a live comic showcase. Click any
                         trigger to play.
                     </div>
                 </div>
@@ -525,6 +529,22 @@ const ManpuCatalogComponent = () => {
         {
             name: 'QuestionMark',
             node: <QuestionMark size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
+        },
+        {
+            name: 'BlushMark',
+            node: <BlushMark size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
+        },
+        {
+            name: 'LightbulbMark',
+            node: <LightbulbMark size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
+        },
+        {
+            name: 'MusicNoteMark',
+            node: <MusicNoteMark size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
+        },
+        {
+            name: 'BrokenHeartMark',
+            node: <BrokenHeartMark size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
         },
     ];
 

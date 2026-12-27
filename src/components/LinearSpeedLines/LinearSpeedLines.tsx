@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useCallback, useState } from 'react';
+import { resolveCssColor } from '../../utils/theme';
 import { clamp, sanitizePositive, sanitizeRange } from '../../utils/validation';
 import { useAnimationLoop } from '../SpeedLines/hooks/useAnimationLoop';
 
@@ -183,7 +184,7 @@ export const LinearSpeedLines: React.FC<LinearSpeedLinesProps> = ({
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.translate(width / 2, height / 2);
             ctx.rotate(rad);
-            ctx.fillStyle = color;
+            ctx.fillStyle = resolveCssColor(color, container, 'rgba(0, 0, 0, 0.65)');
 
             const halfTravel = travelSpan / 2;
             const halfLane = laneSpan / 2;

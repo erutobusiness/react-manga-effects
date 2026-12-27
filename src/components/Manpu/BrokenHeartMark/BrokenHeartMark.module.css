@@ -1,0 +1,26 @@
+@keyframes brokenHeartSnap {
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+    20% {
+        transform: translateY(-4px) scale(1.06);
+    }
+    45% {
+        transform: translateY(3px) scale(0.96);
+    }
+    70% {
+        transform: translateY(1px) scale(1);
+    }
+}
+
+.animate-broken-heart {
+    animation: brokenHeartSnap 1.4s ease-in-out infinite;
+    transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-broken-heart {
+        animation: none !important;
+    }
+}

@@ -6,3 +6,5 @@ export type {
     UseSquashAndStretchOptions,
     UseSquashAndStretchResult,
 } from './useSquashAndStretch';
+export { useMangaBurst } from './useMangaBurst';
+export type { MangaBurstPreset, MangaBurstOptions, UseMangaBurstResult } from './useMangaBurst';

@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useCallback } from 'react';
 import { SpeedLinesProps, Point } from '../../types';
+import { resolveCssColor } from '../../utils/theme';
 import { clamp, sanitizePoint, sanitizePositive, sanitizeRange } from '../../utils/validation';
 import { useAnimationLoop } from './hooks/useAnimationLoop';
 import { generateLines, drawLine } from './utils/lineGenerator';
@@ -153,9 +154,19 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
             }
 
             const currentLines = framesRef.current[currentFrameRef.current] || [];
+            const resolvedColor = resolveCssColor(color, container, 'rgba(0, 0, 0, 0.6)');
 
             currentLines.forEach((line) => {
-                drawLine(ctx, line, absCenter, maxRadius, safeInnerRadius, color, width, height);
+                drawLine(
+                    ctx,
+                    line,
+                    absCenter,
+                    maxRadius,
+                    safeInnerRadius,
+                    resolvedColor,
+                    width,
+                    height,
+                );
             });
         },
         [color, safeInnerRadius, animated, safeAnimationSpeed, dimensions],

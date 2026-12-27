@@ -24,6 +24,10 @@ const MARKS = [
     'SleepBubble',
     'ExclamationMark',
     'QuestionMark',
+    'BlushMark',
+    'LightbulbMark',
+    'MusicNoteMark',
+    'BrokenHeartMark',
 ] as const;
 
 afterEach(cleanup);
@@ -35,6 +39,9 @@ describe('published exports', () => {
             'SpeedLines',
             'ConcentrationLines',
             'LinearSpeedLines',
+            'BetaFlash',
+            'SparkleAura',
+            'MangaAura',
             'IrisWipe',
             'ScreenShake',
             'Onomatopoeia',
@@ -42,6 +49,9 @@ describe('published exports', () => {
             'ScreenTone',
             'PanelLayout',
             'MangaPanel',
+            'MangaTheme',
+            'ManpuAnchor',
+            'MangaReaction',
             'HalftoneWipe',
             'FlashFade',
             'SlashCut',
@@ -50,6 +60,7 @@ describe('published exports', () => {
             'PaperTear',
             'useMangaShake',
             'useSquashAndStretch',
+            'useMangaBurst',
         ]) {
             expect(api, `${name} is missing from the package entry point`).toHaveProperty(name);
         }

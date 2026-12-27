@@ -1,0 +1,84 @@
+.wrapper {
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.overlay {
+    position: absolute;
+    pointer-events: none;
+    line-height: 0;
+}
+
+.topRight {
+    top: 0;
+    right: 0;
+    transform: translate(42%, -42%);
+}
+
+.topLeft {
+    top: 0;
+    left: 0;
+    transform: translate(-42%, -42%);
+}
+
+.bottomRight {
+    bottom: 0;
+    right: 0;
+    transform: translate(42%, 42%);
+}
+
+.bottomLeft {
+    bottom: 0;
+    left: 0;
+    transform: translate(-42%, 42%);
+}
+
+.top {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -85%);
+}
+
+.bottom {
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 85%);
+}
+
+.left {
+    top: 50%;
+    left: 0;
+    transform: translate(-85%, -50%);
+}
+
+.right {
+    top: 50%;
+    right: 0;
+    transform: translate(85%, -50%);
+}
+
+.popIn {
+    animation: manpu-anchor-pop 0.34s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes manpu-anchor-pop {
+    0% {
+        opacity: 0;
+        scale: 0.35;
+    }
+    70% {
+        opacity: 1;
+        scale: 1.08;
+    }
+    100% {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .popIn {
+        animation: none !important;
+    }
+}

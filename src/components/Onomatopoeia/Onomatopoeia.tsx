@@ -90,6 +90,8 @@ export interface OnomatopoeiaProps {
     className?: string;
     /** Inline styles for the outer wrapper */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the outer span */
+    ref?: React.Ref<HTMLSpanElement>;
 }
 
 const INTENSITY_SCALE: Record<OnomatopoeiaIntensity, number> = {
@@ -182,6 +184,7 @@ export const Onomatopoeia: React.FC<OnomatopoeiaProps> = ({
     loop,
     className = '',
     style,
+    ref,
 }) => {
     const filterId = `ono-ink-${useId().replace(/:/g, '')}`;
     const rawContent = children ?? text ?? '';
@@ -234,6 +237,7 @@ export const Onomatopoeia: React.FC<OnomatopoeiaProps> = ({
 
     return (
         <span
+            ref={ref}
             className={className ? `${styles.wrapper} ${className}` : styles.wrapper}
             data-variant={variant}
             data-writing-mode={writingMode}

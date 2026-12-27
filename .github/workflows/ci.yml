@@ -31,9 +31,10 @@ jobs:
       # silently across the 8 -> 10 upgrade until it was built by hand.
       - run: npm run build-storybook
 
-      # Real-browser Visual QA gate: audits all 26 components + 2 hooks
+      # Real-browser Visual QA gate: audits all 35 components + 3 hooks (48 stories)
       # (SVG viewBox clipping, text clearance, sibling ink-box overlaps,
-      # miterlimit, whisper dash pixel continuity, and Canvas non-blank check).
+      # miterlimit, whisper dash pixel continuity, Canvas non-blank, llms.txt,
+      # shadcn registry JSON, and Tailwind v4 @layer manga-effects check).
       - run: npm run qa:visual
 
       - name: Upload Visual QA contact sheets

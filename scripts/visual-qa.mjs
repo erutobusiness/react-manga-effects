@@ -280,14 +280,93 @@ const STORIES = [
         checkManpuSvg: true,
     },
     {
+        id: 'manpu-blushmark--mode-3-d',
+        file: 'manpu-blush.png',
+        label: 'BlushMark (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
+        id: 'manpu-lightbulbmark--mode-3-d',
+        file: 'manpu-lightbulb.png',
+        label: 'LightbulbMark (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
+        id: 'manpu-musicnotemark--mode-3-d',
+        file: 'manpu-musicnote.png',
+        label: 'MusicNoteMark (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
+        id: 'manpu-brokenheartmark--mode-3-d',
+        file: 'manpu-brokenheart.png',
+        label: 'BrokenHeartMark (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
         id: 'showcase-mangascene--manpu-catalog',
         file: 'showcase-manpu.png',
-        label: 'Manpu 10-Mark Catalog',
-        viewport: { width: 1080, height: 680 },
+        label: 'Manpu 14-Mark Catalog',
+        viewport: { width: 1080, height: 820 },
         cropRoot: true,
     },
 
-    // --- Sheet 3: SpeedLines, ScreenTone, Onomatopoeia, Layout, Transitions & Hooks ---
+    // --- Sheet 3: BetaFlash, Auras, SpeedLines, ScreenTone, Onomatopoeia, Layout & Transitions ---
+    {
+        id: 'effects-betaflash--default',
+        file: 'effect-betaflash.png',
+        label: 'BetaFlash (ベタフラッシュ)',
+        sheet: 'effects',
+        viewport: { width: 480, height: 300 },
+    },
+    {
+        id: 'effects-sparkleaura--shoujo-glow',
+        file: 'effect-sparkleaura.png',
+        label: 'SparkleAura (キラキラ・ホタル)',
+        sheet: 'effects',
+        viewport: { width: 480, height: 280 },
+    },
+    {
+        id: 'effects-mangaaura--all-auras',
+        file: 'effect-mangaaura.png',
+        label: 'MangaAura (威圧・炎・不穏)',
+        sheet: 'effects',
+        viewport: { width: 700, height: 240 },
+    },
+    // --- Sheet 4: DX Wrappers & Theme ---
+    {
+        id: 'dx-manpuanchor--anchor-gallery',
+        file: 'dx-manpuanchor.png',
+        label: 'ManpuAnchor (Corner Pinning)',
+        sheet: 'dx',
+        viewport: { width: 560, height: 340 },
+        cropRoot: true,
+    },
+    {
+        id: 'dx-mangareaction--interactive-reactions',
+        file: 'dx-mangareaction.png',
+        label: 'MangaReaction (Click/Hover VFX)',
+        sheet: 'dx',
+        viewport: { width: 560, height: 300 },
+        cropRoot: true,
+    },
+    {
+        id: 'dx-mangatheme--preset-gallery',
+        file: 'dx-mangatheme.png',
+        label: 'MangaTheme (CSS Vars + Canvas)',
+        sheet: 'dx',
+        viewport: { width: 640, height: 380 },
+        cropRoot: true,
+        checkCanvasPainted: true,
+    },
     {
         id: 'effects-speedlines--default',
         file: 'effect-speedlines.png',
@@ -403,7 +482,7 @@ const STORIES = [
 
 async function renderContactSheet(context, title, outFile, specs, columns, tileHeight) {
     const sheetPage = await context.newPage();
-    await sheetPage.setViewportSize({ width: 1400, height: 800 });
+    await sheetPage.setViewportSize({ width: 1400, height: 120 });
     const tilesHtml = specs
         .map((s) => {
             const b64 = fs.readFileSync(path.join(OUT_DIR, s.file)).toString('base64');
@@ -831,7 +910,32 @@ async function runAudit() {
             await page.close();
         }
 
-        // Generate all 3 labeled 2x close-up contact sheets
+        // Verify 2026 AI-native & distribution endpoints (llms.txt, llms-full.txt, shadcn registry)
+        const staticEndpoints = [
+            '/llms.txt',
+            '/llms-full.txt',
+            '/r/registry.json',
+            '/r/speech-bubble.json',
+            '/r/beta-flash.json',
+            '/r/manga-reaction.json',
+        ];
+        for (const ep of staticEndpoints) {
+            const res = await fetch(`${baseUrl}${ep}`);
+            if (!res.ok) {
+                report.failures.push(`Static endpoint ${ep} returned HTTP ${res.status}`);
+            }
+        }
+
+        // Verify built dist/style.css wraps rules in @layer manga-effects for Tailwind v4 compatibility
+        const distCssPath = path.join(ROOT, 'dist', 'style.css');
+        if (fs.existsSync(distCssPath)) {
+            const distCss = fs.readFileSync(distCssPath, 'utf8').trim();
+            if (!distCss.startsWith('@layer manga-effects')) {
+                report.failures.push('dist/style.css is not wrapped in @layer manga-effects');
+            }
+        }
+
+        // Generate all 4 labeled 2x close-up contact sheets
         await renderContactSheet(
             context,
             'Sheet 1: SpeechBubble 2x Close-Up Visual QA Contact Sheet',
@@ -842,19 +946,27 @@ async function runAudit() {
         );
         await renderContactSheet(
             context,
-            'Sheet 2: All 10 Manpu Emotion Marks (3D Cel) Close-Up Contact Sheet',
+            'Sheet 2: All 14 Manpu Emotion Marks (3D Cel) Close-Up Contact Sheet',
             'contact-sheet-manpu.png',
             STORIES.filter((s) => s.sheet === 'manpu'),
             5,
-            180,
+            175,
         );
         await renderContactSheet(
             context,
-            'Sheet 3: SpeedLines, ScreenTone, Onomatopoeia, Layout & Transitions Contact Sheet',
+            'Sheet 3: BetaFlash, Auras, SpeedLines, ScreenTone, Onomatopoeia & Transitions',
             'contact-sheet-effects.png',
             STORIES.filter((s) => s.sheet === 'effects'),
             3,
-            220,
+            210,
+        );
+        await renderContactSheet(
+            context,
+            'Sheet 4: DX Wrappers & Theme (ManpuAnchor, MangaReaction, MangaTheme)',
+            'contact-sheet-dx.png',
+            STORIES.filter((s) => s.sheet === 'dx'),
+            3,
+            250,
         );
 
         await context.close();
@@ -874,7 +986,7 @@ async function runAudit() {
             console.error(`       - ${issue}`);
         }
     }
-    console.log('Contact sheets -> qa-artifacts/contact-sheet-{speechbubble,manpu,effects}.png');
+    console.log('Contact sheets -> qa-artifacts/contact-sheet-{speechbubble,manpu,effects,dx}.png');
     console.log('JSON report    -> qa-artifacts/report.json\n');
 
     if (report.failures.length > 0) {

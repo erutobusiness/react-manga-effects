@@ -14,21 +14,24 @@
 
 ## Highlights
 
-- **Zero runtime dependencies** (React 17 / 18 / 19 peer dependency only; full suite of 26 components + 2 hooks stays compact and tree-shakeable)
-- **Full TypeScript support** with exported prop types and flat named exports
-- **SSR & Next.js App Router ready** (`"use client"` bundle banner, `React.useId()` for SVG IDs, guarded browser APIs)
+- **Zero runtime dependencies** (React 17 / 18 / 19 peer dependency only; 35 components + 3 hooks, tree-shakeable)
+- **Japanese-manga-first defaults** (clean flat black G-pen ink on `SpeechBubble`, 2D flat `Manpu`, right-to-left `PageTurn`)
+- **1-line real-app DX**: `<ManpuAnchor>`, `<MangaReaction>` (click/hover/inView VFX), `useMangaBurst()`, and `<MangaTheme>` (CSS variables resolved across both SVG and Canvas)
+- **Tailwind CSS v4 & React 19 ready** (`@layer manga-effects` CSS wrapping, React 19 `ref` passthrough, `"use client"` bundle banner, `React.useId()`)
+- **AI-native & `shadcn` registry ready** ([llms.txt](https://erutobusiness.github.io/react-manga-effects/llms.txt), [llms-full.txt](https://erutobusiness.github.io/react-manga-effects/llms-full.txt), and `npx shadcn add https://erutobusiness.github.io/react-manga-effects/r/speech-bubble.json`)
 - **Accessible by default** (`aria-hidden` on decorative layers, `role="img"` + customizable `ariaLabel` on emotion marks, `prefers-reduced-motion` support)
 
-## Component & Hook Catalog (26 Components + 2 Hooks)
+## Component & Hook Catalog (35 Components + 3 Hooks)
 
 | Category | Exports | Description |
 | --- | --- | --- |
-| **Speed & Focus Lines** | `SpeedLines`, `ConcentrationLines`, `LinearSpeedLines` | Canvas radial focus lines (`subtle` / `intense` / `darkened` presets) and parallel directional dash lines |
-| **Dialogue, Impact & Lettering** | `SpeechBubble`, `Onomatopoeia`, `ScreenShake` | 15 procedural manga dialogue balloons (`normal`, `rounded`, `rect`, `polygon`, `cloud`, `thought`, `shout`, `explosion`, `flash`, `whisper`, `wavy`, `handdrawn`, `underline`, `cheerful`, `narration`) with composable `tailStyle` & `shadowStyle`, outlined sound effects (6 presets, vertical Japanese support), and impact shake wrapper |
-| **Textures & Comic Layout** | `ScreenTone`, `PanelLayout`, `MangaPanel` | SVG halftone dots, ruled lines, cross-hatching, sand noise, and CSS Grid comic panels with skew & polygon cuts |
+| **Speed Lines & Dramatic Backgrounds** | `SpeedLines`, `ConcentrationLines`, `LinearSpeedLines`, `BetaFlash`, `SparkleAura`, `MangaAura`, `ScreenTone` | Canvas radial/parallel speed lines, solid-black `BetaFlash` (ベタフラッシュ), shoujo `SparkleAura`, menacing/fire/gloom `MangaAura`, and SVG halftone/noise `ScreenTone` |
+| **Dialogue, Impact & Lettering** | `SpeechBubble`, `Onomatopoeia`, `ScreenShake` | 15 procedural Japanese manga balloons (`normal`, `rounded`, `rect`, `polygon`, `cloud`, `thought`, `shout`, `explosion`, `flash`, `whisper`, `wavy`, `handdrawn`, `underline`, `cheerful`, `narration`) with composable `tailStyle` & `shadowStyle`, outlined sound effects, and impact shake |
+| **DX Wrappers & Theme** | `MangaTheme`, `ManpuAnchor`, `MangaReaction` | CSS variable theme presets (monochrome/shonen/shoujo/cyber/sepia/dark), 1-line corner pinning for marks, and click/hover/inView VFX reaction wrapper |
 | **Scene Transitions** | `IrisWipe`, `HalftoneWipe`, `FlashFade`, `SlashCut`, `PanelSlide`, `PageTurn`, `PaperTear` | Anime iris wipe (with dramatic `holdAt` pause), halftone dot wipe, whiteout flash, diagonal slice, sliding panel, 3D page turn, and paper tear |
-| **Manpu (10 Emotion Marks)** | `HeartMark`, `AngerMark`, `SweatMark`, `MoyamoyaMark`, `TearMark`, `SparkleMark`, `ShockMark`, `SleepBubble`, `ExclamationMark`, `QuestionMark` | 10 expressive SVG manga symbols supporting `2d` / `3d` styles, rotation, custom colors, and animations |
-| **Motion Hooks** | `useMangaShake`, `useSquashAndStretch` | Imperative animation hooks for impact recoil and squash-and-stretch physics on any element |
+| **Manpu (14 Emotion Marks)** | `HeartMark`, `AngerMark`, `SweatMark`, `MoyamoyaMark`, `TearMark`, `SparkleMark`, `ShockMark`, `SleepBubble`, `ExclamationMark`, `QuestionMark`, `BlushMark`, `LightbulbMark`, `MusicNoteMark`, `BrokenHeartMark` | 14 expressive SVG manga symbols supporting `2d` / `3d` styles, rotation, custom colors, and animations |
+| **Helper Panel Frames** | `PanelLayout`, `MangaPanel` | Lightweight CSS Grid comic frames for quick demos and multi-effect compositions |
+| **Motion & Burst Hooks** | `useMangaShake`, `useSquashAndStretch`, `useMangaBurst` | Imperative recoil shake, squash-and-stretch physics, and `canvas-confetti`-style manga impact bursts with floating SFX |
 
 ## Installation
 
@@ -36,11 +39,21 @@
 npm install react-manga-effects
 ```
 
-Import the stylesheet once at your app entry point:
+Import the stylesheet once at your app entry point (`@layer manga-effects` keeps Tailwind CSS v4 utilities free of specificity conflicts):
 
 ```tsx
 import 'react-manga-effects/style.css';
 ```
+
+Or install individual components as copy-owned source code via the **`shadcn` registry**:
+
+```bash
+npx shadcn add https://erutobusiness.github.io/react-manga-effects/r/speech-bubble.json
+npx shadcn add https://erutobusiness.github.io/react-manga-effects/r/beta-flash.json
+npx shadcn add https://erutobusiness.github.io/react-manga-effects/r/manga-reaction.json
+```
+
+**AI Coding Agents (`llms.txt`):** point Claude Code, Cursor, Codex, or Antigravity to `https://erutobusiness.github.io/react-manga-effects/llms.txt` (or `llms-full.txt`).
 
 ## Quick Start
 
@@ -119,17 +132,30 @@ export function MangaHero() {
 - **`PanelLayout`**: `columns` (`2`), `rows`, `gutter` (`12`), `borderWidth` (`4`), `borderColor` (`'#111111'`), `backgroundColor` (`'#ffffff'`), `padding` (`12`).
 - **`MangaPanel`**: `colSpan`, `rowSpan`, `skew` (`0`), `counterSkew` (`true`), `clip` (`'none' | 'slant-left' | 'slant-right' | 'trapezoid-top' | 'trapezoid-bottom'`), `background`, `borderWidth`, `borderColor`.
 
-### Manpu Emotion Marks (10 Marks)
+### `BetaFlash`, `SparkleAura`, `MangaAura`
 
-All 10 marks (`HeartMark`, `AngerMark`, `SweatMark`, `MoyamoyaMark`, `TearMark`, `SparkleMark`, `ShockMark`, `SleepBubble`, `ExclamationMark`, `QuestionMark`) share:
+- **`BetaFlash`**: `center` (`{ x: 50, y: 50 }`), `color` (`'var(--manga-ink, #111111)'`), `innerColor` (`'var(--manga-paper, #ffffff)'`), `innerRadius` (`26`), `rayCount` (`96`), `animated` (`false`), `children`, `ref`.
+- **`SparkleAura`**: `variant` (`'shoujo' | 'sparkles' | 'fireflies'`), `density` (`50`), `color`, `accentColor`, `backgroundColor`, `animated` (`true`), `children`, `ref`.
+- **`MangaAura`**: `variant` (`'menacing' | 'fire' | 'gloom'`), `intensity` (`65`), `color`, `accentColor`, `animated` (`true`), `children`, `ref`.
+
+### DX Wrappers & Theme (`MangaTheme`, `ManpuAnchor`, `MangaReaction`)
+
+- **`MangaTheme`**: `preset` (`'monochrome' | 'shonen' | 'shoujo' | 'cyber' | 'sepia' | 'dark'`), `ink`, `paper`, `accent`, `fontFamily`, `children`, `ref`.
+- **`ManpuAnchor`**: `mark` (ReactNode), `position` (`'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'top' | 'bottom' | 'left' | 'right'`), `offset` (`{ x, y }`), `show` (`true`), `animate` (`true`), `zIndex` (`10`), `children`, `ref`.
+- **`MangaReaction`**: `trigger` (`'click' | 'hover' | 'inView'`), `effect` (`'impact' | 'sparkle' | 'slash' | 'shock'`), `sfx`, `shake`, `squash`, `once`, `color`, `accentColor`, `disabled`, `onTrigger`, `children`, `ref`.
+
+### Manpu Emotion Marks (14 Marks)
+
+All 14 marks (`HeartMark`, `AngerMark`, `SweatMark`, `MoyamoyaMark`, `TearMark`, `SparkleMark`, `ShockMark`, `SleepBubble`, `ExclamationMark`, `QuestionMark`, `BlushMark`, `LightbulbMark`, `MusicNoteMark`, `BrokenHeartMark`) share:
 - `size` (`100`), `color`, `mode` (`'2d' | '3d'`), `angle` (`0`), `ariaLabel`, `className`, `style`.
 - `variant`: `'static' | 'anime'` (`HeartMark` supports `'static' | 'beat' | 'pop' | 'float'`).
 - `ExclamationMark` additionally supports `symbol?: '!' | '!!' | '!?'`.
 
-### Motion Hooks
+### Motion & Burst Hooks
 
 - **`useMangaShake({ intensity, duration, direction })`**: returns `{ isShaking, trigger, stop, className, style }`.
 - **`useSquashAndStretch({ preset, intensity, duration })`**: presets `'land' | 'jump' | 'impact' | 'brake'`; returns `{ isAnimating, trigger, className, style }`.
+- **`useMangaBurst()`**: returns `{ burst, clear }`; call `burst({ preset, x, y, element, sfx, color, accentColor, count, duration })` to fire one-shot manga hit bursts onto a `pointer-events: none` viewport canvas.
 
 ## Development
 

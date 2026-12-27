@@ -13,6 +13,7 @@ pnpm-debug.log*
 coverage
 storybook-static
 qa-artifacts
+public
 
 # Local Tool Configuration
 .claude

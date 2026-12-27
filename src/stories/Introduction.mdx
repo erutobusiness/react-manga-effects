@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # react-manga-effects
 
-Lightweight React components and hooks for authentic manga and anime visual effects — zero runtime dependencies, TypeScript first, Next.js App Router & SSR compatible, and `prefers-reduced-motion` aware.
+Lightweight React components and hooks for authentic Japanese manga and anime visual effects — zero runtime dependencies, TypeScript first, Next.js App Router & SSR compatible, Tailwind CSS v4 `@layer` friendly, `prefers-reduced-motion` aware, and ready for both npm and `shadcn` registry installation.
 
 ## Quick Install
 
@@ -12,20 +12,28 @@ Lightweight React components and hooks for authentic manga and anime visual effe
 npm install react-manga-effects
 ```
 
-Import the stylesheet once in your app entry point:
+Import the stylesheet once in your app entry point (`@layer manga-effects` ensures Tailwind v4 utilities override cleanly):
 
 ```tsx
 import 'react-manga-effects/style.css';
 import {
-  ConcentrationLines,
-  Onomatopoeia,
+  MangaTheme,
+  MangaReaction,
+  ManpuAnchor,
   SpeechBubble,
-  ScreenShake,
-  HeartMark,
+  SweatMark,
+  BetaFlash,
+  Onomatopoeia,
 } from 'react-manga-effects';
 ```
 
-## Full Suite (26 Components + 2 Hooks)
+Or copy individual components directly into your project via the `shadcn` registry:
+
+```bash
+npx shadcn add https://erutobusiness.github.io/react-manga-effects/r/speech-bubble.json
+```
+
+## Full Suite (35 Components + 3 Hooks)
 
 <table>
   <thead>
@@ -36,28 +44,32 @@ import {
   </thead>
   <tbody>
     <tr>
-      <td><strong>Speed &amp; Focus Lines</strong></td>
-      <td><code>SpeedLines</code>, <code>ConcentrationLines</code>, <code>LinearSpeedLines</code></td>
+      <td><strong>Speed Lines &amp; Dramatic Backgrounds</strong></td>
+      <td><code>SpeedLines</code>, <code>ConcentrationLines</code>, <code>LinearSpeedLines</code>, <code>BetaFlash</code>, <code>SparkleAura</code>, <code>MangaAura</code>, <code>ScreenTone</code></td>
     </tr>
     <tr>
       <td><strong>Dialogue, Impact &amp; Lettering</strong></td>
-      <td><code>SpeechBubble</code>, <code>Onomatopoeia</code>, <code>ScreenShake</code></td>
+      <td><code>SpeechBubble</code> (15 shapes + 7 tails), <code>Onomatopoeia</code>, <code>ScreenShake</code></td>
     </tr>
     <tr>
-      <td><strong>Textures &amp; Comic Layout</strong></td>
-      <td><code>ScreenTone</code>, <code>PanelLayout</code>, <code>MangaPanel</code></td>
+      <td><strong>DX Wrappers &amp; Theme</strong></td>
+      <td><code>MangaTheme</code>, <code>ManpuAnchor</code>, <code>MangaReaction</code></td>
     </tr>
     <tr>
       <td><strong>Scene Transitions</strong></td>
       <td><code>IrisWipe</code>, <code>HalftoneWipe</code>, <code>FlashFade</code>, <code>SlashCut</code>, <code>PanelSlide</code>, <code>PageTurn</code>, <code>PaperTear</code></td>
     </tr>
     <tr>
-      <td><strong>Manpu (10 Emotion Marks)</strong></td>
-      <td><code>HeartMark</code>, <code>AngerMark</code>, <code>SweatMark</code>, <code>MoyamoyaMark</code>, <code>TearMark</code>, <code>SparkleMark</code>, <code>ShockMark</code>, <code>SleepBubble</code>, <code>ExclamationMark</code>, <code>QuestionMark</code></td>
+      <td><strong>Manpu (14 Emotion Marks)</strong></td>
+      <td><code>HeartMark</code>, <code>AngerMark</code>, <code>SweatMark</code>, <code>MoyamoyaMark</code>, <code>TearMark</code>, <code>SparkleMark</code>, <code>ShockMark</code>, <code>SleepBubble</code>, <code>ExclamationMark</code>, <code>QuestionMark</code>, <code>BlushMark</code>, <code>LightbulbMark</code>, <code>MusicNoteMark</code>, <code>BrokenHeartMark</code></td>
     </tr>
     <tr>
-      <td><strong>Motion Hooks</strong></td>
-      <td><code>useMangaShake</code>, <code>useSquashAndStretch</code></td>
+      <td><strong>Helper Panel Frames</strong></td>
+      <td><code>PanelLayout</code>, <code>MangaPanel</code></td>
+    </tr>
+    <tr>
+      <td><strong>Motion &amp; Burst Hooks</strong></td>
+      <td><code>useMangaShake</code>, <code>useSquashAndStretch</code>, <code>useMangaBurst</code></td>
     </tr>
   </tbody>
 </table>
@@ -65,12 +77,14 @@ import {
 ## Where to Start
 
 - Open **Showcase → Bubble Studio → Interactive Builder** to combine all 15 Japanese manga speech bubble silhouettes, 7 tail styles, flat/hatched/offset shadows, and vertical lettering with live JSX copy.
-- Open **Effects → SpeechBubble → Fukidesign Full Catalog** and **Tail And Shadow Styles** to browse every balloon style at a glance.
-- Open **Showcase → MangaScene → Interactive Manga Page** to test speed lines, tones, speech bubbles, manpu marks, shake, and transitions combined in one interactive page.
-- Open **Showcase → MangaScene → All Manpu Marks Catalog** to compare all 10 emotion marks in 2D Flat and 3D Glossy styles.
-- Browse **Effects**, **Manpu**, **Layout**, **Transitions**, and **Hooks** in the sidebar to inspect individual Controls and Docs tables.
+- Open **DX → ManpuAnchor / MangaReaction / MangaTheme** to see 1-line integration wrappers for existing buttons, avatars, and dark/shoujo themes.
+- Open **Effects → BetaFlash / SparkleAura / MangaAura** for classic Japanese manga shock flashes, shoujo sparkles, and menacing/fire/gloom auras.
+- Open **Showcase → MangaScene → All Manpu Marks Catalog** to compare all 14 emotion marks in 2D Flat and 3D Glossy styles.
 
-## Links
+## Links & AI Agent Docs
 
+- [llms.txt (Concise AI Index)](https://erutobusiness.github.io/react-manga-effects/llms.txt)
+- [llms-full.txt (Full TypeScript API Reference)](https://erutobusiness.github.io/react-manga-effects/llms-full.txt)
+- [shadcn Registry Index](https://erutobusiness.github.io/react-manga-effects/r/registry.json)
 - [GitHub Repository](https://github.com/erutobusiness/react-manga-effects)
 - [npm Package](https://www.npmjs.com/package/react-manga-effects)

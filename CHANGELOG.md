@@ -2,6 +2,25 @@
 
 All notable changes to `react-manga-effects` are documented in this file.
 
+## [0.9.0] - 2026-12-28
+
+### Added
+- **1-line DX wrappers & theme system**:
+  - `MangaTheme`: CSS variable theme provider (`--manga-ink`, `--manga-paper`, `--manga-accent`, `--manga-font`) with `monochrome`, `shonen`, `shoujo`, `cyber`, `sepia`, and `dark` presets, plus `resolveCssColor()` so HTML5 Canvas components (`SpeedLines`, `ConcentrationLines`, `LinearSpeedLines`, `useMangaBurst`) follow theme tokens automatically.
+  - `ManpuAnchor`: zero-boilerplate positioning wrapper pinning any Manpu mark or `SpeechBubble` to corners/edges of existing avatars, buttons, or cards with manga pop-in animation.
+  - `useMangaBurst()`: `canvas-confetti`-style imperative hook firing one-shot manga hit bursts (`impact`, `sparkle`, `slash`, `shock` + optional floating Japanese SFX) onto an auto-cleaned `pointer-events: none` viewport canvas with SSR, React 19 StrictMode, and `prefers-reduced-motion` safety.
+  - `MangaReaction`: declarative `click` / `hover` / `inView` interaction wrapper combining impact bursts, recoil shake, squash-and-stretch, and floating SFX.
+- **Iconic Japanese manga decorative backgrounds**:
+  - `BetaFlash` (ベタフラッシュ): solid black ink outer border pierced by dense sharp white radial burst needles.
+  - `SparkleAura`: shoujo sparkle stars, glowing firefly bokeh orbs (`ホタル`), and diagonal light shafts.
+  - `MangaAura`: menacing pressure wisps, blazing fighting-spirit flames, and heavy top-down gloom strokes.
+- **4 new classic Manpu emotion marks (10 → 14 symbols)**: `BlushMark` (照れ線), `LightbulbMark` (ひらめき電球), `MusicNoteMark` (音符), and `BrokenHeartMark` (割れたハート).
+- **2026 distribution & AI-native tooling**:
+  - `shadcn` registry (`public/r/registry.json` + 12 standalone component/hook JSON items via `npm run generate:registry`) deployed automatically to GitHub Pages for `npx shadcn add`.
+  - Auto-generated `llms.txt` and `llms-full.txt` (`npm run generate:llms`) deployed to GitHub Pages for AI coding agents.
+  - Tailwind CSS v4 `@layer manga-effects` stylesheet wrapping in Vite build (`vite.config.ts`) + React 19 `ref` passthrough on core wrappers and components.
+- Expanded `npm run qa:visual` to all 35 components + 3 hooks (48 stories, 4 labeled 2× close-up contact sheets, plus automated `llms.txt`, `r/registry.json`, and `@layer manga-effects` verification).
+
 ## [0.8.0] - 2026-12-28
 
 ### Changed

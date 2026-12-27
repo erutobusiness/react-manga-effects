@@ -1,0 +1,9 @@
+.wrapper {
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.inner {
+    display: inline-block;
+    box-sizing: border-box;
+}

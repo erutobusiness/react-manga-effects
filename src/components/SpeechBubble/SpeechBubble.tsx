@@ -122,6 +122,8 @@ export interface SpeechBubbleProps {
     className?: string;
     /** Inline styles for the outer wrapper */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the outer wrapper */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -170,7 +172,8 @@ const isWhiteLike = (color: string): boolean => {
         normalized === '#fff' ||
         normalized === '#ffffff' ||
         normalized === 'white' ||
-        normalized === 'rgb(255, 255, 255)'
+        normalized === 'rgb(255, 255, 255)' ||
+        normalized === 'var(--manga-paper, #ffffff)'
     );
 };
 
@@ -181,15 +184,16 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
     tailStyle = 'auto',
     writingMode = 'horizontal',
     animate = 'none',
-    backgroundColor = '#ffffff',
-    borderColor = '#111111',
+    backgroundColor = 'var(--manga-paper, #ffffff)',
+    borderColor = 'var(--manga-ink, #111111)',
     borderWidth = 3,
-    textColor = '#111111',
+    textColor = 'var(--manga-ink, #111111)',
     shadow = false,
     shadowStyle = 'solid',
     doubleBorder = false,
     className = '',
     style,
+    ref,
 }) => {
     const uid = useId().replace(/:/g, '');
     const bubbleRef = useRef<HTMLDivElement>(null);
@@ -425,6 +429,7 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
 
     return (
         <div
+            ref={ref}
             className={className ? `${styles.wrapper} ${className}` : styles.wrapper}
             data-variant={variant}
             data-tail={tailPosition}

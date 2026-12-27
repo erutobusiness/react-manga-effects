@@ -1,6 +1,6 @@
 {
   "name": "react-manga-effects",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Lightweight React components and hooks for manga and anime visual effects: speed lines, speech bubbles, transitions, manpu emotion marks, onomatopoeia, screen tones, and comic panels",
   "keywords": [
     "react",
@@ -60,7 +60,10 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "build-storybook": "npm run generate:assets && storybook build",
+    "generate:registry": "node scripts/generate-registry.mjs",
+    "generate:llms": "node scripts/generate-llms.mjs",
+    "generate:assets": "node scripts/generate-registry.mjs && node scripts/generate-llms.mjs",
     "test": "vitest run",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",

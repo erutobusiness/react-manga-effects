@@ -42,6 +42,8 @@ export interface ScreenShakeProps {
     className?: string;
     /** Inline styles */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the shake container */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 export const ScreenShake: React.FC<ScreenShakeProps> = ({
@@ -55,6 +57,7 @@ export const ScreenShake: React.FC<ScreenShakeProps> = ({
     onComplete,
     className = '',
     style,
+    ref,
 }) => {
     const safeIntensity = clamp(intensity, 0, 100, 40);
     const safeDuration = sanitizeNonNegative(duration, 400);
@@ -111,6 +114,7 @@ export const ScreenShake: React.FC<ScreenShakeProps> = ({
 
     return (
         <div
+            ref={ref}
             className={classes}
             data-shaking={shaking ? 'true' : 'false'}
             data-direction={direction}

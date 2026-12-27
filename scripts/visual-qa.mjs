@@ -30,17 +30,14 @@ function findChromeExecutable() {
     }
 
     const candidates = [
-        // Windows
         'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
         'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
         'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
         'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
-        // Linux / GitHub Actions ubuntu-latest
         '/usr/bin/google-chrome',
         '/usr/bin/google-chrome-stable',
         '/usr/bin/chromium',
         '/usr/bin/chromium-browser',
-        // macOS
         '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
         '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
     ];
@@ -49,7 +46,6 @@ function findChromeExecutable() {
         if (fs.existsSync(c)) return c;
     }
 
-    // Fallback: Playwright's own cached Chromium binary if present
     const localAppData = process.env.LOCALAPPDATA || '';
     const pwDirs = [
         path.join(localAppData, 'ms-playwright'),
@@ -113,56 +109,52 @@ function startStaticServer(dir) {
     });
 }
 
+// Covers all 26 components + 2 hooks across 3 contact sheets (SpeechBubble, Manpu, Effects/Transitions)
 const STORIES = [
+    // --- Sheet 1: SpeechBubble hero close-ups & catalogs ---
     {
         id: 'effects-speechbubble--normal-dialogue',
         file: 'closeup-normal.png',
-        label: 'normal (slim curved tail)',
+        label: 'normal (flat manga ink)',
+        sheet: 'speechbubble',
         viewport: { width: 420, height: 240 },
-        closeup: true,
-        checkCollisions: false,
     },
     {
         id: 'effects-speechbubble--shout-explosion',
         args: 'animate:none',
         file: 'closeup-shout.png',
         label: 'shout (balanced spikes)',
+        sheet: 'speechbubble',
         viewport: { width: 440, height: 260 },
-        closeup: true,
-        checkCollisions: false,
     },
     {
         id: 'effects-speechbubble--explosion-burst',
         file: 'closeup-explosion.png',
         label: 'explosion (punk burst)',
+        sheet: 'speechbubble',
         viewport: { width: 460, height: 280 },
-        closeup: true,
-        checkCollisions: false,
     },
     {
         id: 'effects-speechbubble--thought-cloud',
         file: 'closeup-thought.png',
         label: 'thought (tucked 3 dots)',
+        sheet: 'speechbubble',
         viewport: { width: 460, height: 280 },
-        closeup: true,
-        checkCollisions: false,
     },
     {
         id: 'effects-speechbubble--whisper-dialogue',
         file: 'closeup-whisper.png',
         label: 'whisper (phase-locked dash)',
+        sheet: 'speechbubble',
         viewport: { width: 480, height: 240 },
-        closeup: true,
-        checkCollisions: false,
         checkWhisperPixels: true,
     },
     {
         id: 'effects-speechbubble--flash-inner-voice',
         file: 'closeup-flash.png',
         label: 'flash (gejigeji bristles)',
+        sheet: 'speechbubble',
         viewport: { width: 460, height: 260 },
-        closeup: true,
-        checkCollisions: false,
     },
     {
         id: 'effects-speechbubble--all-variants-gallery',
@@ -177,7 +169,7 @@ const STORIES = [
         id: 'effects-speechbubble--fukidesign-full-catalog',
         file: 'catalog-fukidesign-15.png',
         label: 'Full 15 fukidesign.com Catalog',
-        viewport: { width: 1080, height: 960 },
+        viewport: { width: 1080, height: 1040 },
         cropRoot: true,
         checkCollisions: true,
         checkWhisperPixels: true,
@@ -199,12 +191,204 @@ const STORIES = [
         checkCollisions: true,
     },
     {
+        id: 'showcase-bubble-studio--interactive-builder',
+        file: 'showcase-bubble-studio.png',
+        label: 'Bubble Studio Interactive Builder',
+        viewport: { width: 1060, height: 860 },
+        cropRoot: true,
+    },
+
+    // --- Sheet 2: All 10 Manpu marks individually (3D cel) + catalog ---
+    {
+        id: 'manpu-heartmark--mode-3-d',
+        file: 'manpu-heart.png',
+        label: 'HeartMark (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
+        id: 'manpu-angermark--mode-3-d',
+        file: 'manpu-anger.png',
+        label: 'AngerMark (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
+        id: 'manpu-sweatmark--mode-3-d',
+        file: 'manpu-sweat.png',
+        label: 'SweatMark (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
+        id: 'manpu-moyamoyamark--mode-3-d',
+        file: 'manpu-moyamoya.png',
+        label: 'MoyamoyaMark (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
+        id: 'manpu-tearmark--mode-3-d',
+        file: 'manpu-tear.png',
+        label: 'TearMark (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
+        id: 'manpu-sparklemark--mode-3-d',
+        file: 'manpu-sparkle.png',
+        label: 'SparkleMark (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
+        id: 'manpu-shockmark--mode-3-d',
+        file: 'manpu-shock.png',
+        label: 'ShockMark (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
+        id: 'manpu-sleepbubble--mode-3-d',
+        file: 'manpu-sleep.png',
+        label: 'SleepBubble (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
+        id: 'manpu-exclamationmark--interrobang',
+        file: 'manpu-exclamation.png',
+        label: 'ExclamationMark (!?)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
+        id: 'manpu-questionmark--mode-3-d',
+        file: 'manpu-question.png',
+        label: 'QuestionMark (3D)',
+        sheet: 'manpu',
+        viewport: { width: 260, height: 220 },
+        checkManpuSvg: true,
+    },
+    {
         id: 'showcase-mangascene--manpu-catalog',
         file: 'showcase-manpu.png',
         label: 'Manpu 10-Mark Catalog',
         viewport: { width: 1080, height: 680 },
         cropRoot: true,
-        checkCollisions: false,
+    },
+
+    // --- Sheet 3: SpeedLines, ScreenTone, Onomatopoeia, Layout, Transitions & Hooks ---
+    {
+        id: 'effects-speedlines--default',
+        file: 'effect-speedlines.png',
+        label: 'SpeedLines (Canvas)',
+        sheet: 'effects',
+        viewport: { width: 460, height: 300 },
+        checkCanvasPainted: true,
+    },
+    {
+        id: 'effects-concentrationlines--anime-cut-in',
+        file: 'effect-concentration.png',
+        label: 'ConcentrationLines (Anime)',
+        sheet: 'effects',
+        viewport: { width: 460, height: 300 },
+        checkCanvasPainted: true,
+    },
+    {
+        id: 'effects-linearspeedlines--diagonal-slash',
+        file: 'effect-linear.png',
+        label: 'LinearSpeedLines (Diagonal)',
+        sheet: 'effects',
+        viewport: { width: 460, height: 300 },
+        checkCanvasPainted: true,
+    },
+    {
+        id: 'effects-screentone--all-patterns-gallery',
+        file: 'effect-screentone.png',
+        label: 'ScreenTone (4 Patterns)',
+        sheet: 'effects',
+        viewport: { width: 640, height: 340 },
+    },
+    {
+        id: 'effects-onomatopoeia--impact-don',
+        file: 'effect-onomatopoeia.png',
+        label: 'Onomatopoeia (Impact Don)',
+        sheet: 'effects',
+        viewport: { width: 460, height: 260 },
+    },
+    {
+        id: 'layout-panellayout--skewed-action-strip',
+        file: 'effect-panellayout.png',
+        label: 'PanelLayout & MangaPanel',
+        sheet: 'effects',
+        viewport: { width: 640, height: 340 },
+    },
+    {
+        id: 'effects-iriswipe--default',
+        file: 'effect-iriswipe.png',
+        label: 'IrisWipe Transition',
+        sheet: 'effects',
+        viewport: { width: 460, height: 300 },
+    },
+    {
+        id: 'transitions-mangatransitions--slash-cut-demo',
+        file: 'effect-slashcut.png',
+        label: 'SlashCut Transition',
+        sheet: 'effects',
+        viewport: { width: 520, height: 420 },
+    },
+    {
+        id: 'transitions-mangatransitions--paper-tear-demo',
+        file: 'effect-papertear.png',
+        label: 'PaperTear Transition',
+        sheet: 'effects',
+        viewport: { width: 520, height: 420 },
+    },
+    {
+        id: 'transitions-mangatransitions--halftone-wipe-demo',
+        file: 'effect-halftonewipe.png',
+        label: 'HalftoneWipe Transition',
+        viewport: { width: 520, height: 340 },
+    },
+    {
+        id: 'transitions-mangatransitions--page-turn-demo',
+        file: 'effect-pageturn.png',
+        label: 'PageTurn Transition',
+        viewport: { width: 520, height: 340 },
+    },
+    {
+        id: 'transitions-mangatransitions--panel-slide-demo',
+        file: 'effect-panelslide.png',
+        label: 'PanelSlide Transition',
+        viewport: { width: 520, height: 340 },
+    },
+    {
+        id: 'transitions-mangatransitions--flash-fade-demo',
+        file: 'effect-flashfade.png',
+        label: 'FlashFade Transition',
+        viewport: { width: 520, height: 340 },
+    },
+    {
+        id: 'effects-screenshake--default',
+        file: 'effect-screenshake.png',
+        label: 'ScreenShake Wrapper',
+        viewport: { width: 480, height: 300 },
+    },
+    {
+        id: 'hooks-mangamotion--playground',
+        file: 'effect-hooks.png',
+        label: 'Motion Hooks Playground',
+        viewport: { width: 640, height: 380 },
     },
     {
         id: 'showcase-mangascene--interactive-manga-page',
@@ -212,14 +396,56 @@ const STORIES = [
         label: 'Interactive Manga Page',
         viewport: { width: 1080, height: 900 },
         cropRoot: true,
-        checkCollisions: false,
-        extraWaitMs: 700,
+        checkCanvasPainted: true,
+        extraWaitMs: 600,
     },
 ];
 
+async function renderContactSheet(context, title, outFile, specs, columns, tileHeight) {
+    const sheetPage = await context.newPage();
+    await sheetPage.setViewportSize({ width: 1400, height: 800 });
+    const tilesHtml = specs
+        .map((s) => {
+            const b64 = fs.readFileSync(path.join(OUT_DIR, s.file)).toString('base64');
+            return `
+                <figure class="tile">
+                    <img src="data:image/png;base64,${b64}" alt="${s.label}" />
+                    <figcaption>${s.label}</figcaption>
+                </figure>
+            `;
+        })
+        .join('');
+    await sheetPage.setContent(`
+        <!doctype html>
+        <html>
+        <head>
+            <style>
+                body { margin: 0; padding: 20px; background: #f8fafc; font-family: system-ui, sans-serif; }
+                h1 { margin: 0 0 14px; font-size: 16px; color: #0f172a; }
+                .grid { display: grid; grid-template-columns: repeat(${columns}, 1fr); gap: 14px; }
+                .tile { margin: 0; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 6px; overflow: hidden; }
+                .tile img { display: block; width: 100%; height: ${tileHeight}px; object-fit: contain; background: #ffffff; }
+                figcaption { padding: 7px 10px; font-size: 12px; font-weight: 700; color: #1e293b; border-top: 1px solid #e2e8f0; background: #f1f5f9; }
+            </style>
+        </head>
+        <body>
+            <h1>${title}</h1>
+            <div class="grid">${tilesHtml}</div>
+        </body>
+        </html>
+    `);
+    await sheetPage.screenshot({
+        path: path.join(OUT_DIR, outFile),
+        fullPage: true,
+    });
+    await sheetPage.close();
+}
+
 async function runAudit() {
     if (!fs.existsSync(STORYBOOK_DIR)) {
-        console.error(`Missing storybook-static at ${STORYBOOK_DIR}. Run "npm run build-storybook" first.`);
+        console.error(
+            `Missing storybook-static at ${STORYBOOK_DIR}. Run "npm run build-storybook" first.`,
+        );
         process.exit(1);
     }
 
@@ -282,23 +508,30 @@ async function runAudit() {
                 waitUntil: 'networkidle',
             });
 
-            // Deterministically freeze animations/transitions for reliable geometry & snapshots
             await page.addStyleTag({
                 content:
                     '*, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; }',
             });
-            await page.waitForTimeout(350 + (spec.extraWaitMs || 0));
+            await page.waitForTimeout(300 + (spec.extraWaitMs || 0));
 
-            // Run real-DOM SVG geometry, clearance, miterlimit, collision, and raster continuity checks
             const domAudit = await page.evaluate(
-                async ({ checkCollisions, checkWhisperPixels, minPadding, minMiter }) => {
+                async ({
+                    checkCollisions,
+                    checkWhisperPixels,
+                    checkManpuSvg,
+                    checkCanvasPainted,
+                    minPadding,
+                    minMiter,
+                }) => {
                     const issues = [];
                     const metrics = {
                         bubbleCount: 0,
                         svgCount: 0,
+                        canvasCount: 0,
                         whisperPixelChecks: [],
                     };
 
+                    // 1. SpeechBubble geometry, clearance, miterlimit, collision, and whisper pixel checks
                     const bubbles = Array.from(
                         document.querySelectorAll('[data-variant][data-tail-style]'),
                     );
@@ -317,7 +550,7 @@ async function runAudit() {
                             if (vbAttr) {
                                 const [vx, vy, vw, vh] = vbAttr.split(/\s+/).map(Number);
                                 const bbox = svg.getBBox();
-                                const pad = 4; // stroke + anti-aliasing tolerance
+                                const pad = 4;
                                 if (
                                     bbox.x - pad < vx ||
                                     bbox.y - pad < vy ||
@@ -329,7 +562,6 @@ async function runAudit() {
                                     );
                                 }
 
-                                // Map actual SVG ink bounding box into viewport space via getScreenCTM()
                                 const ctm = svg.getScreenCTM();
                                 if (ctm) {
                                     const pt = svg.createSVGPoint();
@@ -351,22 +583,22 @@ async function runAudit() {
                                 }
                             }
 
-                            // Check stroke-miterlimit on spiky variants
                             if (variant === 'shout' || variant === 'explosion') {
                                 const strokedPaths = Array.from(svg.querySelectorAll('path')).filter(
-                                    (p) => p.getAttribute('stroke') && p.getAttribute('stroke') !== 'none',
+                                    (p) =>
+                                        p.getAttribute('stroke') &&
+                                        p.getAttribute('stroke') !== 'none',
                                 );
                                 for (const p of strokedPaths) {
                                     const ml = Number(p.getAttribute('stroke-miterlimit') || 4);
                                     if (ml < minMiter) {
                                         issues.push(
-                                            `[${variant}] stroke-miterlimit=${ml} < required ${minMiter} (risk of trapezoid bevel)`,
+                                            `[${variant}] stroke-miterlimit=${ml} < required ${minMiter}`,
                                         );
                                     }
                                 }
                             }
 
-                            // Raster pixel continuity audit for whisper dashed tail roots & tip
                             if (checkWhisperPixels && variant === 'whisper') {
                                 const dashedPaths = Array.from(svg.querySelectorAll('path')).filter(
                                     (p) => p.getAttribute('stroke-dasharray'),
@@ -455,7 +687,6 @@ async function runAudit() {
                             });
                         }
 
-                        // Text-inside-bubble padding check
                         if (bubbleEl && contentEl && variant !== 'underline') {
                             const br = bubbleEl.getBoundingClientRect();
                             const cr = contentEl.getBoundingClientRect();
@@ -476,7 +707,6 @@ async function runAudit() {
                         }
                     }
 
-                    // Sibling ink-box collision check in multi-item galleries
                     if (checkCollisions && inkRects.length > 1) {
                         for (let i = 0; i < inkRects.length; i += 1) {
                             for (let j = i + 1; j < inkRects.length; j += 1) {
@@ -493,17 +723,82 @@ async function runAudit() {
                         }
                     }
 
+                    // 2. Manpu SVG a11y + non-empty getBBox viewBox check
+                    if (checkManpuSvg) {
+                        const imgRoot = document.querySelector('[role="img"]');
+                        const svg = document.querySelector('#storybook-root svg');
+                        if (!imgRoot) {
+                            issues.push('Manpu mark missing role="img" accessibility container');
+                        }
+                        if (!svg) {
+                            issues.push('Manpu mark rendered no SVG element');
+                        } else {
+                            metrics.svgCount += 1;
+                            const bbox = svg.getBBox();
+                            if (bbox.width < 10 || bbox.height < 10) {
+                                issues.push(
+                                    `Manpu SVG bbox unexpectedly tiny: ${bbox.width.toFixed(1)}x${bbox.height.toFixed(1)}`,
+                                );
+                            }
+                            const vb = (svg.getAttribute('viewBox') || '0 0 100 100')
+                                .split(/\s+/)
+                                .map(Number);
+                            const [vx, vy, vw, vh] = vb;
+                            const tol = 8; // outer stroke / subtle cel shadow allowance
+                            if (
+                                bbox.x < vx - tol ||
+                                bbox.y < vy - tol ||
+                                bbox.x + bbox.width > vx + vw + tol ||
+                                bbox.y + bbox.height > vy + vh + tol
+                            ) {
+                                issues.push(
+                                    `Manpu SVG overflows viewBox: bbox=(${bbox.x.toFixed(1)},${bbox.y.toFixed(1)},${bbox.width.toFixed(1)}x${bbox.height.toFixed(1)}) vs viewBox=(${vx},${vy},${vw}x${vh})`,
+                                );
+                            }
+                        }
+                    }
+
+                    // 3. Canvas non-blank pixel check (prevents blank-mount speed line regressions)
+                    if (checkCanvasPainted) {
+                        const canvases = Array.from(document.querySelectorAll('canvas'));
+                        metrics.canvasCount = canvases.length;
+                        if (canvases.length === 0) {
+                            issues.push('Expected at least one <canvas> element but found none');
+                        }
+                        for (let ci = 0; ci < canvases.length; ci += 1) {
+                            const c = canvases[ci];
+                            if (c.width === 0 || c.height === 0) {
+                                issues.push(`Canvas #${ci} has zero dimensions (${c.width}x${c.height})`);
+                                continue;
+                            }
+                            const ctx = c.getContext('2d');
+                            if (!ctx) continue;
+                            const data = ctx.getImageData(0, 0, c.width, c.height).data;
+                            let nonTransparent = 0;
+                            // Sample stride for speed while still checking thousands of pixels
+                            for (let k = 3; k < data.length; k += 16) {
+                                if (data[k] > 10) nonTransparent += 1;
+                            }
+                            if (nonTransparent < 50) {
+                                issues.push(
+                                    `Canvas #${ci} appears blank on mount (only ${nonTransparent} sampled painted pixels)`,
+                                );
+                            }
+                        }
+                    }
+
                     return { issues, metrics };
                 },
                 {
                     checkCollisions: Boolean(spec.checkCollisions),
                     checkWhisperPixels: Boolean(spec.checkWhisperPixels),
+                    checkManpuSvg: Boolean(spec.checkManpuSvg),
+                    checkCanvasPainted: Boolean(spec.checkCanvasPainted),
                     minPadding: contracts.speechBubble.textClearance.minPaddingInsideShapePx,
                     minMiter: contracts.speechBubble.shout.minStrokeMiterlimit,
                 },
             );
 
-            // Capture screenshot
             const outPath = path.join(OUT_DIR, spec.file);
             if (spec.cropRoot) {
                 const root = page.locator('#storybook-root > *').first();
@@ -536,45 +831,32 @@ async function runAudit() {
             await page.close();
         }
 
-        // Compose a unified labeled 2x close-up contact sheet for rapid visual review
-        const closeupSpecs = STORIES.filter((s) => s.closeup);
-        const sheetPage = await context.newPage();
-        await sheetPage.setViewportSize({ width: 1380, height: 640 });
-        const tilesHtml = closeupSpecs
-            .map((s) => {
-                const b64 = fs.readFileSync(path.join(OUT_DIR, s.file)).toString('base64');
-                return `
-                    <figure class="tile">
-                        <img src="data:image/png;base64,${b64}" alt="${s.label}" />
-                        <figcaption>${s.label}</figcaption>
-                    </figure>
-                `;
-            })
-            .join('');
-        await sheetPage.setContent(`
-            <!doctype html>
-            <html>
-            <head>
-                <style>
-                    body { margin: 0; padding: 20px; background: #f8fafc; font-family: system-ui, sans-serif; }
-                    h1 { margin: 0 0 14px; font-size: 16px; color: #0f172a; }
-                    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-                    .tile { margin: 0; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 6px; overflow: hidden; }
-                    .tile img { display: block; width: 100%; height: 240px; object-fit: contain; background: #ffffff; }
-                    figcaption { padding: 8px 12px; font-size: 13px; font-weight: 700; color: #1e293b; border-top: 1px solid #e2e8f0; background: #f1f5f9; }
-                </style>
-            </head>
-            <body>
-                <h1>SpeechBubble 2x Close-Up Visual QA Contact Sheet</h1>
-                <div class="grid">${tilesHtml}</div>
-            </body>
-            </html>
-        `);
-        await sheetPage.screenshot({
-            path: path.join(OUT_DIR, 'contact-sheet-speechbubble.png'),
-            fullPage: true,
-        });
-        await sheetPage.close();
+        // Generate all 3 labeled 2x close-up contact sheets
+        await renderContactSheet(
+            context,
+            'Sheet 1: SpeechBubble 2x Close-Up Visual QA Contact Sheet',
+            'contact-sheet-speechbubble.png',
+            STORIES.filter((s) => s.sheet === 'speechbubble'),
+            3,
+            240,
+        );
+        await renderContactSheet(
+            context,
+            'Sheet 2: All 10 Manpu Emotion Marks (3D Cel) Close-Up Contact Sheet',
+            'contact-sheet-manpu.png',
+            STORIES.filter((s) => s.sheet === 'manpu'),
+            5,
+            180,
+        );
+        await renderContactSheet(
+            context,
+            'Sheet 3: SpeedLines, ScreenTone, Onomatopoeia, Layout & Transitions Contact Sheet',
+            'contact-sheet-effects.png',
+            STORIES.filter((s) => s.sheet === 'effects'),
+            3,
+            220,
+        );
+
         await context.close();
     } finally {
         await browser.close();
@@ -585,22 +867,23 @@ async function runAudit() {
 
     console.log('\n=== Visual QA Audit Summary ===');
     for (const s of report.stories) {
-        const icon = s.status === 'PASS' ? 'PASS' : 'FAIL';
         console.log(
-            `[${icon}] ${s.id} (bubbles=${s.metrics.bubbleCount}, svgs=${s.metrics.svgCount}) -> qa-artifacts/${s.file}`,
+            `[${s.status}] ${s.id} (bubbles=${s.metrics.bubbleCount}, svgs=${s.metrics.svgCount}, canvases=${s.metrics.canvasCount}) -> qa-artifacts/${s.file}`,
         );
         for (const issue of s.issues) {
             console.error(`       - ${issue}`);
         }
     }
-    console.log('Contact sheet -> qa-artifacts/contact-sheet-speechbubble.png');
-    console.log('JSON report   -> qa-artifacts/report.json\n');
+    console.log('Contact sheets -> qa-artifacts/contact-sheet-{speechbubble,manpu,effects}.png');
+    console.log('JSON report    -> qa-artifacts/report.json\n');
 
     if (report.failures.length > 0) {
         console.error(`Visual QA FAILED with ${report.failures.length} issue(s).`);
         process.exit(1);
     }
-    console.log(`Visual QA PASSED (${report.stories.length}/${report.stories.length} stories clean).`);
+    console.log(
+        `Visual QA PASSED (${report.stories.length}/${report.stories.length} stories clean).`,
+    );
 }
 
 runAudit().catch((err) => {

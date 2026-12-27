@@ -2,6 +2,16 @@
 
 All notable changes to `react-manga-effects` are documented in this file.
 
+## [0.8.0] - 2026-12-28
+
+### Changed
+- **Japanese-manga-first default on `SpeechBubble`**: `shadow` now defaults to `false` for crisp flat Japanese ink outlines out of the box (matching contemporary Japanese manga and `fukidesign.com`). Pass `shadow` (with optional `shadowStyle="solid" | "hatched" | "offset-fill"`) whenever comic offset shadows are desired.
+
+### Added
+- **Interactive `Showcase / Bubble Studio` in Storybook** (`src/stories/BubbleStudio.stories.tsx`): live visual builder for combining all 15 balloon shapes, 7 tail styles, 6 attachment directions, flat/solid/hatched/offset-fill shadows, double border, vertical Japanese text, and color presets with one-click copyable JSX output.
+- **Library-wide 26-component Visual QA Harness (`npm run qa:visual`)**: expanded from 12 to 38 stories covering every component and hook, adding Manpu SVG `role="img"` + `getBBox()` containment checks, Canvas non-blank pixel checks for `SpeedLines` / `ConcentrationLines` / `LinearSpeedLines`, 3 labeled 2× close-up contact sheets (`speechbubble`, `manpu`, `effects`), and automatic CI artifact upload in GitHub Actions.
+- Updated Storybook `Showcase / Introduction` landing guide.
+
 ## [0.7.0] - 2026-12-27
 
 ### Added

@@ -100,8 +100,9 @@ export interface SpeechBubbleProps {
     /** Dialogue text color. Default: '#111111' */
     textColor?: string;
     /**
-     * Toggles the offset shadow layer. Set to `false` for crisp flat Japanese ink (fukidesign.com style).
-     * @default true
+     * Toggles the offset shadow layer. Defaults to `false` for crisp flat Japanese manga ink;
+     * set to `true` for comic offset shadows (`solid`, `hatched`, or `offset-fill`).
+     * @default false
      */
     shadow?: boolean;
     /**
@@ -184,7 +185,7 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
     borderColor = '#111111',
     borderWidth = 3,
     textColor = '#111111',
-    shadow = true,
+    shadow = false,
     shadowStyle = 'solid',
     doubleBorder = false,
     className = '',

@@ -31,6 +31,17 @@ jobs:
       # silently across the 8 -> 10 upgrade until it was built by hand.
       - run: npm run build-storybook
 
-      # Real-browser Visual QA gate: audits SVG viewBox clipping, text clearance,
-      # sibling ink-box overlaps, miterlimit, and whisper dash pixel continuity.
+      # Real-browser Visual QA gate: audits all 26 components + 2 hooks
+      # (SVG viewBox clipping, text clearance, sibling ink-box overlaps,
+      # miterlimit, whisper dash pixel continuity, and Canvas non-blank check).
       - run: npm run qa:visual
+
+      - name: Upload Visual QA contact sheets
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: visual-qa-contact-sheets
+          path: |
+            qa-artifacts/contact-sheet-*.png
+            qa-artifacts/report.json
+          retention-days: 7

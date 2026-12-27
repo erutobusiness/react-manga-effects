@@ -73,7 +73,7 @@ const meta = {
         },
         shadow: {
             control: 'boolean',
-            table: { category: 'Style', defaultValue: { summary: 'true' } },
+            table: { category: 'Style', defaultValue: { summary: 'false' } },
         },
         shadowStyle: {
             control: 'select',
@@ -134,7 +134,6 @@ export const WhisperDialogue: Story = {
 export const FlashInnerVoice: Story = {
     args: {
         variant: 'flash',
-        shadow: false,
         children: 'まさか…あの時の！？',
     },
 };

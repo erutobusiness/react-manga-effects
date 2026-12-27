@@ -59,13 +59,18 @@ describe('SpeechBubble', () => {
         expect(thought.querySelectorAll('circle').length).toBeGreaterThanOrEqual(3);
     });
 
-    it('supports toggling shadow=false and all shadowStyle modes plus doubleBorder', () => {
-        const { container: flat } = render(
-            <SpeechBubble variant="normal" shadow={false}>
-                影なし
+    it('defaults to crisp flat Japanese manga ink (shadow=false) and supports all shadowStyle modes plus doubleBorder', () => {
+        const { container: defaultFlat } = render(
+            <SpeechBubble variant="normal">影なしデフォルト</SpeechBubble>,
+        );
+        expect(defaultFlat.firstElementChild?.getAttribute('data-shadow')).toBe('none');
+
+        const { container: withSolid } = render(
+            <SpeechBubble variant="normal" shadow>
+                黒ベタ影
             </SpeechBubble>,
         );
-        expect(flat.firstElementChild?.getAttribute('data-shadow')).toBe('none');
+        expect(withSolid.firstElementChild?.getAttribute('data-shadow')).toBe('solid');
 
         const styles: SpeechBubbleShadowStyle[] = ['solid', 'hatched', 'offset-fill'];
         for (const shadowStyle of styles) {

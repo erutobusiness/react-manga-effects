@@ -19,9 +19,9 @@ describe('SpeechBubble', () => {
         expect(root.getAttribute('data-tail')).toBe('bottom-right');
     });
 
-    it('renders SVG burst for shout and cloud + trail dots for thought', () => {
+    it('renders unified SVG path for shout and cloud + 3 trail circles for thought', () => {
         const { container: shout } = render(<SpeechBubble variant="shout">WHAT?!</SpeechBubble>);
-        expect(shout.querySelector('polygon')).not.toBeNull();
+        expect(shout.querySelector('path')).not.toBeNull();
 
         const { container: thought } = render(
             <SpeechBubble variant="thought" tailPosition="bottom-left">
@@ -29,9 +29,10 @@ describe('SpeechBubble', () => {
             </SpeechBubble>,
         );
         expect(thought.querySelector('path')).not.toBeNull();
+        expect(thought.querySelectorAll('circle').length).toBeGreaterThanOrEqual(3);
     });
 
-    it('supports vertical Japanese lettering mode and hides tail when tailPosition is none', () => {
+    it('supports vertical Japanese lettering mode and renders closed oval without tail when tailPosition is none', () => {
         const { container } = render(
             <SpeechBubble writingMode="vertical" tailPosition="none" animate="pop">
                 まてっ！
@@ -39,6 +40,8 @@ describe('SpeechBubble', () => {
         );
         const root = container.firstElementChild as HTMLElement;
         expect(root.getAttribute('data-writing-mode')).toBe('vertical');
-        expect(container.querySelector('svg')).toBeNull();
+        const path = container.querySelector('svg path');
+        expect(path?.getAttribute('d')).toContain('A ');
+        expect(path?.getAttribute('d')).not.toContain('Q ');
     });
 });

@@ -2,11 +2,15 @@ import React from 'react';
 import { SpeedLines } from '../SpeedLines';
 import { SpeedLinesProps } from '../../types';
 
-export type ConcentrationPreset = 'intense' | 'subtle' | 'darkened';
+export type ConcentrationPreset = 'intense' | 'subtle' | 'darkened' | 'anime';
 
 export interface ConcentrationLinesProps extends SpeedLinesProps {
     /**
      * Visual intensity preset tuned for manga attention/focus lines.
+     * - `'subtle'`: light static attention framing
+     * - `'intense'`: classic high-contrast black ink burst
+     * - `'darkened'`: heavy dramatic focus with edge vignette
+     * - `'anime'`: cel-anime cut-in palette (deep indigo + cobalt + hot pink accents)
      * Any explicit `SpeedLinesProps` override the preset defaults.
      * @default 'intense'
      */
@@ -18,27 +22,25 @@ export interface ConcentrationLinesProps extends SpeedLinesProps {
     vignette?: boolean;
 }
 
-const PRESETS: Record<
-    ConcentrationPreset,
-    Required<
-        Pick<
-            SpeedLinesProps,
-            | 'lineCount'
-            | 'innerRadius'
-            | 'minLength'
-            | 'maxLength'
-            | 'color'
-            | 'animated'
-            | 'animationSpeed'
-        >
-    > & { vignette: boolean }
-> = {
+interface PresetConfig {
+    lineCount: number;
+    innerRadius: number;
+    minLength: number;
+    maxLength: number;
+    color: string;
+    accentColors?: string[];
+    animated: boolean;
+    animationSpeed: number;
+    vignette: boolean;
+}
+
+const PRESETS: Record<ConcentrationPreset, PresetConfig> = {
     subtle: {
         lineCount: 64,
         innerRadius: 38,
         minLength: 16,
         maxLength: 36,
-        color: 'rgba(0, 0, 0, 0.35)',
+        color: 'rgba(17, 24, 39, 0.35)',
         animated: false,
         animationSpeed: 0.6,
         vignette: false,
@@ -48,7 +50,7 @@ const PRESETS: Record<
         innerRadius: 28,
         minLength: 28,
         maxLength: 58,
-        color: 'rgba(0, 0, 0, 0.85)',
+        color: 'rgba(15, 23, 42, 0.88)',
         animated: true,
         animationSpeed: 1.4,
         vignette: false,
@@ -63,6 +65,17 @@ const PRESETS: Record<
         animationSpeed: 0.8,
         vignette: true,
     },
+    anime: {
+        lineCount: 150,
+        innerRadius: 30,
+        minLength: 28,
+        maxLength: 62,
+        color: '#1a1446',
+        accentColors: ['#5b5ce6', '#7c3aed', '#f43f8e'],
+        animated: true,
+        animationSpeed: 1.3,
+        vignette: false,
+    },
 };
 
 export const ConcentrationLines: React.FC<ConcentrationLinesProps> = ({
@@ -71,6 +84,7 @@ export const ConcentrationLines: React.FC<ConcentrationLinesProps> = ({
     center = { x: 50, y: 50 },
     lineCount,
     color,
+    accentColors,
     minLength,
     maxLength,
     innerRadius,
@@ -96,6 +110,7 @@ export const ConcentrationLines: React.FC<ConcentrationLinesProps> = ({
             center={center}
             lineCount={lineCount ?? defaults.lineCount}
             color={color ?? defaults.color}
+            accentColors={accentColors ?? defaults.accentColors}
             minLength={minLength ?? defaults.minLength}
             maxLength={maxLength ?? defaults.maxLength}
             innerRadius={innerRadius ?? defaults.innerRadius}

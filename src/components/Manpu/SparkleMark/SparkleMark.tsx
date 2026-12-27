@@ -4,15 +4,23 @@ import styles from './SparkleMark.module.css';
 
 export interface SparkleMarkProps extends ManpuBaseProps {
     /**
-     * Primary color.
-     * @default '#ffd700'
+     * Primary fill color of the manga sparkle burst.
+     * @default '#facc15'
      */
     color?: string;
 }
 
+const INK = '#1a1423';
+const MAIN_STAR =
+    'M 46 8 C 50 32 58 40 82 44 C 58 48 50 56 46 80 C 42 56 34 48 10 44 C 34 40 42 32 46 8 Z';
+const SUB_STAR_TOP =
+    'M 78 10 C 80 18 83 21 91 23 C 83 25 80 28 78 36 C 76 28 73 25 65 23 C 73 21 76 18 78 10 Z';
+const SUB_STAR_BOTTOM =
+    'M 76 62 C 78 70 81 73 89 75 C 81 77 78 80 76 88 C 74 80 71 77 63 75 C 71 73 74 70 76 62 Z';
+
 export const SparkleMark: React.FC<SparkleMarkProps> = ({
     size = 100,
-    color = '#ffd700',
+    color = '#facc15',
     mode = '2d',
     variant = 'static',
     angle = 0,
@@ -20,7 +28,7 @@ export const SparkleMark: React.FC<SparkleMarkProps> = ({
     className = '',
     style,
 }) => {
-    const gradientId = useManpuId('sparkle-grad');
+    const uid = useManpuId('sparkle');
     const animationClass = variant === 'anime' ? styles['animate-twinkle'] : '';
     const is3D = mode === '3d';
 
@@ -35,39 +43,52 @@ export const SparkleMark: React.FC<SparkleMarkProps> = ({
         >
             <defs>
                 {is3D && (
-                    <>
-                        <radialGradient id={`${gradientId}-body`} cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stopColor="white" style={{ stopOpacity: 1 }} />
-                            <stop offset="20%" stopColor={color} style={{ stopOpacity: 0.85 }} />
-                            <stop offset="100%" stopColor={color} style={{ stopOpacity: 0 }} />
-                        </radialGradient>
-                        <filter
-                            id={`${gradientId}-glow`}
-                            x="-50%"
-                            y="-50%"
-                            width="200%"
-                            height="200%"
-                        >
-                            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
-                            <feMerge>
-                                <feMergeNode in="coloredBlur" />
-                                <feMergeNode in="SourceGraphic" />
-                            </feMerge>
-                        </filter>
-                    </>
+                    <radialGradient id={`${uid}-core`} cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stopColor="white" stopOpacity="1" />
+                        <stop offset="48%" stopColor={color} stopOpacity="1" />
+                        <stop offset="100%" stopColor={color} stopOpacity="1" />
+                    </radialGradient>
                 )}
             </defs>
 
+            {/* Hard cel offset shadows */}
+            {is3D && (
+                <g transform="translate(3, 3.5)" fill={INK} opacity="0.22">
+                    <path d={MAIN_STAR} />
+                    <path d={SUB_STAR_TOP} />
+                    <path d={SUB_STAR_BOTTOM} />
+                </g>
+            )}
+
+            {/* Main 4-point manga flash + 2 companion twinkle stars */}
             <path
-                d="M 50 10
-                   C 55 35 65 45 90 50
-                   C 65 55 55 65 50 90
-                   C 45 65 35 55 10 50
-                   C 35 45 45 35 50 10 Z"
-                fill={is3D ? `url(#${gradientId}-body)` : color}
-                stroke={is3D ? 'none' : color}
-                filter={is3D ? `url(#${gradientId}-glow)` : 'none'}
+                d={MAIN_STAR}
+                fill={is3D ? `url(#${uid}-core)` : color}
+                stroke={INK}
+                strokeWidth="3.4"
+                strokeLinejoin="round"
             />
+            <path
+                d={SUB_STAR_TOP}
+                fill={color}
+                stroke={INK}
+                strokeWidth="2.6"
+                strokeLinejoin="round"
+            />
+            <path
+                d={SUB_STAR_BOTTOM}
+                fill={color}
+                stroke={INK}
+                strokeWidth="2.6"
+                strokeLinejoin="round"
+            />
+
+            {/* Crisp bright core diamond */}
+            <path d="M 46 31 L 52 44 L 46 57 L 40 44 Z" fill="white" opacity="0.9" />
+
+            {/* Tiny floating glint dots */}
+            <circle cx="20" cy="74" r="3.4" fill={color} stroke={INK} strokeWidth="2.2" />
+            <circle cx="24" cy="18" r="2.6" fill="white" stroke={INK} strokeWidth="2" />
         </ManpuContainer>
     );
 };

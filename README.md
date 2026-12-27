@@ -93,14 +93,14 @@ export function MangaHero() {
 
 ### `SpeedLines` / `ConcentrationLines` / `LinearSpeedLines`
 
-- **`SpeedLines`**: `center` (`{ x: 50, y: 50 }`), `lineCount` (`60`), `color` (`'rgba(0, 0, 0, 0.6)'`), `minLength` (`30`), `maxLength` (`60`), `innerRadius` (`0`), `animated` (`false`), `animationSpeed` (`1`).
-- **`ConcentrationLines`**: extends `SpeedLinesProps` with `preset?: 'subtle' | 'intense' | 'darkened'` (default `'intense'`) and `vignette?: boolean`.
+- **`SpeedLines`**: `center` (`{ x: 50, y: 50 }`), `lineCount` (`60`), `color` (`'rgba(0, 0, 0, 0.6)'`), `accentColors?: string[]`, `minLength` (`30`), `maxLength` (`60`), `innerRadius` (`0`), `animated` (`false`), `animationSpeed` (`1`).
+- **`ConcentrationLines`**: extends `SpeedLinesProps` with `preset?: 'subtle' | 'intense' | 'darkened' | 'anime'` (default `'intense'`) and `vignette?: boolean`.
 - **`LinearSpeedLines`**: `direction?: 'horizontal' | 'vertical'`, `angle?: number`, `lineCount` (`50`), `color`, `minLength` (`20`), `maxLength` (`65`), `speed` (`1`), `animated` (`true`), `reverse` (`false`).
 
 ### `SpeechBubble`, `Onomatopoeia`, `ScreenShake`
 
-- **`SpeechBubble`**: `children`, `variant` (`'normal' | 'shout' | 'thought' | 'whisper' | 'narration'`), `tailPosition` (`'bottom-left' | 'bottom-right' | 'top-left' | 'top-right' | 'left' | 'right' | 'none'`), `writingMode` (`'horizontal' | 'vertical'`), `animate` (`'none' | 'pop' | 'shake'`), `backgroundColor`, `borderColor`, `borderWidth` (`3`), `textColor`, `shadow` (`true`).
-- **`Onomatopoeia`**: `text` or `children`, `variant` (`'impact' | 'rumble' | 'brake' | 'bounce' | 'pulse' | 'float'`), `intensity` (`'low' | 'medium' | 'high'`), `color`, `strokeColor`, `strokeWidth` (`5`), `shadowColor`, `fontSize` (`'3rem'`), `fontFamily`, `angle` (`-6`), `writingMode` (`'horizontal' | 'vertical'`), `loop`.
+- **`SpeechBubble`**: `children`, `variant` (`'normal' | 'shout' | 'thought' | 'whisper' | 'narration'`), `tailPosition` (`'bottom-left' | 'bottom-right' | 'top-left' | 'top-right' | 'left' | 'right' | 'none'`), `writingMode` (`'horizontal' | 'vertical'`), `animate` (`'none' | 'pop' | 'shake'`), `backgroundColor`, `borderColor`, `borderWidth` (`3`), `textColor`, `shadow` (`true`). Dynamically measures content via `ResizeObserver` and renders seamless unified SVG paths with zero aspect-ratio distortion.
+- **`Onomatopoeia`**: `text` or `children`, `variant` (`'impact' | 'rumble' | 'brake' | 'bounce' | 'pulse' | 'float'`), `intensity` (`'low' | 'medium' | 'high'`), `color`, `strokeColor`, `strokeWidth` (`6`), `outerOutlineColor`, `shadowColor`, `fontSize` (`'3rem'`), `fontFamily`, `angle` (`-6`), `writingMode` (`'horizontal' | 'vertical'`), `stagger` (`true`), `roughInk` (`false`), `loop`.
 - **`ScreenShake`**: `children`, `active` (`true`), `intensity` (`40`, 0-100), `duration` (`400`), `direction` (`'random' | 'horizontal' | 'vertical'`), `loop` (`false`), `trigger`, `onComplete`.
 
 ### `IrisWipe` & Manga Transitions

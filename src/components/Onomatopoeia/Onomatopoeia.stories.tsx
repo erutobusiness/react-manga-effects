@@ -42,6 +42,14 @@ const meta = {
             control: { type: 'range', min: -45, max: 45, step: 1 },
             table: { category: 'Layout' },
         },
+        stagger: {
+            control: 'boolean',
+            table: { category: 'Layout', defaultValue: { summary: 'true' } },
+        },
+        roughInk: {
+            control: 'boolean',
+            table: { category: 'Appearance', defaultValue: { summary: 'false' } },
+        },
         loop: { control: 'boolean', table: { category: 'Animation' } },
     },
 } satisfies Meta<typeof Onomatopoeia>;
@@ -94,11 +102,14 @@ export const ImpactDon: Story = {
         text: 'ドン!!',
         variant: 'impact',
         intensity: 'high',
-        color: '#111111',
-        strokeColor: '#ffffff',
-        strokeWidth: 7,
+        color: '#1a1423',
+        strokeColor: '#fde047',
+        outerOutlineColor: '#1a1423',
+        strokeWidth: 8,
         fontSize: '4.5rem',
         angle: -8,
+        stagger: true,
+        roughInk: true,
     },
     render: (args) => <Replayable {...args} />,
 };

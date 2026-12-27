@@ -9,6 +9,7 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
     center = { x: 50, y: 50 },
     lineCount = 60,
     color = 'rgba(0, 0, 0, 0.6)',
+    accentColors,
     minLength = 30,
     maxLength = 60,
     innerRadius = 0,
@@ -17,6 +18,7 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
     className = '',
     style,
 }) => {
+    const accentKey = accentColors?.join('|') ?? '';
     const safeCenter = sanitizePoint(center);
     const safeLineCount = Math.round(clamp(lineCount, 0, 1000, 60));
     const [safeMinLength, safeMaxLength] = sanitizeRange(minLength, maxLength, 0, 100, 30, 60);
@@ -51,15 +53,17 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
         }
         // Generate 3 sets of lines for chaotic swapping
         const framesToGenerate = animated ? 3 : 1;
+        const accents = accentKey ? accentKey.split('|') : undefined;
         framesRef.current = Array.from({ length: framesToGenerate }, () =>
             generateLines({
                 lineCount: safeLineCount,
                 minLength: safeMinLength,
                 maxLength: safeMaxLength,
+                accentColors: accents,
             }),
         );
         currentFrameRef.current = 0;
-    }, [safeLineCount, safeMinLength, safeMaxLength, animated]);
+    }, [safeLineCount, safeMinLength, safeMaxLength, animated, accentKey]);
 
     // Handle Resize
     const handleResize = useCallback(() => {

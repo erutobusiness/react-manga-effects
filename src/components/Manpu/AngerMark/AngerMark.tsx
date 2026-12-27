@@ -4,20 +4,27 @@ import styles from './AngerMark.module.css';
 
 export interface AngerMarkProps extends ManpuBaseProps {
     /**
-     * Primary color of the mark.
-     * @default '#ff0000'
+     * Primary fill color of the throbbing vein mark.
+     * @default '#ef4444'
      */
     color?: string;
 }
 
-const PATH_TL = 'M 45 15 Q 48 45 15 45 A 5 5 0 0 1 15 35 Q 38 35 35 15 A 5 5 0 0 1 45 15 Z';
-const PATH_TR = 'M 55 15 Q 52 45 85 45 A 5 5 0 0 0 85 35 Q 62 35 65 15 A 5 5 0 0 0 55 15 Z';
-const PATH_BL = 'M 45 85 Q 48 55 15 55 A 5 5 0 0 0 15 65 Q 38 65 35 85 A 5 5 0 0 0 45 85 Z';
-const PATH_BR = 'M 55 85 Q 52 55 85 55 A 5 5 0 0 1 85 65 Q 62 65 65 85 A 5 5 0 0 1 55 85 Z';
+const INK = '#1a1423';
+
+// Four sharp curved manga vein quadrants with expressive tapered tips
+const PATH_TL =
+    'M 44 12 C 45 34 35 44 12 44 C 9 44 9 36 13 35 C 29 34 34 28 35 13 C 36 9 44 9 44 12 Z';
+const PATH_TR =
+    'M 56 12 C 55 34 65 44 88 44 C 91 44 91 36 87 35 C 71 34 66 28 65 13 C 64 9 56 9 56 12 Z';
+const PATH_BL =
+    'M 44 88 C 45 66 35 56 12 56 C 9 56 9 64 13 65 C 29 66 34 72 35 87 C 36 91 44 91 44 88 Z';
+const PATH_BR =
+    'M 56 88 C 55 66 65 56 88 56 C 91 56 91 64 87 65 C 71 66 66 72 65 87 C 64 91 56 91 56 88 Z';
 
 export const AngerMark: React.FC<AngerMarkProps> = ({
     size = 100,
-    color = '#ff0000',
+    color = '#ef4444',
     mode = '2d',
     variant = 'static',
     angle = 0,
@@ -25,7 +32,7 @@ export const AngerMark: React.FC<AngerMarkProps> = ({
     className = '',
     style,
 }) => {
-    const gradientId = useManpuId('anger-grad');
+    const uid = useManpuId('anger');
     const animationClass = variant === 'anime' ? styles['animate-pulse'] : '';
     const is3D = mode === '3d';
 
@@ -40,62 +47,59 @@ export const AngerMark: React.FC<AngerMarkProps> = ({
         >
             <defs>
                 {is3D && (
-                    <>
-                        <linearGradient
-                            id={`${gradientId}-body`}
-                            x1="0%"
-                            y1="0%"
-                            x2="100%"
-                            y2="100%"
-                        >
-                            <stop offset="0%" stopColor={color} style={{ stopOpacity: 1 }} />
-                            <stop offset="100%" stopColor={color} style={{ stopOpacity: 0.8 }} />
-                        </linearGradient>
-                        <linearGradient
-                            id={`${gradientId}-highlight`}
-                            x1="0%"
-                            y1="0%"
-                            x2="100%"
-                            y2="100%"
-                        >
-                            <stop offset="0%" stopColor="white" style={{ stopOpacity: 0.9 }} />
-                            <stop offset="100%" stopColor="white" style={{ stopOpacity: 0 }} />
-                        </linearGradient>
-                        <filter
-                            id={`${gradientId}-shadow`}
-                            x="-20%"
-                            y="-20%"
-                            width="140%"
-                            height="140%"
-                        >
-                            <feDropShadow dx="1" dy="1" stdDeviation="1.5" floodOpacity="0.4" />
-                        </filter>
-                    </>
+                    <clipPath id={`${uid}-clip`}>
+                        <path d={PATH_TL} />
+                        <path d={PATH_TR} />
+                        <path d={PATH_BL} />
+                        <path d={PATH_BR} />
+                    </clipPath>
                 )}
             </defs>
 
-            <g
-                fill={is3D ? `url(#${gradientId}-body)` : color}
-                filter={is3D ? `url(#${gradientId}-shadow)` : 'none'}
-            >
+            {/* Crisp hard manga offset shadow in 3d cel mode */}
+            {is3D && (
+                <g transform="translate(3, 3.5)" fill={INK} opacity="0.28">
+                    <path d={PATH_TL} />
+                    <path d={PATH_TR} />
+                    <path d={PATH_BL} />
+                    <path d={PATH_BR} />
+                </g>
+            )}
+
+            {/* Main colored vein quadrants with bold ink outlines */}
+            <g fill={color} stroke={INK} strokeWidth="3.2" strokeLinejoin="round">
                 <path d={PATH_TL} />
                 <path d={PATH_TR} />
                 <path d={PATH_BL} />
                 <path d={PATH_BR} />
             </g>
 
+            {/* Two-tone anime cel shading band clipped inside the veins */}
             {is3D && (
-                <g
-                    stroke={`url(#${gradientId}-highlight)`}
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    fill="none"
-                    opacity="0.6"
-                >
-                    <path d="M 38 20 Q 40 35 25 38" />
-                    <path d="M 62 20 Q 60 35 75 38" />
+                <g clipPath={`url(#${uid}-clip)`}>
+                    <rect x="0" y="54" width="100" height="46" fill={INK} opacity="0.18" />
                 </g>
             )}
+
+            {/* Sharp white manga specular streaks along the upper curves */}
+            <g
+                stroke="white"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                fill="none"
+                opacity={is3D ? 0.85 : 0.6}
+            >
+                <path d="M 38 17 C 37 28 32 35 20 37" />
+                <path d="M 62 17 C 63 28 68 35 80 37" />
+            </g>
+
+            {/* Tiny snapping tension ticks around the corners */}
+            <g stroke={INK} strokeWidth="2.6" strokeLinecap="round">
+                <line x1="18" y1="18" x2="23" y2="23" />
+                <line x1="82" y1="18" x2="77" y2="23" />
+                <line x1="18" y1="82" x2="23" y2="77" />
+                <line x1="82" y1="82" x2="77" y2="77" />
+            </g>
         </ManpuContainer>
     );
 };

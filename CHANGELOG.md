@@ -2,6 +2,17 @@
 
 All notable changes to `react-manga-effects` are documented in this file.
 
+## [0.6.0] - 2026-12-27
+
+### Changed (Visual & Craft Redesign)
+- **`SpeechBubble`**: rebuilt from the ground up with `ResizeObserver` + true-pixel unified SVG geometry (`bubblePaths.ts`). Normal/whisper balloons now fuse body and curved tail into one seamless inked contour with unified hard offset shadow; `shout` uses concave Bézier spikes with rhythmic major/minor reach; `thought` uses circular-arc cloud puffs and 3 curved trailing dots with zero aspect-ratio stretching.
+- **All 10 Manpu emotion marks**: redesigned with consistent cel-anime/manga craft — bold ink contours (`#1a1423`), two-tone clipped cel shading, crisp white specular highlights, and hard offset shadows (removing blurry `feDropShadow` filters).
+  - `ShockMark`: replaced 3 basic triangles with a descending gloomy wash + 12 irregular G-pen tapered vertical strokes and dry-brush accent dashes.
+  - `MoyamoyaMark`: replaced the flat cloud icon with multi-layered chaotic tangled ink loops and agitated sparks over a subtle mist wash.
+  - `SparkleMark`, `SweatMark`, `TearMark`, `HeartMark`, `AngerMark`, `SleepBubble`, `ExclamationMark`, `QuestionMark`: upgraded silhouettes, ink contours, highlights, and companion splashes/stars.
+- **`SpeedLines` & `ConcentrationLines`**: upgraded radial line generator to stratified angular placement with 3-tier ink line weights (hairline / medium / bold wedges), added `accentColors?: string[]` support, and added the `'anime'` preset to `ConcentrationLines`.
+- **`Onomatopoeia`**: added per-character manga stagger rhythm (`stagger`, default `true`), double ink outline (`outerOutlineColor`), and optional SVG ink-edge displacement (`roughInk`).
+
 ## [0.5.1] - 2026-12-27
 
 ### Fixed

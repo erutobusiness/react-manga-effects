@@ -99,10 +99,10 @@ export const AllVariantsGallery: Story = {
             style={{
                 display: 'flex',
                 flexWrap: 'wrap',
-                gap: 36,
+                gap: 54,
                 alignItems: 'center',
                 justifyContent: 'center',
-                padding: 24,
+                padding: 36,
             }}
         >
             <SpeechBubble variant="normal" tailPosition="bottom-left">

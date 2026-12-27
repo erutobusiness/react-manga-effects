@@ -4,15 +4,19 @@ import styles from './SweatMark.module.css';
 
 export interface SweatMarkProps extends ManpuBaseProps {
     /**
-     * Primary color of the mark.
-     * @default '#00bfff'
+     * Primary fill color of the sweat drop.
+     * @default '#38bdf8'
      */
     color?: string;
 }
 
+const INK = '#1a1423';
+const DROP_PATH =
+    'M 52 7 C 52 7 20 44 20 65 C 20 82 34 93 50 93 C 66 93 80 82 80 65 C 80 44 52 7 52 7 Z';
+
 export const SweatMark: React.FC<SweatMarkProps> = ({
     size = 100,
-    color = '#00bfff',
+    color = '#38bdf8',
     mode = '2d',
     variant = 'static',
     angle = 0,
@@ -20,7 +24,7 @@ export const SweatMark: React.FC<SweatMarkProps> = ({
     className = '',
     style,
 }) => {
-    const gradientId = useManpuId('sweat-grad');
+    const uid = useManpuId('sweat');
     const animationClass = variant === 'anime' ? styles['animate-drop'] : '';
     const is3D = mode === '3d';
 
@@ -35,65 +39,45 @@ export const SweatMark: React.FC<SweatMarkProps> = ({
         >
             <defs>
                 {is3D && (
-                    <>
-                        <linearGradient
-                            id={`${gradientId}-body`}
-                            x1="30%"
-                            y1="20%"
-                            x2="70%"
-                            y2="80%"
-                        >
-                            <stop offset="0%" stopColor={color} style={{ stopOpacity: 0.8 }} />
-                            <stop offset="100%" stopColor={color} style={{ stopOpacity: 1 }} />
-                        </linearGradient>
-                        <linearGradient
-                            id={`${gradientId}-highlight`}
-                            x1="0%"
-                            y1="0%"
-                            x2="100%"
-                            y2="100%"
-                        >
-                            <stop offset="0%" stopColor="white" style={{ stopOpacity: 0.9 }} />
-                            <stop offset="40%" stopColor="white" style={{ stopOpacity: 0.1 }} />
-                            <stop offset="100%" stopColor="white" style={{ stopOpacity: 0 }} />
-                        </linearGradient>
-                        <filter
-                            id={`${gradientId}-shadow`}
-                            x="-20%"
-                            y="-20%"
-                            width="140%"
-                            height="140%"
-                        >
-                            <feDropShadow dx="2" dy="2" stdDeviation="2" floodOpacity="0.3" />
-                        </filter>
-                    </>
+                    <clipPath id={`${uid}-clip`}>
+                        <path d={DROP_PATH} />
+                    </clipPath>
                 )}
             </defs>
 
-            <path
-                d="M 50 5
-                   C 50 5 20 45 20 65
-                   A 30 30 0 0 0 80 65
-                   C 80 45 50 5 50 5 Z"
-                fill={is3D ? `url(#${gradientId}-body)` : color}
-                stroke={is3D ? 'none' : color}
-                strokeWidth="0"
-                filter={is3D ? `url(#${gradientId}-shadow)` : 'none'}
-            />
+            {/* Crisp cel offset shadow */}
+            {is3D && <path d={DROP_PATH} transform="translate(3.5, 4)" fill={INK} opacity="0.24" />}
 
+            {/* Main drop body */}
+            <path d={DROP_PATH} fill={color} />
+
+            {/* Two-tone crescent cel shadow clipped inside the drop */}
             {is3D && (
-                <>
+                <g clipPath={`url(#${uid}-clip)`}>
                     <path
-                        d="M 45 20 C 35 35 30 50 30 65 A 10 10 0 0 0 32 70"
-                        stroke={`url(#${gradientId}-highlight)`}
-                        strokeWidth="4"
-                        strokeLinecap="round"
-                        fill="none"
-                        opacity="0.8"
+                        d="M 64 26 C 72 48 68 74 44 86 C 64 96 86 82 84 58 C 82 40 72 30 64 26 Z"
+                        fill={INK}
+                        opacity="0.22"
                     />
-                    <circle cx="65" cy="55" r="4" fill="white" opacity="0.6" />
-                </>
+                </g>
             )}
+
+            {/* Bold manga ink outline */}
+            <path d={DROP_PATH} fill="none" stroke={INK} strokeWidth="3.8" strokeLinejoin="round" />
+
+            {/* Crisp white banana specular reflection + dot */}
+            <path
+                d="M 41 34 C 33 47 30 58 32 68"
+                fill="none"
+                stroke="white"
+                strokeWidth="5.2"
+                strokeLinecap="round"
+                opacity="0.92"
+            />
+            <circle cx="36" cy="77" r="3" fill="white" opacity="0.9" />
+
+            {/* Tiny trailing splash droplet */}
+            <circle cx="77" cy="24" r="4.5" fill={color} stroke={INK} strokeWidth="2.6" />
         </ManpuContainer>
     );
 };

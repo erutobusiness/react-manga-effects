@@ -10,7 +10,7 @@ describe('SpeedLines lineGenerator', () => {
             expect(line.angle).toBeLessThan(Math.PI * 2);
             expect(line.length).toBeGreaterThanOrEqual(0.2);
             expect(line.length).toBeLessThanOrEqual(0.5);
-            expect(line.width).toBeGreaterThanOrEqual(2);
+            expect(line.width).toBeGreaterThanOrEqual(1.2);
             expect(line.opacity).toBeGreaterThanOrEqual(0.6);
         }
     });

@@ -8,11 +8,14 @@ const VARIANTS: OnomatopoeiaVariant[] = ['impact', 'rumble', 'brake', 'bounce', 
 
 describe('Onomatopoeia', () => {
     it('renders text prop and supports children fallback', () => {
-        const { getByText, rerender } = render(<Onomatopoeia text="ドン!!" />);
-        expect(getByText('ドン!!')).toBeInTheDocument();
+        const { container, rerender } = render(<Onomatopoeia text="ドン!!" />);
+        expect(container.textContent).toBe('ドン!!');
+        expect((container.firstElementChild as HTMLElement).getAttribute('aria-label')).toBe(
+            'ドン!!',
+        );
 
-        rerender(<Onomatopoeia>ゴゴゴゴ</Onomatopoeia>);
-        expect(getByText('ゴゴゴゴ')).toBeInTheDocument();
+        rerender(<Onomatopoeia stagger={false}>ゴゴゴゴ</Onomatopoeia>);
+        expect(container.textContent).toBe('ゴゴゴゴ');
     });
 
     it.each(VARIANTS)('applies variant=%s metadata and styling', (variant) => {

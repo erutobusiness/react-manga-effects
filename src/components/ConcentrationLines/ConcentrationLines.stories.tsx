@@ -18,7 +18,7 @@ const meta = {
     argTypes: {
         preset: {
             control: 'radio',
-            options: ['subtle', 'intense', 'darkened'],
+            options: ['subtle', 'intense', 'darkened', 'anime'],
             table: { category: 'Preset', defaultValue: { summary: 'intense' } },
         },
         vignette: {
@@ -93,6 +93,15 @@ export const Darkened: Story = {
     args: { preset: 'darkened' },
     render: (args) => (
         <SceneFrame caption="IMPOSSIBLE...">
+            <ConcentrationLines {...args} />
+        </SceneFrame>
+    ),
+};
+
+export const AnimeCutIn: Story = {
+    args: { preset: 'anime' },
+    render: (args) => (
+        <SceneFrame caption="CUT-IN!!">
             <ConcentrationLines {...args} />
         </SceneFrame>
     ),

@@ -4,11 +4,16 @@ import styles from './SleepBubble.module.css';
 
 export interface SleepBubbleProps extends ManpuBaseProps {
     /**
-     * Primary tint/stroke color of the bubble.
+     * Primary tint/outline color of the sleep bubble.
      * @default '#ffffff'
      */
     color?: string;
 }
+
+const INK = '#1a1423';
+// Balloon-like manga snot bubble with a subtle tapered pinch toward the nose (top-left)
+const BUBBLE_PATH =
+    'M 18 22 C 26 20 34 15 50 15 C 74 15 90 32 90 54 C 90 76 73 91 52 91 C 31 91 17 75 17 55 C 17 41 21 31 18 22 Z';
 
 export const SleepBubble: React.FC<SleepBubbleProps> = ({
     size = 100,
@@ -20,10 +25,11 @@ export const SleepBubble: React.FC<SleepBubbleProps> = ({
     className = '',
     style,
 }) => {
-    const gradientId = useManpuId('sleep-grad');
+    const uid = useManpuId('sleep');
     const animationClass = variant === 'anime' ? styles['animate-breathe'] : '';
     const is3D = mode === '3d';
-    const strokeColor = color === '#ffffff' ? '#87ceeb' : color;
+    const tintColor = color === '#ffffff' ? '#bae6fd' : color;
+    const outlineColor = color === '#ffffff' ? '#0284c7' : INK;
 
     return (
         <ManpuContainer
@@ -37,53 +43,61 @@ export const SleepBubble: React.FC<SleepBubbleProps> = ({
             <defs>
                 {is3D && (
                     <>
-                        <radialGradient id={`${gradientId}-body`} cx="40%" cy="40%" r="50%">
-                            <stop offset="0%" stopColor="white" style={{ stopOpacity: 0.9 }} />
-                            <stop
-                                offset="100%"
-                                stopColor={strokeColor}
-                                style={{ stopOpacity: 0.45 }}
-                            />
+                        <radialGradient id={`${uid}-body`} cx="38%" cy="34%" r="62%">
+                            <stop offset="0%" stopColor="white" stopOpacity="0.96" />
+                            <stop offset="68%" stopColor={tintColor} stopOpacity="0.58" />
+                            <stop offset="100%" stopColor={tintColor} stopOpacity="0.88" />
                         </radialGradient>
-                        <filter
-                            id={`${gradientId}-shadow`}
-                            x="-20%"
-                            y="-20%"
-                            width="140%"
-                            height="140%"
-                        >
-                            <feDropShadow dx="2" dy="4" stdDeviation="2" floodOpacity="0.12" />
-                        </filter>
+                        <clipPath id={`${uid}-clip`}>
+                            <path d={BUBBLE_PATH} />
+                        </clipPath>
                     </>
                 )}
             </defs>
 
-            <circle
-                cx="50"
-                cy="50"
-                r="45"
-                fill={
-                    is3D
-                        ? `url(#${gradientId}-body)`
-                        : color === '#ffffff'
-                          ? 'rgba(186, 230, 253, 0.42)'
-                          : color
-                }
-                fillOpacity={!is3D && color !== '#ffffff' ? 0.28 : 1}
-                stroke={strokeColor}
-                strokeWidth="3"
-                filter={is3D ? `url(#${gradientId}-shadow)` : 'none'}
+            {/* Hard cel offset shadow */}
+            {is3D && (
+                <path d={BUBBLE_PATH} transform="translate(3, 3.5)" fill={INK} opacity="0.16" />
+            )}
+
+            {/* Bubble body */}
+            <path
+                d={BUBBLE_PATH}
+                fill={is3D ? `url(#${uid}-body)` : tintColor}
+                fillOpacity={is3D ? 1 : 0.45}
             />
 
+            {/* Lower-right cel crescent rim */}
+            {is3D && (
+                <g clipPath={`url(#${uid}-clip)`}>
+                    <path
+                        d="M 24 72 C 44 86 72 80 86 52 L 94 94 L 20 94 Z"
+                        fill={outlineColor}
+                        opacity="0.22"
+                    />
+                </g>
+            )}
+
+            {/* Crisp manga outline */}
             <path
-                d="M 62 20 A 28 28 0 0 1 78 36"
+                d={BUBBLE_PATH}
+                fill="none"
+                stroke={outlineColor}
+                strokeWidth="3.6"
+                strokeLinejoin="round"
+            />
+
+            {/* Glossy white curved highlight + small specular dot */}
+            <path
+                d="M 55 25 C 68 27 77 35 79 47"
                 fill="none"
                 stroke="white"
-                strokeWidth="5"
+                strokeWidth="5.6"
                 strokeLinecap="round"
-                opacity="0.92"
+                opacity="0.95"
             />
-            <circle cx="80" cy="46" r="3.5" fill="white" opacity="0.85" />
+            <circle cx="79" cy="57" r="3.4" fill="white" opacity="0.92" />
+            <circle cx="34" cy="70" r="2.5" fill="white" opacity="0.65" />
         </ManpuContainer>
     );
 };

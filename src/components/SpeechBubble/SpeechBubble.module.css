@@ -11,51 +11,38 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    padding: 0.9em 1.35em;
     font-weight: 800;
     line-height: 1.45;
     text-align: center;
 }
 
 .normal {
-    border-radius: 50%;
-    border-style: solid;
-    padding: 1.1em 1.8em;
+    padding: 1.05em 1.75em;
 }
 
 .whisper {
-    border-radius: 28px;
-    border-style: dashed;
-}
-
-.narration {
-    border-radius: 2px;
-    border-style: solid;
-    outline: 2px solid var(--bubble-border, #111111);
-    outline-offset: -7px;
-    padding: 1em 1.4em;
-    text-align: left;
+    padding: 1.05em 1.75em;
 }
 
 .shout {
-    padding: 1.8em 2.2em;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+    padding: 1.45em 2.05em;
 }
 
 .thought {
-    padding: 1.45em 1.85em;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+    padding: 1.25em 1.85em;
 }
 
-.shapeSvg {
+.narration {
+    padding: 0.95em 1.4em;
+    border-style: solid;
+    border-radius: 2px;
+    outline: 2px solid var(--bubble-border, #111111);
+    outline-offset: -7px;
+    text-align: left;
+}
+
+.svgLayer {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
     pointer-events: none;
     z-index: 0;
     overflow: visible;
@@ -69,101 +56,8 @@
 .vertical {
     writing-mode: vertical-rl;
     text-orientation: upright;
-    letter-spacing: 0.06em;
-    padding: 1.3em 0.95em;
-}
-
-.tail {
-    position: absolute;
-    pointer-events: none;
-    z-index: 2;
-}
-
-.tailBottomLeft {
-    bottom: -17px;
-    left: 22%;
-}
-
-.tailBottomRight {
-    bottom: -17px;
-    right: 22%;
-    transform: scaleX(-1);
-}
-
-.tailTopLeft {
-    top: -17px;
-    left: 22%;
-    transform: scaleY(-1);
-}
-
-.tailTopRight {
-    top: -17px;
-    right: 22%;
-    transform: scale(-1, -1);
-}
-
-.tailLeft {
-    left: -17px;
-    top: 50%;
-    transform: translateY(-50%) rotate(90deg);
-}
-
-.tailRight {
-    right: -17px;
-    top: 50%;
-    transform: translateY(-50%) rotate(-90deg);
-}
-
-.thoughtTrail {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    pointer-events: none;
-    z-index: 2;
-}
-
-.trailBottomLeft {
-    bottom: -24px;
-    left: 22%;
-}
-
-.trailBottomRight {
-    bottom: -24px;
-    right: 22%;
-}
-
-.trailTopLeft {
-    top: -24px;
-    left: 22%;
-    flex-direction: column-reverse;
-}
-
-.trailTopRight {
-    top: -24px;
-    right: 22%;
-    flex-direction: column-reverse;
-}
-
-.trailLeft {
-    left: -26px;
-    top: 50%;
-    transform: translateY(-50%);
-    flex-direction: row-reverse;
-}
-
-.trailRight {
-    right: -26px;
-    top: 50%;
-    transform: translateY(-50%);
-    flex-direction: row;
-}
-
-.thoughtDot {
-    border-radius: 50%;
-    border-style: solid;
-    box-sizing: border-box;
+    letter-spacing: 0.08em;
+    padding: 1.4em 1.05em;
 }
 
 .animatePop {

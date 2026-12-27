@@ -4,7 +4,7 @@ import styles from './HeartMark.module.css';
 
 export interface HeartMarkProps extends Omit<ManpuBaseProps, 'variant'> {
     /**
-     * Primary color of the heart.
+     * Primary fill color of the heart.
      * @default '#ff4081'
      */
     color?: string;
@@ -14,6 +14,10 @@ export interface HeartMarkProps extends Omit<ManpuBaseProps, 'variant'> {
      */
     variant?: 'static' | 'beat' | 'pop' | 'float';
 }
+
+const INK = '#1a1423';
+const HEART_PATH =
+    'M 50 86 C 22 66 8 46 8 30 C 8 16 19 8 32 8 C 41 8 47 13 50 20 C 53 13 59 8 68 8 C 81 8 92 16 92 30 C 92 46 78 66 50 86 Z';
 
 export const HeartMark: React.FC<HeartMarkProps> = ({
     size = 100,
@@ -25,7 +29,7 @@ export const HeartMark: React.FC<HeartMarkProps> = ({
     className = '',
     style,
 }) => {
-    const gradientId = useManpuId('heart-grad');
+    const uid = useManpuId('heart');
 
     const animationClass =
         variant === 'beat'
@@ -49,61 +53,56 @@ export const HeartMark: React.FC<HeartMarkProps> = ({
         >
             <defs>
                 {is3D && (
-                    <>
-                        <linearGradient
-                            id={`${gradientId}-body`}
-                            x1="20%"
-                            y1="20%"
-                            x2="80%"
-                            y2="80%"
-                        >
-                            <stop offset="0%" stopColor={color} style={{ stopOpacity: 1 }} />
-                            <stop offset="100%" stopColor={color} style={{ stopOpacity: 0.6 }} />
-                        </linearGradient>
-                        <linearGradient
-                            id={`${gradientId}-highlight`}
-                            x1="0%"
-                            y1="0%"
-                            x2="0%"
-                            y2="100%"
-                        >
-                            <stop offset="0%" stopColor="white" style={{ stopOpacity: 0.8 }} />
-                            <stop offset="100%" stopColor="white" style={{ stopOpacity: 0 }} />
-                        </linearGradient>
-                        <filter
-                            id={`${gradientId}-shadow`}
-                            x="-20%"
-                            y="-20%"
-                            width="140%"
-                            height="140%"
-                        >
-                            <feDropShadow dx="2" dy="4" stdDeviation="2" floodOpacity="0.3" />
-                        </filter>
-                    </>
+                    <clipPath id={`${uid}-clip`}>
+                        <path d={HEART_PATH} />
+                    </clipPath>
                 )}
             </defs>
 
+            {/* Crisp hard offset shadow */}
+            {is3D && (
+                <path d={HEART_PATH} transform="translate(3.5, 4)" fill={INK} opacity="0.26" />
+            )}
+
+            {/* Main fill */}
+            <path d={HEART_PATH} fill={color} />
+
+            {/* Two-tone crescent anime cel shadow */}
+            {is3D && (
+                <g clipPath={`url(#${uid}-clip)`}>
+                    <path
+                        d="M 86 24 C 84 50 64 72 34 80 L 54 94 L 98 60 L 96 20 Z"
+                        fill={INK}
+                        opacity="0.2"
+                    />
+                </g>
+            )}
+
+            {/* Bold manga ink outline */}
             <path
-                d="M50 85 C20 60 5 40 5 25 A22 22 0 0 1 50 25 A22 22 0 0 1 95 25 C95 40 80 60 50 85 Z"
-                fill={is3D ? `url(#${gradientId}-body)` : color}
-                stroke={is3D ? 'none' : color}
-                strokeWidth="1"
-                filter={is3D ? `url(#${gradientId}-shadow)` : 'none'}
+                d={HEART_PATH}
+                fill="none"
+                stroke={INK}
+                strokeWidth="3.8"
+                strokeLinejoin="round"
             />
 
-            {is3D && (
-                <>
-                    <path
-                        d="M25 25 A12 12 0 0 1 45 20"
-                        stroke={`url(#${gradientId}-highlight)`}
-                        strokeWidth="5"
-                        strokeLinecap="round"
-                        fill="none"
-                        opacity="0.8"
-                    />
-                    <circle cx="75" cy="22" r="3" fill="white" opacity="0.6" />
-                </>
-            )}
+            {/* Crisp white glossy crescent highlight + sparkle dot */}
+            <path
+                d="M 22 30 C 22 21 28 16 36 16"
+                fill="none"
+                stroke="white"
+                strokeWidth="5.2"
+                strokeLinecap="round"
+                opacity="0.92"
+            />
+            <circle cx="24" cy="40" r="2.8" fill="white" opacity="0.88" />
+
+            {/* Subtle manga pop accents */}
+            <g stroke={INK} strokeWidth="2.4" strokeLinecap="round" opacity="0.75">
+                <line x1="88" y1="12" x2="94" y2="6" />
+                <line x1="12" y1="12" x2="6" y2="6" />
+            </g>
         </ManpuContainer>
     );
 };

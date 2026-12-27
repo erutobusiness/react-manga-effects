@@ -64,7 +64,12 @@ export interface SpeedLinesProps {
     lineCount?: number;
     /** Line color (CSS color string). Default: 'rgba(0, 0, 0, 0.6)' */
     color?: string;
-    /** Minimum line length as percentage of radius (0-100). Default: 10 */
+    /**
+     * Optional array of accent colors mixed into ~25% of lines for vibrant anime-style
+     * cut-in bursts (e.g. `['#4f46e5', '#f43f8e']`).
+     */
+    accentColors?: string[];
+    /** Minimum line length as percentage of radius (0-100). Default: 30 */
     minLength?: number;
     /** Maximum line length as percentage of radius (0-100). Default: 30 */
     maxLength?: number;

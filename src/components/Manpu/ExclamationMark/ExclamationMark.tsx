@@ -6,7 +6,7 @@ export type ExclamationSymbol = '!' | '!!' | '!?';
 
 export interface ExclamationMarkProps extends ManpuBaseProps {
     /**
-     * Primary color of the exclamation mark.
+     * Primary fill color of the exclamation mark.
      * @default '#ef4444'
      */
     color?: string;
@@ -17,20 +17,22 @@ export interface ExclamationMarkProps extends ManpuBaseProps {
     symbol?: ExclamationSymbol;
 }
 
-const SingleExclamation = ({ offsetX = 0 }: { offsetX?: number }) => (
-    <g transform={`translate(${offsetX}, 0)`}>
-        <path d="M 41 12 L 59 12 L 55 62 L 45 62 Z" strokeLinejoin="round" />
-        <circle cx="50" cy="80" r="9.5" />
+const INK = '#1a1423';
+
+const BangShapes = ({ offsetX = 0, tilt = 6 }: { offsetX?: number; tilt?: number }) => (
+    <g transform={`translate(${offsetX}, 0) rotate(${tilt}, 50, 50)`}>
+        <path d="M 40 10 L 61 10 L 55 62 L 45 62 Z" strokeLinejoin="round" />
+        <circle cx="50" cy="80" r="9.2" />
     </g>
 );
 
-const CompactQuestion = ({ offsetX = 0 }: { offsetX?: number }) => (
-    <g transform={`translate(${offsetX}, 0)`}>
+const CompactQuestionShapes = ({ offsetX = 0, tilt = 5 }: { offsetX?: number; tilt?: number }) => (
+    <g transform={`translate(${offsetX}, 0) rotate(${tilt}, 50, 50)`}>
         <path
-            d="M 33 32 C 33 17 44 11 54 11 C 66 11 73 19 73 30 C 73 41 64 46 58 51 C 55 54 54 57 54 62 L 43 62 C 43 53 45 48 51 43 C 56 39 60 36 60 30 C 60 25 57 22 52 22 C 47 22 44 26 44 32 Z"
+            d="M 33 32 C 33 17 44 10 55 10 C 67 10 74 18 74 30 C 74 41 65 46 58 51 C 55 54 54 57 54 62 L 43 62 C 43 53 45 47 51 42 C 56 38 60 35 60 30 C 60 25 57 22 52 22 C 47 22 44 26 44 32 Z"
             strokeLinejoin="round"
         />
-        <circle cx="49" cy="80" r="8.5" />
+        <circle cx="49" cy="80" r="8.6" />
     </g>
 );
 
@@ -45,9 +47,29 @@ export const ExclamationMark: React.FC<ExclamationMarkProps> = ({
     className = '',
     style,
 }) => {
-    const gradientId = useManpuId('exclamation-grad');
+    const uid = useManpuId('exclamation');
     const animationClass = variant === 'anime' ? styles['animate-bang'] : '';
     const is3D = mode === '3d';
+
+    const renderSymbols = () => {
+        if (symbol === '!!') {
+            return (
+                <>
+                    <BangShapes offsetX={-17} tilt={4} />
+                    <BangShapes offsetX={17} tilt={8} />
+                </>
+            );
+        }
+        if (symbol === '!?') {
+            return (
+                <>
+                    <BangShapes offsetX={-20} tilt={3} />
+                    <CompactQuestionShapes offsetX={18} tilt={7} />
+                </>
+            );
+        }
+        return <BangShapes tilt={5} />;
+    };
 
     return (
         <ManpuContainer
@@ -58,60 +80,38 @@ export const ExclamationMark: React.FC<ExclamationMarkProps> = ({
             className={className}
             style={style}
         >
-            <defs>
-                {is3D && (
-                    <>
-                        <linearGradient
-                            id={`${gradientId}-body`}
-                            x1="15%"
-                            y1="10%"
-                            x2="85%"
-                            y2="90%"
-                        >
-                            <stop offset="0%" stopColor={color} style={{ stopOpacity: 1 }} />
-                            <stop offset="100%" stopColor={color} style={{ stopOpacity: 0.65 }} />
-                        </linearGradient>
-                        <filter
-                            id={`${gradientId}-shadow`}
-                            x="-20%"
-                            y="-20%"
-                            width="140%"
-                            height="140%"
-                        >
-                            <feDropShadow dx="2" dy="4" stdDeviation="2" floodOpacity="0.35" />
-                        </filter>
-                    </>
-                )}
-            </defs>
+            <defs>{is3D && <clipPath id={`${uid}-clip`}>{renderSymbols()}</clipPath>}</defs>
 
-            <g
-                fill={is3D ? `url(#${gradientId}-body)` : color}
-                stroke={is3D ? 'none' : color}
-                strokeWidth={is3D ? 0 : 1.5}
-                filter={is3D ? `url(#${gradientId}-shadow)` : 'none'}
-            >
-                {symbol === '!' && <SingleExclamation />}
-                {symbol === '!!' && (
-                    <>
-                        <SingleExclamation offsetX={-17} />
-                        <SingleExclamation offsetX={17} />
-                    </>
-                )}
-                {symbol === '!?' && (
-                    <>
-                        <SingleExclamation offsetX={-20} />
-                        <CompactQuestion offsetX={18} />
-                    </>
-                )}
+            {/* Crisp hard offset shadow */}
+            {is3D && (
+                <g transform="translate(3.5, 4)" fill={INK} opacity="0.28">
+                    {renderSymbols()}
+                </g>
+            )}
+
+            {/* Main fill */}
+            <g fill={color}>{renderSymbols()}</g>
+
+            {/* Two-tone cel shadow across lower portion */}
+            {is3D && (
+                <g clipPath={`url(#${uid}-clip)`}>
+                    <rect x="0" y="54" width="100" height="46" fill={INK} opacity="0.18" />
+                </g>
+            )}
+
+            {/* Bold manga ink outline */}
+            <g fill="none" stroke={INK} strokeWidth="3.6" strokeLinejoin="round">
+                {renderSymbols()}
             </g>
 
-            {is3D && symbol === '!' && (
+            {/* White specular streak on single bang */}
+            {symbol === '!' && (
                 <path
-                    d="M 46 18 L 48 54"
+                    d="M 48 16 L 46 50"
                     stroke="white"
-                    strokeWidth="3"
+                    strokeWidth="3.6"
                     strokeLinecap="round"
-                    opacity="0.55"
+                    opacity="0.82"
                 />
             )}
         </ManpuContainer>

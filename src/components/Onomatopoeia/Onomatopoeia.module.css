@@ -3,21 +3,37 @@
     transform-origin: center center;
 }
 
+.filterDefs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
 .text {
-    display: inline-block;
+    display: inline-flex;
+    align-items: baseline;
     font-weight: 900;
     line-height: 1.05;
-    letter-spacing: 0.04em;
+    letter-spacing: -0.02em;
     user-select: none;
     paint-order: stroke fill;
-    -webkit-text-stroke: var(--ono-stroke-width, 4px) var(--ono-stroke-color, #ffffff);
-    filter: drop-shadow(4px 4px 0 var(--ono-shadow-color, rgba(0, 0, 0, 0.35)));
+    -webkit-text-stroke: var(--ono-stroke-width, 5px) var(--ono-stroke-color, #ffffff);
+    filter: drop-shadow(0 0 1.5px var(--ono-outer-color, #1a1423))
+        drop-shadow(4px 4px 0 var(--ono-shadow-color, rgba(26, 20, 35, 0.85)));
     will-change: transform, opacity;
+}
+
+.glyph {
+    display: inline-block;
+    transform-origin: center bottom;
 }
 
 .vertical {
     writing-mode: vertical-rl;
     text-orientation: upright;
+    letter-spacing: 0.02em;
 }
 
 .variant-impact {
@@ -148,11 +164,9 @@
     0%,
     100% {
         transform: scale(1);
-        filter: drop-shadow(4px 4px 0 var(--ono-shadow-color, rgba(0, 0, 0, 0.35))) blur(0px);
     }
     25% {
         transform: scale(calc(1 + 0.14 * var(--ono-scale, 1)));
-        filter: drop-shadow(4px 4px 0 var(--ono-shadow-color, rgba(0, 0, 0, 0.35))) blur(0.6px);
     }
     45% {
         transform: scale(1);

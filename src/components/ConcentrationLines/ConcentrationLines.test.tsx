@@ -6,7 +6,7 @@ afterEach(cleanup);
 
 describe('ConcentrationLines', () => {
     it('renders a canvas wrapper with concentration-lines class for every preset', () => {
-        for (const preset of ['subtle', 'intense', 'darkened'] as const) {
+        for (const preset of ['subtle', 'intense', 'darkened', 'anime'] as const) {
             const { container, unmount } = render(<ConcentrationLines preset={preset} />);
             const root = container.firstElementChild as HTMLElement;
             expect(root.className).toContain('concentration-lines');

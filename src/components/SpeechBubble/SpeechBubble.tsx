@@ -1,10 +1,15 @@
-import React from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { sanitizeNonNegative } from '../../utils/validation';
+import {
+    buildNormalBubblePath,
+    buildShoutBubblePath,
+    buildThoughtBubble,
+    type BubbleTailPosition,
+} from './bubblePaths';
 import styles from './SpeechBubble.module.css';
 
 export type SpeechBubbleVariant = 'normal' | 'shout' | 'thought' | 'whisper' | 'narration';
-export type SpeechBubbleTailPosition =
-    'bottom-left' | 'bottom-right' | 'top-left' | 'top-right' | 'left' | 'right' | 'none';
+export type SpeechBubbleTailPosition = BubbleTailPosition;
 export type SpeechBubbleAnimation = 'none' | 'pop' | 'shake';
 
 export interface SpeechBubbleProps {
@@ -12,16 +17,16 @@ export interface SpeechBubbleProps {
     children: React.ReactNode;
     /**
      * Visual style of the manga balloon.
-     * - `'normal'`: classic rounded speech balloon with pointed tail
-     * - `'shout'`: spiky explosion balloon for yelling or shock
-     * - `'thought'`: fluffy cloud balloon with trailing thought dots
-     * - `'whisper'`: dashed-border balloon for quiet dialogue
+     * - `'normal'`: classic oval speech balloon with a seamlessly fused curved tail
+     * - `'shout'`: sharp concave spiky explosion balloon ("uni-flash" manga shout)
+     * - `'thought'`: circular-arc cloud balloon with curved trailing thought bubbles
+     * - `'whisper'`: continuous dashed-ink balloon with soft shadow
      * - `'narration'`: double-bordered rectangular narration / monologue box
      * @default 'normal'
      */
     variant?: SpeechBubbleVariant;
     /**
-     * Tail or thought-trail attachment point. Ignored for `'narration'`.
+     * Tail or thought-trail attachment point. Ignored for `'narration'` and `'shout'`.
      * @default 'bottom-left'
      */
     tailPosition?: SpeechBubbleTailPosition;
@@ -43,7 +48,7 @@ export interface SpeechBubbleProps {
     borderWidth?: number;
     /** Dialogue text color. Default: '#111111' */
     textColor?: string;
-    /** Adds a crisp manga drop shadow. Default: true */
+    /** Adds a crisp manga offset drop shadow. Default: true */
     shadow?: boolean;
     /** Additional CSS class names */
     className?: string;
@@ -51,31 +56,10 @@ export interface SpeechBubbleProps {
     style?: React.CSSProperties;
 }
 
-const TAIL_CLASS: Record<Exclude<SpeechBubbleTailPosition, 'none'>, string> = {
-    'bottom-left': styles.tailBottomLeft,
-    'bottom-right': styles.tailBottomRight,
-    'top-left': styles.tailTopLeft,
-    'top-right': styles.tailTopRight,
-    left: styles.tailLeft,
-    right: styles.tailRight,
-};
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
-const TRAIL_CLASS: Record<Exclude<SpeechBubbleTailPosition, 'none'>, string> = {
-    'bottom-left': styles.trailBottomLeft,
-    'bottom-right': styles.trailBottomRight,
-    'top-left': styles.trailTopLeft,
-    'top-right': styles.trailTopRight,
-    left: styles.trailLeft,
-    right: styles.trailRight,
-};
-
-// Spiky 16-point manga shout burst path within 0..100 x 0..100
-const SHOUT_POLYGON =
-    '50,2 58,15 71,4 72,18 89,11 84,26 98,29 88,42 99,52 87,61 96,75 82,77 86,92 71,84 67,98 55,87 46,98 39,85 24,95 25,80 9,85 16,69 2,66 13,54 2,42 15,35 7,20 23,23 21,8 36,16 41,3';
-
-// Fluffy cloud outline path within 0..100 x 0..100
-const THOUGHT_PATH =
-    'M 22 78 C 8 78 4 64 11 54 C 4 44 10 26 24 25 C 28 11 46 6 58 14 C 70 6 88 14 87 29 C 98 34 99 52 90 61 C 96 73 85 86 72 82 C 63 92 44 92 36 83 C 29 88 20 84 22 78 Z';
+// Generous bleed margin around the measured box so spikes, tails, and thought dots never clip
+const SVG_BLEED = 44;
 
 export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
     children,
@@ -91,10 +75,48 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
     className = '',
     style,
 }) => {
+    const bubbleRef = useRef<HTMLDivElement>(null);
+    const [box, setBox] = useState({ width: 180, height: 68 });
+
     const safeBorderWidth = sanitizeNonNegative(borderWidth, 3);
-    const showPointedTail =
-        (variant === 'normal' || variant === 'whisper') && tailPosition !== 'none';
-    const showThoughtTrail = variant === 'thought' && tailPosition !== 'none';
+
+    useIsomorphicLayoutEffect(() => {
+        const el = bubbleRef.current;
+        if (!el || variant === 'narration') return;
+
+        const measure = () => {
+            const w = el.offsetWidth;
+            const h = el.offsetHeight;
+            if (w > 0 && h > 0) {
+                setBox((prev) =>
+                    prev.width === w && prev.height === h ? prev : { width: w, height: h },
+                );
+            }
+        };
+
+        measure();
+        if (typeof ResizeObserver === 'undefined') return;
+        const observer = new ResizeObserver(measure);
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, [variant, writingMode, children]);
+
+    const geometry = useMemo(() => {
+        if (variant === 'narration') return null;
+        if (variant === 'shout') {
+            return {
+                path: buildShoutBubblePath(box.width, box.height),
+                dots: [],
+            };
+        }
+        if (variant === 'thought') {
+            return buildThoughtBubble(box.width, box.height, tailPosition);
+        }
+        return {
+            path: buildNormalBubblePath(box.width, box.height, tailPosition, 20),
+            dots: [],
+        };
+    }, [variant, box.width, box.height, tailPosition]);
 
     const animClass =
         animate === 'pop' ? styles.animatePop : animate === 'shake' ? styles.animateShake : '';
@@ -108,23 +130,24 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
         .filter(Boolean)
         .join(' ');
 
+    const isNarration = variant === 'narration';
+    const isWhisper = variant === 'whisper';
+
     const bubbleStyle: React.CSSProperties & Record<`--${string}`, string | number> = {
-        backgroundColor,
-        borderColor,
-        borderWidth: `${safeBorderWidth}px`,
         color: textColor,
         '--bubble-border': borderColor,
-        ...(shadow && variant !== 'shout' && variant !== 'thought'
+        ...(isNarration
             ? {
-                  boxShadow:
-                      variant === 'whisper'
-                          ? '3px 3px 0 rgba(17, 17, 17, 0.16)'
-                          : `4px 4px 0 ${borderColor}`,
+                  backgroundColor,
+                  borderColor,
+                  borderWidth: `${safeBorderWidth}px`,
+                  ...(shadow ? { boxShadow: `4px 4px 0 ${borderColor}` } : {}),
               }
             : {}),
     };
 
-    const svgShadowStyle = shadow ? { filter: `drop-shadow(3px 3px 0 ${borderColor})` } : undefined;
+    const shadowOffset = isWhisper ? 3 : 4;
+    const shadowFill = isWhisper ? 'rgba(17, 17, 17, 0.16)' : borderColor;
 
     return (
         <div
@@ -134,95 +157,63 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
             data-writing-mode={writingMode}
             style={style}
         >
-            <div className={bubbleClasses} style={bubbleStyle}>
-                {variant === 'shout' && (
+            <div ref={bubbleRef} className={bubbleClasses} style={bubbleStyle}>
+                {geometry && (
                     <svg
                         aria-hidden="true"
-                        className={styles.shapeSvg}
-                        viewBox="0 0 100 100"
-                        preserveAspectRatio="none"
-                        style={svgShadowStyle}
+                        className={styles.svgLayer}
+                        style={{
+                            top: -SVG_BLEED,
+                            left: -SVG_BLEED,
+                            width: box.width + SVG_BLEED * 2,
+                            height: box.height + SVG_BLEED * 2,
+                        }}
+                        viewBox={`${-SVG_BLEED} ${-SVG_BLEED} ${box.width + SVG_BLEED * 2} ${box.height + SVG_BLEED * 2}`}
                     >
-                        <polygon
-                            points={SHOUT_POLYGON}
-                            fill={backgroundColor}
-                            stroke={borderColor}
-                            strokeWidth={safeBorderWidth}
-                            vectorEffect="non-scaling-stroke"
-                            strokeLinejoin="miter"
-                        />
-                    </svg>
-                )}
+                        {/* Unified hard manga offset shadow (body + fused tail as one crisp contour) */}
+                        {shadow && (
+                            <g transform={`translate(${shadowOffset}, ${shadowOffset})`}>
+                                <path d={geometry.path} fill={shadowFill} />
+                                {geometry.dots.map((dot, idx) => (
+                                    <circle
+                                        key={`shadow-dot-${idx}`}
+                                        cx={dot.cx}
+                                        cy={dot.cy}
+                                        r={dot.r}
+                                        fill={shadowFill}
+                                    />
+                                ))}
+                            </g>
+                        )}
 
-                {variant === 'thought' && (
-                    <svg
-                        aria-hidden="true"
-                        className={styles.shapeSvg}
-                        viewBox="0 0 100 100"
-                        preserveAspectRatio="none"
-                        style={svgShadowStyle}
-                    >
+                        {/* Main inked balloon */}
                         <path
-                            d={THOUGHT_PATH}
+                            d={geometry.path}
                             fill={backgroundColor}
                             stroke={borderColor}
                             strokeWidth={safeBorderWidth}
-                            vectorEffect="non-scaling-stroke"
-                            strokeLinejoin="round"
+                            strokeLinejoin={variant === 'shout' ? 'miter' : 'round'}
+                            strokeMiterlimit={6}
+                            strokeLinecap="round"
+                            strokeDasharray={isWhisper ? '6 4' : undefined}
                         />
+
+                        {/* Thought trail bubbles with crisp ink outline & top highlight */}
+                        {geometry.dots.map((dot, idx) => (
+                            <circle
+                                key={`dot-${idx}`}
+                                cx={dot.cx}
+                                cy={dot.cy}
+                                r={dot.r}
+                                fill={backgroundColor}
+                                stroke={borderColor}
+                                strokeWidth={Math.max(2, safeBorderWidth - 0.5)}
+                            />
+                        ))}
                     </svg>
                 )}
 
                 <span className={styles.content}>{children}</span>
-
-                {showPointedTail && (
-                    <svg
-                        aria-hidden="true"
-                        className={`${styles.tail} ${TAIL_CLASS[tailPosition]}`}
-                        width="24"
-                        height="20"
-                        viewBox="0 0 24 20"
-                    >
-                        <path d="M 2 0 L 10 18 L 22 0 Z" fill={backgroundColor} />
-                        <path
-                            d="M 2 0 L 10 18 L 22 0"
-                            fill="none"
-                            stroke={borderColor}
-                            strokeWidth={safeBorderWidth}
-                            strokeDasharray={variant === 'whisper' ? '3 2.5' : undefined}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                )}
-
-                {showThoughtTrail && (
-                    <span
-                        aria-hidden="true"
-                        className={`${styles.thoughtTrail} ${TRAIL_CLASS[tailPosition]}`}
-                    >
-                        <span
-                            className={styles.thoughtDot}
-                            style={{
-                                width: 12,
-                                height: 12,
-                                backgroundColor,
-                                borderColor,
-                                borderWidth: Math.max(2, safeBorderWidth - 1),
-                            }}
-                        />
-                        <span
-                            className={styles.thoughtDot}
-                            style={{
-                                width: 7,
-                                height: 7,
-                                backgroundColor,
-                                borderColor,
-                                borderWidth: Math.max(2, safeBorderWidth - 1),
-                            }}
-                        />
-                    </span>
-                )}
             </div>
         </div>
     );

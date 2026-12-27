@@ -158,7 +158,7 @@ const InteractiveMangaPageComponent = () => {
                         <MangaPanel
                             clip="trapezoid-bottom"
                             background="#fffbeb"
-                            style={{ minHeight: 226 }}
+                            style={{ minHeight: 244 }}
                         >
                             <IrisWipe
                                 isOpen={irisOpen}
@@ -171,12 +171,12 @@ const InteractiveMangaPageComponent = () => {
                                     density={35}
                                     opacity={0.28}
                                     backgroundColor="#fffbeb"
-                                    style={{ height: 226 }}
+                                    style={{ height: 244 }}
                                 >
                                     <div
                                         style={{
                                             height: '100%',
-                                            padding: '18px 26px',
+                                            padding: '16px 26px 20px',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'space-between',
@@ -187,22 +187,22 @@ const InteractiveMangaPageComponent = () => {
                                             style={{
                                                 display: 'flex',
                                                 flexDirection: 'column',
-                                                gap: 28,
+                                                gap: 44,
                                             }}
                                         >
                                             <SpeechBubble
                                                 variant="thought"
                                                 tailPosition="bottom-left"
-                                                style={{ fontSize: '0.95rem' }}
+                                                style={{ fontSize: '0.92rem' }}
                                             >
                                                 なにか来る…！？
                                             </SpeechBubble>
                                             <div
                                                 style={{
                                                     display: 'flex',
-                                                    gap: 10,
+                                                    gap: 12,
                                                     alignItems: 'center',
-                                                    paddingLeft: 10,
+                                                    paddingLeft: 12,
                                                 }}
                                             >
                                                 <QuestionMark
@@ -240,13 +240,13 @@ const InteractiveMangaPageComponent = () => {
                         <MangaPanel
                             clip="slant-left"
                             background="#f8fafc"
-                            style={{ minHeight: 226 }}
+                            style={{ minHeight: 244 }}
                         >
                             <SlashCut
                                 isOpen={slashOpen}
                                 curtainColor="#0f172a"
                                 slashColor="#38bdf8"
-                                style={{ height: 226 }}
+                                style={{ height: 244 }}
                             >
                                 <div
                                     style={{
@@ -271,7 +271,8 @@ const InteractiveMangaPageComponent = () => {
                                             display: 'flex',
                                             flexDirection: 'column',
                                             alignItems: 'center',
-                                            gap: 6,
+                                            paddingTop: 12,
+                                            gap: 14,
                                         }}
                                     >
                                         <SpeechBubble
@@ -325,7 +326,7 @@ const InteractiveMangaPageComponent = () => {
                                     }}
                                 >
                                     <ConcentrationLines
-                                        preset="intense"
+                                        preset="anime"
                                         lineCount={150}
                                         innerRadius={30}
                                         style={{ position: 'absolute', inset: 0 }}
@@ -338,28 +339,30 @@ const InteractiveMangaPageComponent = () => {
                                             zIndex: 1,
                                             display: 'flex',
                                             alignItems: 'center',
-                                            gap: 18,
-                                            background: 'rgba(255,255,255,0.94)',
-                                            border: '4px solid #111',
-                                            padding: '14px 26px',
-                                            boxShadow: '8px 8px 0 #111',
+                                            gap: 38,
+                                            background: 'rgba(255,255,255,0.96)',
+                                            border: '4px solid #1a1423',
+                                            padding: '20px 36px',
+                                            boxShadow: '8px 8px 0 #1a1423',
                                         }}
                                     >
-                                        <HeartMark size={54} mode={manpuMode} variant="beat" />
+                                        <HeartMark size={52} mode={manpuMode} variant="beat" />
                                         <Onomatopoeia
                                             key={shakeToken}
                                             text="ドン!!"
                                             variant="impact"
                                             intensity="high"
-                                            color="#111111"
+                                            color="#1a1423"
                                             strokeColor="#fde047"
-                                            strokeWidth={7}
-                                            fontSize="3.3rem"
+                                            outerOutlineColor="#1a1423"
+                                            strokeWidth={8}
+                                            fontSize="3rem"
+                                            roughInk
                                         />
                                         <SpeechBubble
                                             variant="normal"
                                             tailPosition="left"
-                                            style={{ fontSize: '1rem' }}
+                                            style={{ fontSize: '0.98rem' }}
                                         >
                                             いくぞ!!
                                         </SpeechBubble>

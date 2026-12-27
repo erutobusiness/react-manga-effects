@@ -19,8 +19,14 @@ const meta = {
     tags: ['autodocs'],
     argTypes: {
         columns: { control: 'text', table: { category: 'Grid', defaultValue: { summary: '2' } } },
-        gutter: { control: { type: 'range', min: 0, max: 32, step: 2 }, table: { category: 'Grid' } },
-        borderWidth: { control: { type: 'range', min: 1, max: 10, step: 1 }, table: { category: 'Border' } },
+        gutter: {
+            control: { type: 'range', min: 0, max: 32, step: 2 },
+            table: { category: 'Grid' },
+        },
+        borderWidth: {
+            control: { type: 'range', min: 1, max: 10, step: 1 },
+            table: { category: 'Border' },
+        },
         borderColor: { control: 'color', table: { category: 'Border' } },
         backgroundColor: { control: 'color', table: { category: 'Appearance' } },
     },
@@ -41,27 +47,81 @@ export const ClassicMangaPage: Story = {
     render: (args) => (
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
             <PanelLayout {...args}>
-                <MangaPanel colSpan={2} clip="trapezoid-bottom" style={{ minHeight: 190 }} background="#fffbeb">
-                    <ScreenTone pattern="dots" density={35} opacity={0.25} style={{ height: '100%' }}>
-                        <div style={{ padding: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '100%' }}>
-                            <div style={{ fontWeight: 900, fontSize: '1.5rem' }}>PANEL 1 — ESTABLISHING SHOT</div>
+                <MangaPanel
+                    colSpan={2}
+                    clip="trapezoid-bottom"
+                    style={{ minHeight: 190 }}
+                    background="#fffbeb"
+                >
+                    <ScreenTone
+                        pattern="dots"
+                        density={35}
+                        opacity={0.25}
+                        style={{ height: '100%' }}
+                    >
+                        <div
+                            style={{
+                                padding: 24,
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                height: '100%',
+                            }}
+                        >
+                            <div style={{ fontWeight: 900, fontSize: '1.5rem' }}>
+                                PANEL 1 — ESTABLISHING SHOT
+                            </div>
                             <Onomatopoeia text="ゴゴゴ" variant="rumble" fontSize="2.2rem" />
                         </div>
                     </ScreenTone>
                 </MangaPanel>
 
                 <MangaPanel clip="slant-right" style={{ minHeight: 180 }} background="#ffffff">
-                    <div style={{ position: 'relative', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <SpeedLines lineCount={90} innerRadius={35} color="rgba(0,0,0,0.55)" style={{ position: 'absolute', inset: 0 }} />
-                        <span style={{ position: 'relative', zIndex: 1, fontWeight: 900, fontSize: '1.4rem', background: '#fff', padding: '4px 10px' }}>
+                    <div
+                        style={{
+                            position: 'relative',
+                            height: '100%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                        }}
+                    >
+                        <SpeedLines
+                            lineCount={90}
+                            innerRadius={35}
+                            color="rgba(0,0,0,0.55)"
+                            style={{ position: 'absolute', inset: 0 }}
+                        />
+                        <span
+                            style={{
+                                position: 'relative',
+                                zIndex: 1,
+                                fontWeight: 900,
+                                fontSize: '1.4rem',
+                                background: '#fff',
+                                padding: '4px 10px',
+                            }}
+                        >
                             ZOOM IN!
                         </span>
                     </div>
                 </MangaPanel>
 
                 <MangaPanel clip="slant-left" style={{ minHeight: 180 }} background="#fee2e2">
-                    <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <Onomatopoeia text="ドン!!" variant="impact" color="#b91c1c" fontSize="2.8rem" />
+                    <div
+                        style={{
+                            height: '100%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                        }}
+                    >
+                        <Onomatopoeia
+                            text="ドン!!"
+                            variant="impact"
+                            color="#b91c1c"
+                            fontSize="2.8rem"
+                        />
                     </div>
                 </MangaPanel>
             </PanelLayout>
@@ -86,7 +146,16 @@ export const SkewedActionStrip: Story = {
                         background={idx === 2 ? '#fef08a' : '#ffffff'}
                         style={{ minHeight: 160 }}
                     >
-                        <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '1.4rem' }}>
+                        <div
+                            style={{
+                                height: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                fontWeight: 900,
+                                fontSize: '1.4rem',
+                            }}
+                        >
                             {label}
                         </div>
                     </MangaPanel>

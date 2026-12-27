@@ -105,7 +105,9 @@ export const ScreenTone: React.FC<ScreenToneProps> = ({
         >
             <svg
                 aria-hidden="true"
-                className={animate ? `${styles.patternLayer} ${styles.animated}` : styles.patternLayer}
+                className={
+                    animate ? `${styles.patternLayer} ${styles.animated}` : styles.patternLayer
+                }
                 style={layerStyle}
                 width="100%"
                 height="100%"
@@ -186,7 +188,11 @@ export const ScreenTone: React.FC<ScreenToneProps> = ({
                                 result="gray"
                             />
                             <feComponentTransfer in="gray">
-                                <feFuncA type="linear" slope={noiseSlope} intercept={noiseIntercept} />
+                                <feFuncA
+                                    type="linear"
+                                    slope={noiseSlope}
+                                    intercept={noiseIntercept}
+                                />
                             </feComponentTransfer>
                         </filter>
                     )}

@@ -22,6 +22,8 @@ const MARKS = [
     'SparkleMark',
     'ShockMark',
     'SleepBubble',
+    'ExclamationMark',
+    'QuestionMark',
 ] as const;
 
 afterEach(cleanup);
@@ -36,6 +38,7 @@ describe('published exports', () => {
             'IrisWipe',
             'ScreenShake',
             'Onomatopoeia',
+            'SpeechBubble',
             'ScreenTone',
             'PanelLayout',
             'MangaPanel',
@@ -44,6 +47,7 @@ describe('published exports', () => {
             'SlashCut',
             'PanelSlide',
             'PageTurn',
+            'PaperTear',
             'useMangaShake',
             'useSquashAndStretch',
         ]) {

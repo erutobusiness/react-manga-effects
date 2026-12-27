@@ -94,7 +94,9 @@ describe('IrisWipe', () => {
 
     it('does not throw when onComplete is omitted', () => {
         const { container } = render(<IrisWipe isOpen>x</IrisWipe>);
-        expect(() => fireEvent.transitionEnd(root(container), { propertyName: 'clip-path' })).not.toThrow();
+        expect(() =>
+            fireEvent.transitionEnd(root(container), { propertyName: 'clip-path' }),
+        ).not.toThrow();
     });
 
     it('supports custom JS easing functions via CSS linear() sampling', () => {
@@ -111,14 +113,26 @@ describe('IrisWipe', () => {
         try {
             const onComplete = vi.fn();
             const { container, rerender } = render(
-                <IrisWipe isOpen duration={800} holdAt={20} holdDuration={500} onComplete={onComplete}>
+                <IrisWipe
+                    isOpen
+                    duration={800}
+                    holdAt={20}
+                    holdDuration={500}
+                    onComplete={onComplete}
+                >
                     x
                 </IrisWipe>,
             );
             expect(root(container).getAttribute('data-state')).toBe('open');
 
             rerender(
-                <IrisWipe isOpen={false} duration={800} holdAt={20} holdDuration={500} onComplete={onComplete}>
+                <IrisWipe
+                    isOpen={false}
+                    duration={800}
+                    holdAt={20}
+                    holdDuration={500}
+                    onComplete={onComplete}
+                >
                     x
                 </IrisWipe>,
             );

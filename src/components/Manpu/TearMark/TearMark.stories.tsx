@@ -13,8 +13,15 @@ const meta = {
         size: { control: 'text', table: { category: 'Appearance' } },
         color: { control: 'color', table: { category: 'Appearance' } },
         mode: { control: 'radio', options: ['2d', '3d'], table: { category: 'Appearance' } },
-        angle: { control: { type: 'range', min: -180, max: 180 }, table: { category: 'Positioning' } },
-        variant: { control: 'radio', options: ['static', 'anime'], table: { category: 'Animation' } },
+        angle: {
+            control: { type: 'range', min: -180, max: 180 },
+            table: { category: 'Positioning' },
+        },
+        variant: {
+            control: 'radio',
+            options: ['static', 'anime'],
+            table: { category: 'Animation' },
+        },
     },
 } satisfies Meta<typeof TearMark>;
 
@@ -22,20 +29,20 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const ComicWrapper = ({ children }: { children: React.ReactNode }) => (
-    <div style={{
-        width: '300px',
-        height: '300px',
-        border: '3px solid #333',
-        background: '#fff',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        position: 'relative'
-    }}>
+    <div
+        style={{
+            width: '300px',
+            height: '300px',
+            border: '3px solid #333',
+            background: '#fff',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            position: 'relative',
+        }}
+    >
         <div style={{ fontSize: '4rem' }}>T_T</div>
-        <div style={{ position: 'absolute', top: 120, right: 80 }}>
-            {children}
-        </div>
+        <div style={{ position: 'absolute', top: 120, right: 80 }}>{children}</div>
         <div style={{ position: 'absolute', top: 120, left: 80, transform: 'scaleX(-1)' }}>
             {children}
         </div>
@@ -54,7 +61,11 @@ export const Crying: Story = {
         mode: '3d',
         variant: 'anime',
     },
-    render: (args) => <ComicWrapper><TearMark {...args} /></ComicWrapper>
+    render: (args) => (
+        <ComicWrapper>
+            <TearMark {...args} />
+        </ComicWrapper>
+    ),
 };
 
 export const WindyTears: Story = {
@@ -66,5 +77,9 @@ export const WindyTears: Story = {
         variant: 'anime',
         angle: 30, // Blowing in wind
     },
-    render: (args) => <ComicWrapper><TearMark {...args} /></ComicWrapper>
+    render: (args) => (
+        <ComicWrapper>
+            <TearMark {...args} />
+        </ComicWrapper>
+    ),
 };

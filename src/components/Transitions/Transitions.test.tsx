@@ -1,6 +1,6 @@
 import { render, cleanup, fireEvent, act } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { HalftoneWipe, FlashFade, SlashCut, PanelSlide, PageTurn } from './index';
+import { HalftoneWipe, FlashFade, SlashCut, PanelSlide, PageTurn, PaperTear } from './index';
 
 afterEach(() => {
     cleanup();
@@ -20,11 +20,19 @@ describe('HalftoneWipe', () => {
         expect(onComplete).not.toHaveBeenCalled();
 
         rerender(
-            <HalftoneWipe isOpen={false} columns={6} rows={4} duration={500} onComplete={onComplete}>
+            <HalftoneWipe
+                isOpen={false}
+                columns={6}
+                rows={4}
+                duration={500}
+                onComplete={onComplete}
+            >
                 <span>Page</span>
             </HalftoneWipe>,
         );
-        expect((container.firstElementChild as HTMLElement).getAttribute('data-state')).toBe('closed');
+        expect((container.firstElementChild as HTMLElement).getAttribute('data-state')).toBe(
+            'closed',
+        );
         act(() => {
             vi.advanceTimersByTime(500);
         });
@@ -95,7 +103,9 @@ describe('PanelSlide', () => {
         expect(root.getAttribute('data-state')).toBe('open');
         expect(root.getAttribute('data-direction')).toBe('right');
 
-        fireEvent.transitionEnd(root.firstElementChild as HTMLElement, { propertyName: 'transform' });
+        fireEvent.transitionEnd(root.firstElementChild as HTMLElement, {
+            propertyName: 'transform',
+        });
         expect(onComplete).toHaveBeenCalledTimes(1);
     });
 });
@@ -118,7 +128,25 @@ describe('PageTurn', () => {
         expect(root.getAttribute('data-flipped')).toBe('true');
         expect(root.getAttribute('data-direction')).toBe('rtl');
 
-        fireEvent.transitionEnd(root.firstElementChild as HTMLElement, { propertyName: 'transform' });
+        fireEvent.transitionEnd(root.firstElementChild as HTMLElement, {
+            propertyName: 'transform',
+        });
+        expect(onComplete).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('PaperTear', () => {
+    it('reflects open/closed state and triggers onComplete on left half transform end', () => {
+        const onComplete = vi.fn();
+        const { container } = render(
+            <PaperTear isOpen paperColor="#1e293b" tearEdgeColor="#ffffff" onComplete={onComplete}>
+                <span>Revealed</span>
+            </PaperTear>,
+        );
+        const root = container.firstElementChild as HTMLElement;
+        expect(root.getAttribute('data-state')).toBe('open');
+        const overlay = root.children[1] as HTMLElement;
+        fireEvent.transitionEnd(overlay.children[0] as HTMLElement, { propertyName: 'transform' });
         expect(onComplete).toHaveBeenCalledTimes(1);
     });
 });

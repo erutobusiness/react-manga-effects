@@ -41,7 +41,13 @@ export const SparkleMark: React.FC<SparkleMarkProps> = ({
                             <stop offset="20%" stopColor={color} style={{ stopOpacity: 0.85 }} />
                             <stop offset="100%" stopColor={color} style={{ stopOpacity: 0 }} />
                         </radialGradient>
-                        <filter id={`${gradientId}-glow`} x="-50%" y="-50%" width="200%" height="200%">
+                        <filter
+                            id={`${gradientId}-glow`}
+                            x="-50%"
+                            y="-50%"
+                            width="200%"
+                            height="200%"
+                        >
                             <feGaussianBlur stdDeviation="3" result="coloredBlur" />
                             <feMerge>
                                 <feMergeNode in="coloredBlur" />

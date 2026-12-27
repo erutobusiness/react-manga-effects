@@ -66,9 +66,7 @@ export const IrisWipe: React.FC<IrisWipeProps> = ({
     const isHoldingState = phase === 'to-hold' || phase === 'holding';
     const dataState = isHoldingState ? 'hold' : isOpen ? 'open' : 'closed';
     const effectiveDuration =
-        safeHoldAt !== undefined && phase !== 'idle'
-            ? Math.round(safeDuration / 2)
-            : safeDuration;
+        safeHoldAt !== undefined && phase !== 'idle' ? Math.round(safeDuration / 2) : safeDuration;
 
     const dynamicStyles: CSSProperties & Record<string, string | number> = {
         '--iris-cx': `${safeCenter.x}%`,

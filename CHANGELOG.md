@@ -2,6 +2,18 @@
 
 All notable changes to `react-manga-effects` are documented in this file.
 
+## [0.5.0] - 2026-12-27
+
+### Added
+- `SpeechBubble` dialogue component supporting 5 classic manga variants (`normal`, `shout`, `thought`, `whisper`, `narration`), 7 tail positions, vertical Japanese lettering, and `pop`/`shake` animations.
+- `PaperTear` torn-paper scene transition with jagged seam edges.
+- `ExclamationMark` (`!`, `!!`, `!?`) and `QuestionMark` Manpu emotion marks, bringing the Manpu collection to 10 symbols.
+- Storybook MDX landing page (`Showcase/Introduction`) and upgraded `Interactive Manga Page` & 10-mark `All Manpu Marks Catalog`.
+- Prettier formatting (`npm run format` / `npm run format:check`) enforced in CI and publish workflows.
+
+### Changed
+- Replaced the outdated `demo.webp` with a crisp `demo.png` showcase capture referenced via an absolute URL so the image renders properly on both GitHub and npm.
+
 ## [0.4.0] - 2026-12-27
 
 ### Added

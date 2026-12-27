@@ -11,7 +11,12 @@ const ShakeDemo = () => {
     const shake = useMangaShake({ intensity: 70, duration: 250, direction: 'horizontal' });
     return (
         <div>
-            <div data-testid="target" data-shaking={String(shake.isShaking)} className={shake.className} style={shake.style}>
+            <div
+                data-testid="target"
+                data-shaking={String(shake.isShaking)}
+                className={shake.className}
+                style={shake.style}
+            >
                 Target
             </div>
             <button type="button" onClick={shake.trigger}>
@@ -28,7 +33,12 @@ const SquashDemo = () => {
     const squash = useSquashAndStretch({ preset: 'jump', intensity: 1.2, duration: 300 });
     return (
         <div>
-            <div data-testid="box" data-animating={String(squash.isAnimating)} className={squash.className} style={squash.style}>
+            <div
+                data-testid="box"
+                data-animating={String(squash.isAnimating)}
+                className={squash.className}
+                style={squash.style}
+            >
                 Box
             </div>
             <button type="button" onClick={squash.trigger}>

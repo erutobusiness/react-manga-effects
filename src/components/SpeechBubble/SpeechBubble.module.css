@@ -1,0 +1,215 @@
+.wrapper {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.bubble {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0.9em 1.35em;
+    font-weight: 800;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.normal {
+    border-radius: 50%;
+    border-style: solid;
+    padding: 1.1em 1.8em;
+}
+
+.whisper {
+    border-radius: 28px;
+    border-style: dashed;
+}
+
+.narration {
+    border-radius: 2px;
+    border-style: solid;
+    outline: 2px solid var(--bubble-border, #111111);
+    outline-offset: -7px;
+    padding: 1em 1.4em;
+    text-align: left;
+}
+
+.shout {
+    padding: 1.8em 2.2em;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.thought {
+    padding: 1.45em 1.85em;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.shapeSvg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: visible;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+.vertical {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 0.06em;
+    padding: 1.3em 0.95em;
+}
+
+.tail {
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.tailBottomLeft {
+    bottom: -17px;
+    left: 22%;
+}
+
+.tailBottomRight {
+    bottom: -17px;
+    right: 22%;
+    transform: scaleX(-1);
+}
+
+.tailTopLeft {
+    top: -17px;
+    left: 22%;
+    transform: scaleY(-1);
+}
+
+.tailTopRight {
+    top: -17px;
+    right: 22%;
+    transform: scale(-1, -1);
+}
+
+.tailLeft {
+    left: -17px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+}
+
+.tailRight {
+    right: -17px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+.thoughtTrail {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.trailBottomLeft {
+    bottom: -24px;
+    left: 22%;
+}
+
+.trailBottomRight {
+    bottom: -24px;
+    right: 22%;
+}
+
+.trailTopLeft {
+    top: -24px;
+    left: 22%;
+    flex-direction: column-reverse;
+}
+
+.trailTopRight {
+    top: -24px;
+    right: 22%;
+    flex-direction: column-reverse;
+}
+
+.trailLeft {
+    left: -26px;
+    top: 50%;
+    transform: translateY(-50%);
+    flex-direction: row-reverse;
+}
+
+.trailRight {
+    right: -26px;
+    top: 50%;
+    transform: translateY(-50%);
+    flex-direction: row;
+}
+
+.thoughtDot {
+    border-radius: 50%;
+    border-style: solid;
+    box-sizing: border-box;
+}
+
+.animatePop {
+    animation: bubble-pop 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.animateShake {
+    animation: bubble-shake 0.24s steps(1, end) infinite;
+}
+
+@keyframes bubble-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.35);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bubble-shake {
+    0% {
+        transform: translate3d(-2px, 1px, 0);
+    }
+    25% {
+        transform: translate3d(2px, -1.5px, 0);
+    }
+    50% {
+        transform: translate3d(-1.5px, -1.5px, 0);
+    }
+    75% {
+        transform: translate3d(2px, 1.5px, 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animatePop,
+    .animateShake {
+        animation: none !important;
+    }
+}

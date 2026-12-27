@@ -3,11 +3,7 @@ import { clamp, sanitizeNonNegative } from '../../utils/validation';
 import styles from './PanelLayout.module.css';
 
 export type MangaPanelClip =
-    | 'none'
-    | 'slant-left'
-    | 'slant-right'
-    | 'trapezoid-top'
-    | 'trapezoid-bottom';
+    'none' | 'slant-left' | 'slant-right' | 'trapezoid-top' | 'trapezoid-bottom';
 
 export interface PanelLayoutProps {
     /** Comic panels (`MangaPanel` or any elements) */

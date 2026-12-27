@@ -1,8 +1,6 @@
 import { Point } from '../../../types';
 import { Line, SpeedLinesConfig } from '../types';
 
-
-
 // Helper to find intersection with screen bounds
 const getDistanceToEdge = (center: Point, angle: number, width: number, height: number): number => {
     // Basic ray casting to find distance from center to box edge
@@ -57,7 +55,7 @@ export const drawLine = (
     innerRadiusPct: number, // 0-100
     color: string,
     width: number,
-    height: number
+    height: number,
 ): void => {
     const innerRadius = maxRadius * (innerRadiusPct / 100);
 
@@ -75,7 +73,7 @@ export const drawLine = (
     // User props minLength/maxLength defaults 10-30.
     // If we map that to "30% of distToEdge", that's reasonable.
 
-    let targetEndDist = startDist - (startDist * line.length);
+    let targetEndDist = startDist - startDist * line.length;
 
     // Ensure we don't cross innerRadius
     if (targetEndDist < innerRadius) {

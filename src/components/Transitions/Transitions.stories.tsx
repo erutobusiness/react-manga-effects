@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import React, { useState } from 'react';
-import { HalftoneWipe, FlashFade, SlashCut, PanelSlide, PageTurn } from './index';
+import { HalftoneWipe, FlashFade, SlashCut, PanelSlide, PageTurn, PaperTear } from './index';
 import { ScreenTone } from '../ScreenTone';
 import { Onomatopoeia } from '../Onomatopoeia';
 
@@ -53,12 +53,36 @@ export const HalftoneWipeDemo: Story = {
         const Demo = () => {
             const [isOpen, setIsOpen] = useState(true);
             return (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+                <div
+                    style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: 16,
+                    }}
+                >
                     <div style={stageBoxStyle}>
                         <HalftoneWipe {...args} isOpen={isOpen}>
-                            <ScreenTone pattern="dots" density={30} opacity={0.2} backgroundColor="#fef9c3" style={{ height: '100%' }}>
-                                <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                    <Onomatopoeia text="NEXT EPISODE!" variant="impact" fontSize="2.2rem" />
+                            <ScreenTone
+                                pattern="dots"
+                                density={30}
+                                opacity={0.2}
+                                backgroundColor="#fef9c3"
+                                style={{ height: '100%' }}
+                            >
+                                <div
+                                    style={{
+                                        height: '100%',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                    }}
+                                >
+                                    <Onomatopoeia
+                                        text="NEXT EPISODE!"
+                                        variant="impact"
+                                        fontSize="2.2rem"
+                                    />
                                 </div>
                             </ScreenTone>
                         </HalftoneWipe>
@@ -81,13 +105,22 @@ export const FlashFadeDemo: Story = {
             const [trigger, setTrigger] = useState(0);
             const [scene, setScene] = useState<'present' | 'flashback'>('present');
             return (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+                <div
+                    style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: 16,
+                    }}
+                >
                     <div style={stageBoxStyle}>
                         <FlashFade
                             active={trigger > 0}
                             trigger={trigger}
                             duration={700}
-                            onPeak={() => setScene((s) => (s === 'present' ? 'flashback' : 'present'))}
+                            onPeak={() =>
+                                setScene((s) => (s === 'present' ? 'flashback' : 'present'))
+                            }
                         >
                             <div
                                 style={{
@@ -104,7 +137,11 @@ export const FlashFadeDemo: Story = {
                             </div>
                         </FlashFade>
                     </div>
-                    <button type="button" style={buttonStyle} onClick={() => setTrigger((n) => n + 1)}>
+                    <button
+                        type="button"
+                        style={buttonStyle}
+                        onClick={() => setTrigger((n) => n + 1)}
+                    >
                         Flash & Swap Scene
                     </button>
                 </div>
@@ -121,9 +158,22 @@ export const SlashCutDemo: Story = {
         const Demo = () => {
             const [isOpen, setIsOpen] = useState(true);
             return (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+                <div
+                    style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: 16,
+                    }}
+                >
                     <div style={stageBoxStyle}>
-                        <SlashCut isOpen={isOpen} angle={-14} curtainColor="#0f172a" slashColor="#38bdf8" duration={650}>
+                        <SlashCut
+                            isOpen={isOpen}
+                            angle={-14}
+                            curtainColor="#0f172a"
+                            slashColor="#38bdf8"
+                            duration={650}
+                        >
                             <div
                                 style={{
                                     height: '100%',
@@ -133,7 +183,12 @@ export const SlashCutDemo: Story = {
                                     background: 'linear-gradient(135deg, #fee2e2, #fecaca)',
                                 }}
                             >
-                                <Onomatopoeia text="ズバッ!!" variant="brake" color="#991b1b" fontSize="3rem" />
+                                <Onomatopoeia
+                                    text="ズバッ!!"
+                                    variant="brake"
+                                    color="#991b1b"
+                                    fontSize="3rem"
+                                />
                             </div>
                         </SlashCut>
                     </div>
@@ -155,7 +210,14 @@ export const PanelSlideDemo: Story = {
             const [isOpen, setIsOpen] = useState(true);
             const [dir, setDir] = useState<'left' | 'right' | 'up' | 'down'>('right');
             return (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+                <div
+                    style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: 16,
+                    }}
+                >
                     <div style={{ ...stageBoxStyle, background: '#e2e8f0' }}>
                         <PanelSlide isOpen={isOpen} direction={dir} borderWidth={5}>
                             <div
@@ -174,7 +236,11 @@ export const PanelSlideDemo: Story = {
                         </PanelSlide>
                     </div>
                     <div style={{ display: 'flex', gap: 8 }}>
-                        <button type="button" style={buttonStyle} onClick={() => setIsOpen((v) => !v)}>
+                        <button
+                            type="button"
+                            style={buttonStyle}
+                            onClick={() => setIsOpen((v) => !v)}
+                        >
                             {isOpen ? 'Slide Out' : 'Slide In'}
                         </button>
                         {(['left', 'right', 'up', 'down'] as const).map((d) => (
@@ -208,7 +274,14 @@ export const PageTurnDemo: Story = {
         const Demo = () => {
             const [isFlipped, setIsFlipped] = useState(false);
             return (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+                <div
+                    style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: 16,
+                    }}
+                >
                     <div style={{ width: 420, height: 280 }}>
                         <PageTurn
                             isFlipped={isFlipped}
@@ -219,11 +292,27 @@ export const PageTurnDemo: Story = {
                                     density={25}
                                     opacity={0.2}
                                     backgroundColor="#fffdf7"
-                                    style={{ height: '100%', border: '4px solid #111', boxSizing: 'border-box' }}
+                                    style={{
+                                        height: '100%',
+                                        border: '4px solid #111',
+                                        boxSizing: 'border-box',
+                                    }}
                                 >
-                                    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                                        <span style={{ fontSize: '0.85rem', fontWeight: 700 }}>PAGE 1</span>
-                                        <span style={{ fontSize: '2rem', fontWeight: 900 }}>CHAPTER ONE</span>
+                                    <div
+                                        style={{
+                                            height: '100%',
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                        }}
+                                    >
+                                        <span style={{ fontSize: '0.85rem', fontWeight: 700 }}>
+                                            PAGE 1
+                                        </span>
+                                        <span style={{ fontSize: '2rem', fontWeight: 900 }}>
+                                            CHAPTER ONE
+                                        </span>
                                     </div>
                                 </ScreenTone>
                             }
@@ -233,18 +322,96 @@ export const PageTurnDemo: Story = {
                                     density={30}
                                     opacity={0.25}
                                     backgroundColor="#f1f5f9"
-                                    style={{ height: '100%', border: '4px solid #111', boxSizing: 'border-box' }}
+                                    style={{
+                                        height: '100%',
+                                        border: '4px solid #111',
+                                        boxSizing: 'border-box',
+                                    }}
                                 >
-                                    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                                        <span style={{ fontSize: '0.85rem', fontWeight: 700 }}>PAGE 2</span>
-                                        <span style={{ fontSize: '2rem', fontWeight: 900 }}>PLOT TWIST!!</span>
+                                    <div
+                                        style={{
+                                            height: '100%',
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                        }}
+                                    >
+                                        <span style={{ fontSize: '0.85rem', fontWeight: 700 }}>
+                                            PAGE 2
+                                        </span>
+                                        <span style={{ fontSize: '2rem', fontWeight: 900 }}>
+                                            PLOT TWIST!!
+                                        </span>
                                     </div>
                                 </ScreenTone>
                             }
                         />
                     </div>
-                    <button type="button" style={buttonStyle} onClick={() => setIsFlipped((v) => !v)}>
+                    <button
+                        type="button"
+                        style={buttonStyle}
+                        onClick={() => setIsFlipped((v) => !v)}
+                    >
                         {isFlipped ? 'Turn Back to Page 1' : 'Turn to Page 2'}
+                    </button>
+                </div>
+            );
+        };
+        return <Demo />;
+    },
+};
+
+export const PaperTearDemo: Story = {
+    name: 'PaperTear (紙破り捨て)',
+    args: { isOpen: true, children: null },
+    render: () => {
+        const Demo = () => {
+            const [isOpen, setIsOpen] = useState(true);
+            return (
+                <div
+                    style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: 16,
+                    }}
+                >
+                    <div style={stageBoxStyle}>
+                        <PaperTear
+                            isOpen={isOpen}
+                            paperColor="#1e293b"
+                            tearEdgeColor="#f8fafc"
+                            duration={700}
+                        >
+                            <ScreenTone
+                                pattern="dots"
+                                density={35}
+                                opacity={0.28}
+                                backgroundColor="#fef08a"
+                                style={{ height: '100%' }}
+                            >
+                                <div
+                                    style={{
+                                        height: '100%',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                    }}
+                                >
+                                    <Onomatopoeia
+                                        text="ビリッ!!"
+                                        variant="impact"
+                                        color="#111111"
+                                        strokeColor="#ffffff"
+                                        fontSize="3rem"
+                                    />
+                                </div>
+                            </ScreenTone>
+                        </PaperTear>
+                    </div>
+                    <button type="button" style={buttonStyle} onClick={() => setIsOpen((v) => !v)}>
+                        {isOpen ? 'Close Paper Sheet' : 'Tear Open!'}
                     </button>
                 </div>
             );

@@ -34,7 +34,9 @@ describe('easing utilities', () => {
         expect(easingToCss('easeIn')).toBe('ease-in');
         expect(easingToCss('easeOut')).toBe('ease-out');
         expect(easingToCss('easeInOut')).toBe('ease-in-out');
-        expect(easingToCss('cubic-bezier(0.2, 0.8, 0.2, 1)')).toBe('cubic-bezier(0.2, 0.8, 0.2, 1)');
+        expect(easingToCss('cubic-bezier(0.2, 0.8, 0.2, 1)')).toBe(
+            'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        );
         expect(easingToCss(undefined)).toBe('ease-in-out');
 
         const sampled = easingToCss((t) => t * t, 4);

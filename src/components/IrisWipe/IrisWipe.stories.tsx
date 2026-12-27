@@ -54,9 +54,9 @@ const InteractiveWrapper = ({
     bg = '#000',
     text = 'SCENE 1',
 }: {
-    args: React.ComponentProps<typeof IrisWipe>,
-    bg?: string,
-    text?: string,
+    args: React.ComponentProps<typeof IrisWipe>;
+    bg?: string;
+    text?: string;
 }) => {
     const [isOpen, setIsOpen] = useState(args.isOpen ?? true);
 
@@ -71,27 +71,31 @@ const InteractiveWrapper = ({
     }
 
     return (
-        <div style={{
-            width: '100vw',
-            height: '100vh',
-            background: bg, // Background represents "outside" or "before" content
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            position: 'relative',
-            overflow: 'hidden'
-        }}>
+        <div
+            style={{
+                width: '100vw',
+                height: '100vh',
+                background: bg, // Background represents "outside" or "before" content
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                position: 'relative',
+                overflow: 'hidden',
+            }}
+        >
             {/* Control UI */}
-            <div style={{
-                position: 'absolute',
-                top: 20,
-                left: 20,
-                zIndex: 100,
-                background: 'rgba(255,255,255,0.8)',
-                padding: '10px',
-                borderRadius: '8px',
-                boxShadow: '0 2px 10px rgba(0,0,0,0.1)'
-            }}>
+            <div
+                style={{
+                    position: 'absolute',
+                    top: 20,
+                    left: 20,
+                    zIndex: 100,
+                    background: 'rgba(255,255,255,0.8)',
+                    padding: '10px',
+                    borderRadius: '8px',
+                    boxShadow: '0 2px 10px rgba(0,0,0,0.1)',
+                }}
+            >
                 <button
                     onClick={() => setIsOpen(!isOpen)}
                     style={{
@@ -102,7 +106,7 @@ const InteractiveWrapper = ({
                         border: 'none',
                         background: isOpen ? '#ff4d4f' : '#52c41a',
                         color: 'white',
-                        borderRadius: '4px'
+                        borderRadius: '4px',
                     }}
                 >
                     {isOpen ? 'Close Iris' : 'Open Iris'}
@@ -117,19 +121,22 @@ const InteractiveWrapper = ({
                 <IrisWipe
                     {...args}
                     isOpen={isOpen}
-                // If overlayColor is set, we might simulate an overlay, but IrisWipe masks itself.
-                // If we want a solid color wipe, we wrap a solid color div.
+                    // If overlayColor is set, we might simulate an overlay, but IrisWipe masks itself.
+                    // If we want a solid color wipe, we wrap a solid color div.
                 >
                     {args.children || (
-                        <div style={{
-                            width: '100%',
-                            height: '100%',
-                            display: 'flex',
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                            background: 'radial-gradient(circle at 50% 45%, #fffdf5 0%, #dbeafe 60%, #93c5fd 100%)',
-                            position: 'relative',
-                        }}>
+                        <div
+                            style={{
+                                width: '100%',
+                                height: '100%',
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                background:
+                                    'radial-gradient(circle at 50% 45%, #fffdf5 0%, #dbeafe 60%, #93c5fd 100%)',
+                                position: 'relative',
+                            }}
+                        >
                             <svg
                                 aria-hidden="true"
                                 viewBox="0 0 800 600"
@@ -143,22 +150,35 @@ const InteractiveWrapper = ({
                                 }}
                             >
                                 <defs>
-                                    <pattern id="iris-demo-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+                                    <pattern
+                                        id="iris-demo-dots"
+                                        width="16"
+                                        height="16"
+                                        patternUnits="userSpaceOnUse"
+                                    >
                                         <circle cx="8" cy="8" r="2.2" fill="#1e3a8a" />
                                     </pattern>
                                 </defs>
                                 <rect width="800" height="600" fill="url(#iris-demo-dots)" />
-                                <path d="M0 440 L220 260 L430 390 L640 210 L800 360 L800 600 L0 600 Z" fill="#1d4ed8" opacity="0.35" />
+                                <path
+                                    d="M0 440 L220 260 L430 390 L640 210 L800 360 L800 600 L0 600 Z"
+                                    fill="#1d4ed8"
+                                    opacity="0.35"
+                                />
                             </svg>
-                            <h1 style={{
-                                position: 'relative',
-                                zIndex: 1,
-                                fontSize: '4rem',
-                                fontWeight: 900,
-                                letterSpacing: '0.08em',
-                                color: '#0f172a',
-                                textShadow: '4px 4px 0 #ffffff',
-                            }}>{text}</h1>
+                            <h1
+                                style={{
+                                    position: 'relative',
+                                    zIndex: 1,
+                                    fontSize: '4rem',
+                                    fontWeight: 900,
+                                    letterSpacing: '0.08em',
+                                    color: '#0f172a',
+                                    textShadow: '4px 4px 0 #ffffff',
+                                }}
+                            >
+                                {text}
+                            </h1>
                         </div>
                     )}
                 </IrisWipe>
@@ -174,7 +194,7 @@ export const Default: Story = {
         isOpen: true,
         children: null,
     },
-    render: (args) => <InteractiveWrapper args={args} />
+    render: (args) => <InteractiveWrapper args={args} />,
 };
 
 export const PropDirection: Story = {
@@ -185,7 +205,7 @@ export const PropDirection: Story = {
         center: { x: 0, y: 0 },
         duration: 1500,
     },
-    render: (args) => <InteractiveWrapper args={args} text="CORNER WIPE" />
+    render: (args) => <InteractiveWrapper args={args} text="CORNER WIPE" />,
 };
 
 export const PropEasing: Story = {
@@ -196,7 +216,7 @@ export const PropEasing: Story = {
         easing: 'easeOut',
         duration: 1200,
     },
-    render: (args) => <InteractiveWrapper args={args} text="EASE OUT" />
+    render: (args) => <InteractiveWrapper args={args} text="EASE OUT" />,
 };
 
 // --- Use Cases ---
@@ -210,7 +230,7 @@ export const SceneTransitionStandard: Story = {
         easing: 'easeInOut',
         center: { x: 50, y: 50 },
     },
-    render: (args) => <InteractiveWrapper args={args} bg="#000" text="NEXT SCENE" />
+    render: (args) => <InteractiveWrapper args={args} bg="#000" text="NEXT SCENE" />,
 };
 
 export const DreamSequence: Story = {
@@ -222,13 +242,7 @@ export const DreamSequence: Story = {
         easing: 'easeOut',
         center: { x: 50, y: 50 },
     },
-    render: (args) => (
-        <InteractiveWrapper
-            args={args}
-            bg="#fff"
-            text="DREAM..."
-        />
-    )
+    render: (args) => <InteractiveWrapper args={args} bg="#fff" text="DREAM..." />,
 };
 
 export const DramaticEntry: Story = {
@@ -240,7 +254,7 @@ export const DramaticEntry: Story = {
         easing: 'easeIn',
         center: { x: 50, y: 80 },
     },
-    render: (args) => <InteractiveWrapper args={args} bg="#220000" text="BOSS BATTLE" />
+    render: (args) => <InteractiveWrapper args={args} bg="#220000" text="BOSS BATTLE" />,
 };
 
 export const AnimeTamePause: Story = {
@@ -254,5 +268,5 @@ export const AnimeTamePause: Story = {
         easing: 'easeInOut',
         center: { x: 50, y: 50 },
     },
-    render: (args) => <InteractiveWrapper args={args} bg="#0b0b10" text="TO BE CONTINUED..." />
+    render: (args) => <InteractiveWrapper args={args} bg="#0b0b10" text="TO BE CONTINUED..." />,
 };

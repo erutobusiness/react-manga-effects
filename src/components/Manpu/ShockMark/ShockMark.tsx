@@ -40,7 +40,13 @@ export const ShockMark: React.FC<ShockMarkProps> = ({
                             <stop offset="0%" stopColor={color} style={{ stopOpacity: 1 }} />
                             <stop offset="100%" stopColor="#000" style={{ stopOpacity: 0.8 }} />
                         </linearGradient>
-                        <filter id={`${gradientId}-shadow`} x="-20%" y="-20%" width="140%" height="140%">
+                        <filter
+                            id={`${gradientId}-shadow`}
+                            x="-20%"
+                            y="-20%"
+                            width="140%"
+                            height="140%"
+                        >
                             <feDropShadow dx="2" dy="2" stdDeviation="2" floodOpacity="0.5" />
                         </filter>
                     </>

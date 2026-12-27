@@ -40,7 +40,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const SceneFrame = ({ children, caption }: { children: React.ReactNode; caption: string }) => (
-    <div style={{ width: '100vw', height: '100vh', position: 'relative', background: '#fff', overflow: 'hidden' }}>
+    <div
+        style={{
+            width: '100vw',
+            height: '100vh',
+            position: 'relative',
+            background: '#fff',
+            overflow: 'hidden',
+        }}
+    >
         <div
             style={{
                 position: 'absolute',

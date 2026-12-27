@@ -8,8 +8,19 @@ const MotionPlayground = () => {
     const squash = useSquashAndStretch({ preset, intensity: 1.2, duration: 480 });
 
     return (
-        <div style={{ display: 'flex', gap: '3rem', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+        <div
+            style={{
+                display: 'flex',
+                gap: '3rem',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 24,
+            }}
+        >
+            <div
+                style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}
+            >
                 <div
                     className={shake.className}
                     style={{
@@ -31,13 +42,22 @@ const MotionPlayground = () => {
                 <button
                     type="button"
                     onClick={shake.trigger}
-                    style={{ padding: '8px 18px', border: '3px solid #111', background: '#ef4444', color: '#fff', fontWeight: 800, cursor: 'pointer' }}
+                    style={{
+                        padding: '8px 18px',
+                        border: '3px solid #111',
+                        background: '#ef4444',
+                        color: '#fff',
+                        fontWeight: 800,
+                        cursor: 'pointer',
+                    }}
                 >
                     Trigger Shake
                 </button>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+            <div
+                style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}
+            >
                 <div
                     className={squash.className}
                     style={{

@@ -34,8 +34,14 @@ const meta = {
         },
         color: { control: 'color', table: { category: 'Appearance' } },
         strokeColor: { control: 'color', table: { category: 'Appearance' } },
-        strokeWidth: { control: { type: 'range', min: 0, max: 14, step: 1 }, table: { category: 'Appearance' } },
-        angle: { control: { type: 'range', min: -45, max: 45, step: 1 }, table: { category: 'Layout' } },
+        strokeWidth: {
+            control: { type: 'range', min: 0, max: 14, step: 1 },
+            table: { category: 'Appearance' },
+        },
+        angle: {
+            control: { type: 'range', min: -45, max: 45, step: 1 },
+            table: { category: 'Layout' },
+        },
         loop: { control: 'boolean', table: { category: 'Animation' } },
     },
 } satisfies Meta<typeof Onomatopoeia>;
@@ -46,8 +52,23 @@ type Story = StoryObj<typeof meta>;
 const Replayable = (args: React.ComponentProps<typeof Onomatopoeia>) => {
     const [key, setKey] = useState(0);
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2rem', padding: '2rem' }}>
-            <div style={{ minHeight: 140, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div
+            style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '2rem',
+                padding: '2rem',
+            }}
+        >
+            <div
+                style={{
+                    minHeight: 140,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                }}
+            >
                 <Onomatopoeia key={key} {...args} />
             </div>
             <button

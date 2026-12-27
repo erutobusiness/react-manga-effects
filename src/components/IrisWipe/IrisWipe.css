@@ -1,40 +1,40 @@
 .iris-wipe {
-  /* Default values, usually overridden by inline styles */
-  --iris-cx: 50%;
-  --iris-cy: 50%;
-  --iris-duration: 1000ms;
-  --iris-easing: ease-in-out;
-  --iris-hold-radius: 20%;
+    /* Default values, usually overridden by inline styles */
+    --iris-cx: 50%;
+    --iris-cy: 50%;
+    --iris-duration: 1000ms;
+    --iris-easing: ease-in-out;
+    --iris-hold-radius: 20%;
 
-  width: 100%;
-  height: 100%;
-  position: relative;
-  overflow: hidden;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
 
-  /* Hardware acceleration */
-  will-change: clip-path;
+    /* Hardware acceleration */
+    will-change: clip-path;
 
-  /* The transition itself */
-  transition: clip-path var(--iris-duration) var(--iris-easing);
+    /* The transition itself */
+    transition: clip-path var(--iris-duration) var(--iris-easing);
 }
 
 /* State: Open — 150% safely covers wide viewports from corners */
-.iris-wipe[data-state="open"] {
-  clip-path: circle(150% at var(--iris-cx) var(--iris-cy));
+.iris-wipe[data-state='open'] {
+    clip-path: circle(150% at var(--iris-cx) var(--iris-cy));
 }
 
 /* State: Hold — intermediate anime "tame" pause */
-.iris-wipe[data-state="hold"] {
-  clip-path: circle(var(--iris-hold-radius) at var(--iris-cx) var(--iris-cy));
+.iris-wipe[data-state='hold'] {
+    clip-path: circle(var(--iris-hold-radius) at var(--iris-cx) var(--iris-cy));
 }
 
 /* State: Closed */
-.iris-wipe[data-state="closed"] {
-  clip-path: circle(0% at var(--iris-cx) var(--iris-cy));
+.iris-wipe[data-state='closed'] {
+    clip-path: circle(0% at var(--iris-cx) var(--iris-cy));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .iris-wipe {
-    transition-duration: 0.01ms;
-  }
+    .iris-wipe {
+        transition-duration: 0.01ms;
+    }
 }

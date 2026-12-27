@@ -72,7 +72,9 @@ export const PanelSlide: React.FC<PanelSlideProps> = ({
 
     return (
         <div
-            className={className ? `${styles.panelSlideOuter} ${className}` : styles.panelSlideOuter}
+            className={
+                className ? `${styles.panelSlideOuter} ${className}` : styles.panelSlideOuter
+            }
             data-state={isOpen ? 'open' : 'closed'}
             data-direction={direction}
             style={style}

@@ -5,9 +5,17 @@ export { LinearSpeedLines } from './components/LinearSpeedLines';
 export { IrisWipe } from './components/IrisWipe';
 export { ScreenShake } from './components/ScreenShake';
 export { Onomatopoeia } from './components/Onomatopoeia';
+export { SpeechBubble } from './components/SpeechBubble';
 export { ScreenTone } from './components/ScreenTone';
 export { PanelLayout, MangaPanel } from './components/PanelLayout';
-export { HalftoneWipe, FlashFade, SlashCut, PanelSlide, PageTurn } from './components/Transitions';
+export {
+    HalftoneWipe,
+    FlashFade,
+    SlashCut,
+    PanelSlide,
+    PageTurn,
+    PaperTear,
+} from './components/Transitions';
 export { HeartMark } from './components/HeartMark';
 export { AngerMark } from './components/Manpu/AngerMark';
 export { SweatMark } from './components/Manpu/SweatMark';
@@ -16,6 +24,8 @@ export { TearMark } from './components/Manpu/TearMark';
 export { SparkleMark } from './components/Manpu/SparkleMark';
 export { ShockMark } from './components/Manpu/ShockMark';
 export { SleepBubble } from './components/Manpu/SleepBubble';
+export { ExclamationMark } from './components/Manpu/ExclamationMark';
+export { QuestionMark } from './components/Manpu/QuestionMark';
 
 // Hooks
 export { useMangaShake, useSquashAndStretch } from './hooks';
@@ -31,6 +41,12 @@ export type {
     OnomatopoeiaIntensity,
     OnomatopoeiaWritingMode,
 } from './components/Onomatopoeia';
+export type {
+    SpeechBubbleProps,
+    SpeechBubbleVariant,
+    SpeechBubbleTailPosition,
+    SpeechBubbleAnimation,
+} from './components/SpeechBubble';
 export type { ScreenToneProps, ScreenTonePattern } from './components/ScreenTone';
 export type { PanelLayoutProps, MangaPanelProps, MangaPanelClip } from './components/PanelLayout';
 export type {
@@ -41,6 +57,7 @@ export type {
     PanelSlideDirection,
     PageTurnProps,
     PageTurnDirection,
+    PaperTearProps,
 } from './components/Transitions';
 export type {
     UseMangaShakeOptions,
@@ -58,3 +75,5 @@ export type { TearMarkProps } from './components/Manpu/TearMark';
 export type { SparkleMarkProps } from './components/Manpu/SparkleMark';
 export type { ShockMarkProps } from './components/Manpu/ShockMark';
 export type { SleepBubbleProps } from './components/Manpu/SleepBubble';
+export type { ExclamationMarkProps, ExclamationSymbol } from './components/Manpu/ExclamationMark';
+export type { QuestionMarkProps } from './components/Manpu/QuestionMark';

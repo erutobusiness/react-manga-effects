@@ -1,0 +1,74 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Showcase/Introduction" />
+
+# react-manga-effects
+
+Lightweight React components and hooks for authentic manga and anime visual effects — zero runtime dependencies, TypeScript first, Next.js App Router & SSR compatible, and `prefers-reduced-motion` aware.
+
+## Quick Install
+
+```bash
+npm install react-manga-effects
+```
+
+Import the stylesheet once in your app entry point:
+
+```tsx
+import 'react-manga-effects/style.css';
+import {
+  ConcentrationLines,
+  Onomatopoeia,
+  SpeechBubble,
+  ScreenShake,
+  HeartMark,
+} from 'react-manga-effects';
+```
+
+## Full Suite (26 Components + 2 Hooks)
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Exports</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Speed &amp; Focus Lines</strong></td>
+      <td><code>SpeedLines</code>, <code>ConcentrationLines</code>, <code>LinearSpeedLines</code></td>
+    </tr>
+    <tr>
+      <td><strong>Dialogue, Impact &amp; Lettering</strong></td>
+      <td><code>SpeechBubble</code>, <code>Onomatopoeia</code>, <code>ScreenShake</code></td>
+    </tr>
+    <tr>
+      <td><strong>Textures &amp; Comic Layout</strong></td>
+      <td><code>ScreenTone</code>, <code>PanelLayout</code>, <code>MangaPanel</code></td>
+    </tr>
+    <tr>
+      <td><strong>Scene Transitions</strong></td>
+      <td><code>IrisWipe</code>, <code>HalftoneWipe</code>, <code>FlashFade</code>, <code>SlashCut</code>, <code>PanelSlide</code>, <code>PageTurn</code>, <code>PaperTear</code></td>
+    </tr>
+    <tr>
+      <td><strong>Manpu (10 Emotion Marks)</strong></td>
+      <td><code>HeartMark</code>, <code>AngerMark</code>, <code>SweatMark</code>, <code>MoyamoyaMark</code>, <code>TearMark</code>, <code>SparkleMark</code>, <code>ShockMark</code>, <code>SleepBubble</code>, <code>ExclamationMark</code>, <code>QuestionMark</code></td>
+    </tr>
+    <tr>
+      <td><strong>Motion Hooks</strong></td>
+      <td><code>useMangaShake</code>, <code>useSquashAndStretch</code></td>
+    </tr>
+  </tbody>
+</table>
+
+## Where to Start
+
+- Open **Showcase → MangaScene → Interactive Manga Page** to test speed lines, tones, speech bubbles, manpu marks, shake, and transitions combined in one interactive page.
+- Open **Showcase → MangaScene → All Manpu Marks Catalog** to compare all 10 emotion marks in 2D Flat and 3D Glossy styles.
+- Browse **Effects**, **Manpu**, **Layout**, **Transitions**, and **Hooks** in the sidebar to inspect individual Controls and Docs tables.
+
+## Links
+
+- [GitHub Repository](https://github.com/erutobusiness/react-manga-effects)
+- [npm Package](https://www.npmjs.com/package/react-manga-effects)

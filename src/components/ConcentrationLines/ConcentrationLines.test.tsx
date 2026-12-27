@@ -18,9 +18,13 @@ describe('ConcentrationLines', () => {
 
     it('applies radial vignette for darkened preset and allows disabling it', () => {
         const { container: dark } = render(<ConcentrationLines preset="darkened" />);
-        expect((dark.firstElementChild as HTMLElement).style.background).toContain('radial-gradient');
+        expect((dark.firstElementChild as HTMLElement).style.background).toContain(
+            'radial-gradient',
+        );
 
-        const { container: noVignette } = render(<ConcentrationLines preset="darkened" vignette={false} />);
+        const { container: noVignette } = render(
+            <ConcentrationLines preset="darkened" vignette={false} />,
+        );
         expect((noVignette.firstElementChild as HTMLElement).style.background).toBe('');
     });
 });

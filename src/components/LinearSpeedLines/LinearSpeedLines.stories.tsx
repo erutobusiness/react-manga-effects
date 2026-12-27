@@ -51,8 +51,24 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const DemoPanel = ({ children, bg = '#fff', label }: { children: React.ReactNode; bg?: string; label: string }) => (
-    <div style={{ width: '100vw', height: '100vh', position: 'relative', background: bg, overflow: 'hidden' }}>
+const DemoPanel = ({
+    children,
+    bg = '#fff',
+    label,
+}: {
+    children: React.ReactNode;
+    bg?: string;
+    label: string;
+}) => (
+    <div
+        style={{
+            width: '100vw',
+            height: '100vh',
+            position: 'relative',
+            background: bg,
+            overflow: 'hidden',
+        }}
+    >
         <div
             style={{
                 position: 'absolute',

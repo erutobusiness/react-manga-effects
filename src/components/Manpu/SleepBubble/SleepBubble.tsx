@@ -39,9 +39,19 @@ export const SleepBubble: React.FC<SleepBubbleProps> = ({
                     <>
                         <radialGradient id={`${gradientId}-body`} cx="40%" cy="40%" r="50%">
                             <stop offset="0%" stopColor="white" style={{ stopOpacity: 0.9 }} />
-                            <stop offset="100%" stopColor={strokeColor} style={{ stopOpacity: 0.45 }} />
+                            <stop
+                                offset="100%"
+                                stopColor={strokeColor}
+                                style={{ stopOpacity: 0.45 }}
+                            />
                         </radialGradient>
-                        <filter id={`${gradientId}-shadow`} x="-20%" y="-20%" width="140%" height="140%">
+                        <filter
+                            id={`${gradientId}-shadow`}
+                            x="-20%"
+                            y="-20%"
+                            width="140%"
+                            height="140%"
+                        >
                             <feDropShadow dx="2" dy="4" stdDeviation="2" floodOpacity="0.12" />
                         </filter>
                     </>

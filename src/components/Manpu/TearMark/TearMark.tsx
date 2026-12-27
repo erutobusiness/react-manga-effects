@@ -36,11 +36,23 @@ export const TearMark: React.FC<TearMarkProps> = ({
             <defs>
                 {is3D && (
                     <>
-                        <linearGradient id={`${gradientId}-body`} x1="40%" y1="20%" x2="60%" y2="80%">
+                        <linearGradient
+                            id={`${gradientId}-body`}
+                            x1="40%"
+                            y1="20%"
+                            x2="60%"
+                            y2="80%"
+                        >
                             <stop offset="0%" stopColor={color} style={{ stopOpacity: 0.6 }} />
                             <stop offset="100%" stopColor={color} style={{ stopOpacity: 0.9 }} />
                         </linearGradient>
-                        <linearGradient id={`${gradientId}-highlight`} x1="0%" y1="0%" x2="0%" y2="100%">
+                        <linearGradient
+                            id={`${gradientId}-highlight`}
+                            x1="0%"
+                            y1="0%"
+                            x2="0%"
+                            y2="100%"
+                        >
                             <stop offset="0%" stopColor="white" style={{ stopOpacity: 0.9 }} />
                             <stop offset="100%" stopColor="white" style={{ stopOpacity: 0 }} />
                         </linearGradient>

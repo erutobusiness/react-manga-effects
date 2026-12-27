@@ -1,0 +1,15 @@
+/* Animations */
+.animate-tilt {
+    transform-origin: center 80%;
+    animation: question-tilt 1.4s ease-in-out infinite;
+}
+
+@keyframes question-tilt {
+    0%,
+    100% {
+        transform: rotate(-6deg) translateY(0);
+    }
+    50% {
+        transform: rotate(10deg) translateY(-6px);
+    }
+}

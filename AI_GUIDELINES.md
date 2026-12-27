@@ -15,11 +15,12 @@ This document defines the conventions for contributors and AI agents working on 
 
 ## Verification Checklist
 Before committing changes, verify all checks pass locally:
-1. `npm run lint`
-2. `npm test`
-3. `npm run build`
-4. `npm run typecheck:next`
-5. `npm run build-storybook`
+1. `npm run format:check`
+2. `npm run lint`
+3. `npm test`
+4. `npm run build`
+5. `npm run typecheck:next`
+6. `npm run build-storybook`
 
 ## Release & Versioning
 - Follow Semantic Versioning (`major.minor.patch`) and Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`).

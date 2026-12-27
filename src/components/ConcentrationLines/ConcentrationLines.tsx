@@ -18,7 +18,21 @@ export interface ConcentrationLinesProps extends SpeedLinesProps {
     vignette?: boolean;
 }
 
-const PRESETS: Record<ConcentrationPreset, Required<Pick<SpeedLinesProps, 'lineCount' | 'innerRadius' | 'minLength' | 'maxLength' | 'color' | 'animated' | 'animationSpeed'>> & { vignette: boolean }> = {
+const PRESETS: Record<
+    ConcentrationPreset,
+    Required<
+        Pick<
+            SpeedLinesProps,
+            | 'lineCount'
+            | 'innerRadius'
+            | 'minLength'
+            | 'maxLength'
+            | 'color'
+            | 'animated'
+            | 'animationSpeed'
+        >
+    > & { vignette: boolean }
+> = {
     subtle: {
         lineCount: 64,
         innerRadius: 38,

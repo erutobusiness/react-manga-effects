@@ -13,32 +13,37 @@ const meta = {
         size: { control: 'text', table: { category: 'Appearance' } },
         color: { control: 'color', table: { category: 'Appearance' } },
         mode: { control: 'radio', options: ['2d', '3d'], table: { category: 'Appearance' } },
-        angle: { control: { type: 'range', min: -180, max: 180 }, table: { category: 'Positioning' } },
-        variant: { control: 'radio', options: ['static', 'anime'], table: { category: 'Animation' } },
+        angle: {
+            control: { type: 'range', min: -180, max: 180 },
+            table: { category: 'Positioning' },
+        },
+        variant: {
+            control: 'radio',
+            options: ['static', 'anime'],
+            table: { category: 'Animation' },
+        },
     },
 } satisfies Meta<typeof SparkleMark>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const ComicWrapper = ({ children, bg = '#fff' }: { children: React.ReactNode, bg?: string }) => (
-    <div style={{
-        width: '300px',
-        height: '300px',
-        border: '3px solid #333',
-        background: bg,
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        position: 'relative'
-    }}>
+const ComicWrapper = ({ children, bg = '#fff' }: { children: React.ReactNode; bg?: string }) => (
+    <div
+        style={{
+            width: '300px',
+            height: '300px',
+            border: '3px solid #333',
+            background: bg,
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            position: 'relative',
+        }}
+    >
         <div style={{ width: 100, height: 100, background: 'gold', borderRadius: '5px' }}></div>
-        <div style={{ position: 'absolute', top: 50, right: 50 }}>
-            {children}
-        </div>
-        <div style={{ position: 'absolute', bottom: 50, left: 50 }}>
-            {children}
-        </div>
+        <div style={{ position: 'absolute', top: 50, right: 50 }}>{children}</div>
+        <div style={{ position: 'absolute', bottom: 50, left: 50 }}>{children}</div>
     </div>
 );
 
@@ -54,7 +59,11 @@ export const Treasure: Story = {
         mode: '3d',
         variant: 'anime',
     },
-    render: (args) => <ComicWrapper><SparkleMark {...args} /></ComicWrapper>
+    render: (args) => (
+        <ComicWrapper>
+            <SparkleMark {...args} />
+        </ComicWrapper>
+    ),
 };
 
 export const MagicSparkle: Story = {
@@ -64,7 +73,11 @@ export const MagicSparkle: Story = {
         color: '#9933ff',
         mode: '2d',
         variant: 'anime',
-        angle: 45
+        angle: 45,
     },
-    render: (args) => <ComicWrapper bg="#1a1a1a"><SparkleMark {...args} /></ComicWrapper>
+    render: (args) => (
+        <ComicWrapper bg="#1a1a1a">
+            <SparkleMark {...args} />
+        </ComicWrapper>
+    ),
 };

@@ -50,15 +50,33 @@ export const HeartMark: React.FC<HeartMarkProps> = ({
             <defs>
                 {is3D && (
                     <>
-                        <linearGradient id={`${gradientId}-body`} x1="20%" y1="20%" x2="80%" y2="80%">
+                        <linearGradient
+                            id={`${gradientId}-body`}
+                            x1="20%"
+                            y1="20%"
+                            x2="80%"
+                            y2="80%"
+                        >
                             <stop offset="0%" stopColor={color} style={{ stopOpacity: 1 }} />
                             <stop offset="100%" stopColor={color} style={{ stopOpacity: 0.6 }} />
                         </linearGradient>
-                        <linearGradient id={`${gradientId}-highlight`} x1="0%" y1="0%" x2="0%" y2="100%">
+                        <linearGradient
+                            id={`${gradientId}-highlight`}
+                            x1="0%"
+                            y1="0%"
+                            x2="0%"
+                            y2="100%"
+                        >
                             <stop offset="0%" stopColor="white" style={{ stopOpacity: 0.8 }} />
                             <stop offset="100%" stopColor="white" style={{ stopOpacity: 0 }} />
                         </linearGradient>
-                        <filter id={`${gradientId}-shadow`} x="-20%" y="-20%" width="140%" height="140%">
+                        <filter
+                            id={`${gradientId}-shadow`}
+                            x="-20%"
+                            y="-20%"
+                            width="140%"
+                            height="140%"
+                        >
                             <feDropShadow dx="2" dy="4" stdDeviation="2" floodOpacity="0.3" />
                         </filter>
                     </>

@@ -95,10 +95,7 @@ export const SlashCut: React.FC<SlashCutProps> = ({
                     style={{ backgroundColor: curtainColor }}
                     onTransitionEnd={handleTransitionEnd}
                 />
-                <div
-                    className={styles.slashHalfBottom}
-                    style={{ backgroundColor: curtainColor }}
-                />
+                <div className={styles.slashHalfBottom} style={{ backgroundColor: curtainColor }} />
                 {flashKey > 0 && (
                     <div
                         key={flashKey}

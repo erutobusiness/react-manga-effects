@@ -56,7 +56,7 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
                 lineCount: safeLineCount,
                 minLength: safeMinLength,
                 maxLength: safeMaxLength,
-            })
+            }),
         );
         currentFrameRef.current = 0;
     }, [safeLineCount, safeMinLength, safeMaxLength, animated]);
@@ -68,9 +68,10 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
             const dpr = window.devicePixelRatio || 1;
 
             // Only update if dimensions actually changed
-            if (canvasRef.current.width !== clientWidth * dpr ||
-                canvasRef.current.height !== clientHeight * dpr) {
-
+            if (
+                canvasRef.current.width !== clientWidth * dpr ||
+                canvasRef.current.height !== clientHeight * dpr
+            ) {
                 canvasRef.current.width = clientWidth * dpr;
                 canvasRef.current.height = clientHeight * dpr;
 
@@ -107,59 +108,54 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
     }, [handleResize]);
 
     // Draw Frame
-    const draw = useCallback((deltaTime: number) => {
-        const canvas = canvasRef.current;
-        const container = containerRef.current;
-        if (!canvas || !container || dimensions.width === 0 || dimensions.height === 0) return;
+    const draw = useCallback(
+        (deltaTime: number) => {
+            const canvas = canvasRef.current;
+            const container = containerRef.current;
+            if (!canvas || !container || dimensions.width === 0 || dimensions.height === 0) return;
 
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
 
-        // Reset transform before clearing
-        ctx.save();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.restore();
+            // Reset transform before clearing
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.restore();
 
-        const width = container.clientWidth;
-        const height = container.clientHeight;
+            const width = container.clientWidth;
+            const height = container.clientHeight;
 
-        const absCenter = {
-            x: (centerRef.current.x / 100) * width,
-            y: (centerRef.current.y / 100) * height,
-        };
+            const absCenter = {
+                x: (centerRef.current.x / 100) * width,
+                y: (centerRef.current.y / 100) * height,
+            };
 
-        const maxDistX = Math.max(absCenter.x, width - absCenter.x);
-        const maxDistY = Math.max(absCenter.y, height - absCenter.y);
-        const maxRadius = Math.hypot(maxDistX, maxDistY);
+            const maxDistX = Math.max(absCenter.x, width - absCenter.x);
+            const maxDistY = Math.max(absCenter.y, height - absCenter.y);
+            const maxRadius = Math.hypot(maxDistX, maxDistY);
 
-        if (animated && framesRef.current.length > 0) {
-            timeRef.current += deltaTime;
+            if (animated && framesRef.current.length > 0) {
+                timeRef.current += deltaTime;
 
-            // Swap frames every ~80ms / animationSpeed
-            const frameInterval = 80 / safeAnimationSpeed;
+                // Swap frames every ~80ms / animationSpeed
+                const frameInterval = 80 / safeAnimationSpeed;
 
-            if (timeRef.current - lastFrameTimeRef.current > frameInterval) {
-                currentFrameRef.current = (currentFrameRef.current + 1) % framesRef.current.length;
-                lastFrameTimeRef.current = timeRef.current;
+                if (timeRef.current - lastFrameTimeRef.current > frameInterval) {
+                    currentFrameRef.current =
+                        (currentFrameRef.current + 1) % framesRef.current.length;
+                    lastFrameTimeRef.current = timeRef.current;
+                }
             }
-        }
 
-        const currentLines = framesRef.current[currentFrameRef.current] || [];
+            const currentLines = framesRef.current[currentFrameRef.current] || [];
 
-        currentLines.forEach((line) => {
-            drawLine(
-                ctx,
-                line,
-                absCenter,
-                maxRadius,
-                safeInnerRadius,
-                color,
-                width,
-                height
-            );
-        });
-    }, [color, safeInnerRadius, animated, safeAnimationSpeed, dimensions]);
+            currentLines.forEach((line) => {
+                drawLine(ctx, line, absCenter, maxRadius, safeInnerRadius, color, width, height);
+            });
+        },
+        [color, safeInnerRadius, animated, safeAnimationSpeed, dimensions],
+    );
 
     useAnimationLoop(draw, animated);
 
@@ -168,7 +164,18 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
         if (!animated) {
             draw(0);
         }
-    }, [draw, animated, safeLineCount, safeMinLength, safeMaxLength, safeInnerRadius, color, dimensions, centerX, centerY]);
+    }, [
+        draw,
+        animated,
+        safeLineCount,
+        safeMinLength,
+        safeMaxLength,
+        safeInnerRadius,
+        color,
+        dimensions,
+        centerX,
+        centerY,
+    ]);
 
     return (
         <div
@@ -181,13 +188,10 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
                 position: 'relative',
                 overflow: 'hidden',
                 pointerEvents: 'none',
-                ...style
+                ...style,
             }}
         >
-            <canvas
-                ref={canvasRef}
-                style={{ width: '100%', height: '100%', display: 'block' }}
-            />
+            <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
         </div>
     );
 };

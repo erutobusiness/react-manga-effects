@@ -1,6 +1,6 @@
 export interface Line {
     angle: number;
-    length: number;    // 0-1 (percentage of max distance)
+    length: number; // 0-1 (percentage of max distance)
     width: number;
     opacity: number;
 }

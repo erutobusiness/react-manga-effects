@@ -54,10 +54,12 @@
         transform: scale(calc(1 - 0.1 * var(--ono-scale, 1)));
     }
     62% {
-        transform: translate3d(calc(-5px * var(--ono-scale, 1)), calc(3px * var(--ono-scale, 1)), 0) scale(1.04);
+        transform: translate3d(calc(-5px * var(--ono-scale, 1)), calc(3px * var(--ono-scale, 1)), 0)
+            scale(1.04);
     }
     78% {
-        transform: translate3d(calc(4px * var(--ono-scale, 1)), calc(-3px * var(--ono-scale, 1)), 0) scale(0.98);
+        transform: translate3d(calc(4px * var(--ono-scale, 1)), calc(-3px * var(--ono-scale, 1)), 0)
+            scale(0.98);
     }
     100% {
         opacity: 1;
@@ -66,24 +68,49 @@
 }
 
 @keyframes ono-rumble {
-    0%   { transform: translate3d(calc(-2.5px * var(--ono-scale, 1)), calc(1.5px * var(--ono-scale, 1)), 0); }
-    25%  { transform: translate3d(calc(2.5px * var(--ono-scale, 1)), calc(-2px * var(--ono-scale, 1)), 0); }
-    50%  { transform: translate3d(calc(-2px * var(--ono-scale, 1)), calc(-2px * var(--ono-scale, 1)), 0); }
-    75%  { transform: translate3d(calc(3px * var(--ono-scale, 1)), calc(2px * var(--ono-scale, 1)), 0); }
-    100% { transform: translate3d(0, 0, 0); }
+    0% {
+        transform: translate3d(
+            calc(-2.5px * var(--ono-scale, 1)),
+            calc(1.5px * var(--ono-scale, 1)),
+            0
+        );
+    }
+    25% {
+        transform: translate3d(
+            calc(2.5px * var(--ono-scale, 1)),
+            calc(-2px * var(--ono-scale, 1)),
+            0
+        );
+    }
+    50% {
+        transform: translate3d(
+            calc(-2px * var(--ono-scale, 1)),
+            calc(-2px * var(--ono-scale, 1)),
+            0
+        );
+    }
+    75% {
+        transform: translate3d(calc(3px * var(--ono-scale, 1)), calc(2px * var(--ono-scale, 1)), 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
 }
 
 @keyframes ono-brake {
     0% {
         opacity: 0;
-        transform: translateX(calc(-48px * var(--ono-scale, 1))) skewX(calc(-24deg * var(--ono-scale, 1)));
+        transform: translateX(calc(-48px * var(--ono-scale, 1)))
+            skewX(calc(-24deg * var(--ono-scale, 1)));
     }
     55% {
         opacity: 1;
-        transform: translateX(calc(8px * var(--ono-scale, 1))) skewX(calc(14deg * var(--ono-scale, 1)));
+        transform: translateX(calc(8px * var(--ono-scale, 1)))
+            skewX(calc(14deg * var(--ono-scale, 1)));
     }
     78% {
-        transform: translateX(calc(-3px * var(--ono-scale, 1))) skewX(calc(-6deg * var(--ono-scale, 1)));
+        transform: translateX(calc(-3px * var(--ono-scale, 1)))
+            skewX(calc(-6deg * var(--ono-scale, 1)));
     }
     100% {
         opacity: 1;
@@ -92,16 +119,34 @@
 }
 
 @keyframes ono-bounce {
-    0%   { transform: scale(1, 1); }
-    20%  { transform: scale(calc(1 + 0.25 * var(--ono-scale, 1)), calc(1 - 0.22 * var(--ono-scale, 1))); }
-    45%  { transform: scale(calc(1 - 0.16 * var(--ono-scale, 1)), calc(1 + 0.24 * var(--ono-scale, 1))) translateY(calc(-12px * var(--ono-scale, 1))); }
-    68%  { transform: scale(calc(1 + 0.1 * var(--ono-scale, 1)), calc(1 - 0.08 * var(--ono-scale, 1))) translateY(0); }
-    85%  { transform: scale(0.97, 1.04) translateY(calc(-3px * var(--ono-scale, 1))); }
-    100% { transform: scale(1, 1) translateY(0); }
+    0% {
+        transform: scale(1, 1);
+    }
+    20% {
+        transform: scale(
+            calc(1 + 0.25 * var(--ono-scale, 1)),
+            calc(1 - 0.22 * var(--ono-scale, 1))
+        );
+    }
+    45% {
+        transform: scale(calc(1 - 0.16 * var(--ono-scale, 1)), calc(1 + 0.24 * var(--ono-scale, 1)))
+            translateY(calc(-12px * var(--ono-scale, 1)));
+    }
+    68% {
+        transform: scale(calc(1 + 0.1 * var(--ono-scale, 1)), calc(1 - 0.08 * var(--ono-scale, 1)))
+            translateY(0);
+    }
+    85% {
+        transform: scale(0.97, 1.04) translateY(calc(-3px * var(--ono-scale, 1)));
+    }
+    100% {
+        transform: scale(1, 1) translateY(0);
+    }
 }
 
 @keyframes ono-pulse {
-    0%, 100% {
+    0%,
+    100% {
         transform: scale(1);
         filter: drop-shadow(4px 4px 0 var(--ono-shadow-color, rgba(0, 0, 0, 0.35))) blur(0px);
     }
@@ -118,12 +163,14 @@
 }
 
 @keyframes ono-float {
-    0%, 100% {
+    0%,
+    100% {
         transform: translate3d(0, 0, 0) rotate(calc(-1.5deg * var(--ono-scale, 1)));
         opacity: 0.9;
     }
     50% {
-        transform: translate3d(calc(4px * var(--ono-scale, 1)), calc(-8px * var(--ono-scale, 1)), 0) rotate(calc(1.5deg * var(--ono-scale, 1)));
+        transform: translate3d(calc(4px * var(--ono-scale, 1)), calc(-8px * var(--ono-scale, 1)), 0)
+            rotate(calc(1.5deg * var(--ono-scale, 1)));
         opacity: 1;
     }
 }

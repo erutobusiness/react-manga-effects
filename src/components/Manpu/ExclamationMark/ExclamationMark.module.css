@@ -1,0 +1,24 @@
+/* Animations */
+.animate-bang {
+    transform-origin: center bottom;
+    animation: exclamation-bang 0.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes exclamation-bang {
+    0%,
+    100% {
+        transform: scale(1) translateY(0);
+    }
+    18% {
+        transform: scale(1.22, 0.86) translateY(-8px);
+    }
+    34% {
+        transform: scale(0.92, 1.12) translateY(2px);
+    }
+    48% {
+        transform: scale(1.04) translateY(-2px);
+    }
+    62% {
+        transform: scale(1) translateY(0);
+    }
+}

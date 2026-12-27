@@ -17,9 +17,19 @@ const meta = {
     tags: ['autodocs'],
     argTypes: {
         active: { control: 'boolean', table: { category: 'State' } },
-        intensity: { control: { type: 'range', min: 0, max: 100, step: 5 }, table: { category: 'Animation' } },
-        duration: { control: { type: 'range', min: 100, max: 2000, step: 50 }, table: { category: 'Animation' } },
-        direction: { control: 'radio', options: ['random', 'horizontal', 'vertical'], table: { category: 'Animation' } },
+        intensity: {
+            control: { type: 'range', min: 0, max: 100, step: 5 },
+            table: { category: 'Animation' },
+        },
+        duration: {
+            control: { type: 'range', min: 100, max: 2000, step: 50 },
+            table: { category: 'Animation' },
+        },
+        direction: {
+            control: 'radio',
+            options: ['random', 'horizontal', 'vertical'],
+            table: { category: 'Animation' },
+        },
         loop: { control: 'boolean', table: { category: 'Animation' } },
         onComplete: { action: 'shake completed' },
     },
@@ -31,7 +41,14 @@ type Story = StoryObj<typeof meta>;
 const InteractiveShake = (args: React.ComponentProps<typeof ScreenShake>) => {
     const [trigger, setTrigger] = useState(0);
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem' }}>
+        <div
+            style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '1.5rem',
+            }}
+        >
             <ScreenShake {...args} trigger={trigger}>
                 <div
                     style={{

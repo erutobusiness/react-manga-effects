@@ -36,11 +36,23 @@ export const MoyamoyaMark: React.FC<MoyamoyaMarkProps> = ({
             <defs>
                 {is3D && (
                     <>
-                        <linearGradient id={`${gradientId}-body`} x1="20%" y1="20%" x2="80%" y2="80%">
+                        <linearGradient
+                            id={`${gradientId}-body`}
+                            x1="20%"
+                            y1="20%"
+                            x2="80%"
+                            y2="80%"
+                        >
                             <stop offset="0%" stopColor={color} style={{ stopOpacity: 1 }} />
                             <stop offset="100%" stopColor="#222" style={{ stopOpacity: 0.8 }} />
                         </linearGradient>
-                        <filter id={`${gradientId}-shadow`} x="-20%" y="-20%" width="140%" height="140%">
+                        <filter
+                            id={`${gradientId}-shadow`}
+                            x="-20%"
+                            y="-20%"
+                            width="140%"
+                            height="140%"
+                        >
                             <feDropShadow dx="2" dy="4" stdDeviation="3" floodOpacity="0.5" />
                         </filter>
                     </>

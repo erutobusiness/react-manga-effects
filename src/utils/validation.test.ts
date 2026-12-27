@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { clamp, sanitizeNonNegative, sanitizePositive, sanitizeRange, sanitizePoint } from './validation';
+import {
+    clamp,
+    sanitizeNonNegative,
+    sanitizePositive,
+    sanitizeRange,
+    sanitizePoint,
+} from './validation';
 
 describe('validation utilities', () => {
     it('clamps values within bounds and falls back on non-finite input', () => {

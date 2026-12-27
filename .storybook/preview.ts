@@ -12,6 +12,7 @@ const preview: Preview = {
             storySort: {
                 order: [
                     "Showcase",
+                    ["Introduction", "MangaScene"],
                     "Effects",
                     "Manpu",
                     "Layout",

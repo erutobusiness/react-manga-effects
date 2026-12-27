@@ -87,21 +87,39 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 // Generic Wrapper for visual context
-const Wrapper = ({ children, bg = '#fff', text = 'ACTION!' }: { children: React.ReactNode, bg?: string, text?: string }) => (
-    <div style={{ width: '100vw', height: '100vh', background: bg, position: 'relative', overflow: 'hidden' }}>
-        <div style={{
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            zIndex: 1,
-            padding: '2rem',
-            background: 'white',
-            border: '2px solid black',
-            fontWeight: 'bold',
-            fontSize: '2rem',
-            boxShadow: '10px 10px 0px rgba(0,0,0,0.2)'
-        }}>
+const Wrapper = ({
+    children,
+    bg = '#fff',
+    text = 'ACTION!',
+}: {
+    children: React.ReactNode;
+    bg?: string;
+    text?: string;
+}) => (
+    <div
+        style={{
+            width: '100vw',
+            height: '100vh',
+            background: bg,
+            position: 'relative',
+            overflow: 'hidden',
+        }}
+    >
+        <div
+            style={{
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                zIndex: 1,
+                padding: '2rem',
+                background: 'white',
+                border: '2px solid black',
+                fontWeight: 'bold',
+                fontSize: '2rem',
+                boxShadow: '10px 10px 0px rgba(0,0,0,0.2)',
+            }}
+        >
             {text}
         </div>
         {children}
@@ -121,9 +139,12 @@ export const Default: Story = {
         color: 'rgba(0, 0, 0, 0.6)',
         center: { x: 50, y: 50 },
     },
-    render: (args) => <Wrapper>{/* Default implies SpeedLines is passed implicitly? No, we need to render it. */}
-        <SpeedLines {...args} />
-    </Wrapper>
+    render: (args) => (
+        <Wrapper>
+            {/* Default implies SpeedLines is passed implicitly? No, we need to render it. */}
+            <SpeedLines {...args} />
+        </Wrapper>
+    ),
 };
 
 // --- Property Variations ---
@@ -135,7 +156,11 @@ export const PropMinLength: Story = {
         maxLength: 90,
         lineCount: 80,
     },
-    render: (args) => <Wrapper text="LONG LINES"><SpeedLines {...args} /></Wrapper>
+    render: (args) => (
+        <Wrapper text="LONG LINES">
+            <SpeedLines {...args} />
+        </Wrapper>
+    ),
 };
 
 export const PropInnerRadius: Story = {
@@ -144,7 +169,11 @@ export const PropInnerRadius: Story = {
         innerRadius: 30,
         lineCount: 100,
     },
-    render: (args) => <Wrapper text="CENTER CLEAR"><SpeedLines {...args} /></Wrapper>
+    render: (args) => (
+        <Wrapper text="CENTER CLEAR">
+            <SpeedLines {...args} />
+        </Wrapper>
+    ),
 };
 
 export const PropColor: Story = {
@@ -153,7 +182,11 @@ export const PropColor: Story = {
         color: 'rgba(0, 0, 255, 0.5)',
         lineCount: 50,
     },
-    render: (args) => <Wrapper text="BLUE LINES"><SpeedLines {...args} /></Wrapper>
+    render: (args) => (
+        <Wrapper text="BLUE LINES">
+            <SpeedLines {...args} />
+        </Wrapper>
+    ),
 };
 
 // --- Use Cases ---
@@ -168,13 +201,17 @@ export const ActionFast: Story = {
         maxLength: 40,
         color: 'rgba(0,0,0,0.8)',
     },
-    render: (args) => <Wrapper text="SO FAST!!"><SpeedLines {...args} /></Wrapper>
+    render: (args) => (
+        <Wrapper text="SO FAST!!">
+            <SpeedLines {...args} />
+        </Wrapper>
+    ),
 };
 
 export const Horror: Story = {
     name: 'UseCase: Horror',
     parameters: {
-        backgrounds: { default: 'dark' }
+        backgrounds: { default: 'dark' },
     },
     args: {
         animated: true,
@@ -189,7 +226,7 @@ export const Horror: Story = {
         <Wrapper bg="#2a0000" text="SCARED...">
             <SpeedLines {...args} />
         </Wrapper>
-    )
+    ),
 };
 
 export const Flashback: Story = {
@@ -205,10 +242,18 @@ export const Flashback: Story = {
     render: (args) => (
         <Wrapper bg="#d4a574" text="MEMORIES...">
             {/* Adding a sepia tone image background simulation */}
-            <div style={{ position: 'absolute', inset: 0, background: '#704214', opacity: 0.5, zIndex: 0 }}></div>
+            <div
+                style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: '#704214',
+                    opacity: 0.5,
+                    zIndex: 0,
+                }}
+            ></div>
             <SpeedLines {...args} />
         </Wrapper>
-    )
+    ),
 };
 
 export const Focus: Story = {
@@ -216,14 +261,18 @@ export const Focus: Story = {
     args: {
         lineCount: 300,
         innerRadius: 40,
-        minLength: 0, // start from edge of innerRadius effectively? 
-        // Wait, minLength is % of radius. 
-        // if innerRadius is 40, lines start at 40. 
-        // minLength/maxLength are length OF the line relative to radius? 
-        // Usually line starts at some random point. 
+        minLength: 0, // start from edge of innerRadius effectively?
+        // Wait, minLength is % of radius.
+        // if innerRadius is 40, lines start at 40.
+        // minLength/maxLength are length OF the line relative to radius?
+        // Usually line starts at some random point.
         // Logic check: SpeedLines utils might handle this.
         maxLength: 20,
         color: 'rgba(0,0,0,1)',
     },
-    render: (args) => <Wrapper text="LOOK HERE"><SpeedLines {...args} /></Wrapper>
+    render: (args) => (
+        <Wrapper text="LOOK HERE">
+            <SpeedLines {...args} />
+        </Wrapper>
+    ),
 };

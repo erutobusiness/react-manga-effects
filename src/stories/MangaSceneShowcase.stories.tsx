@@ -7,9 +7,10 @@ import {
     ConcentrationLines,
     LinearSpeedLines,
     Onomatopoeia,
+    SpeechBubble,
     ScreenShake,
     IrisWipe,
-    HalftoneWipe,
+    PaperTear,
     SlashCut,
     FlashFade,
     PageTurn,
@@ -21,16 +22,18 @@ import {
     SparkleMark,
     ShockMark,
     SleepBubble,
+    ExclamationMark,
+    QuestionMark,
     useSquashAndStretch,
 } from '../index';
 
 const controlBtnStyle = (active = false): CSSProperties => ({
-    padding: '7px 14px',
+    padding: '7px 13px',
     border: '2.5px solid #111',
     background: active ? '#111' : '#fff',
     color: active ? '#fff' : '#111',
     fontWeight: 800,
-    fontSize: '0.85rem',
+    fontSize: '0.84rem',
     cursor: 'pointer',
     boxShadow: '3px 3px 0 rgba(17, 17, 17, 0.25)',
 });
@@ -40,7 +43,7 @@ const InteractiveMangaPageComponent = () => {
     const [flashToken, setFlashToken] = useState(0);
     const [irisOpen, setIrisOpen] = useState(true);
     const [slashOpen, setSlashOpen] = useState(true);
-    const [halftoneOpen, setHalftoneOpen] = useState(true);
+    const [tearOpen, setTearOpen] = useState(true);
     const [flipped, setFlipped] = useState(false);
     const [mode3d, setMode3d] = useState(true);
     const heroSquash = useSquashAndStretch({ preset: 'impact', intensity: 1.3, duration: 420 });
@@ -50,9 +53,9 @@ const InteractiveMangaPageComponent = () => {
     return (
         <div
             style={{
-                maxWidth: 960,
+                maxWidth: 980,
                 margin: '0 auto',
-                padding: '16px 12px 32px',
+                padding: '16px 12px 28px',
                 fontFamily: 'system-ui, -apple-system, sans-serif',
             }}
         >
@@ -63,7 +66,7 @@ const InteractiveMangaPageComponent = () => {
                     flexWrap: 'wrap',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    gap: 12,
+                    gap: 10,
                     marginBottom: 14,
                     padding: '12px 16px',
                     border: '4px solid #111',
@@ -72,14 +75,15 @@ const InteractiveMangaPageComponent = () => {
                 }}
             >
                 <div>
-                    <div style={{ fontWeight: 900, fontSize: '1.25rem', letterSpacing: '0.04em' }}>
+                    <div style={{ fontWeight: 900, fontSize: '1.2rem', letterSpacing: '0.03em' }}>
                         react-manga-effects — Interactive Manga Page
                     </div>
-                    <div style={{ fontSize: '0.82rem', color: '#475569' }}>
-                        Click triggers below to combine speed lines, tones, manpu marks, shake, and transitions.
+                    <div style={{ fontSize: '0.8rem', color: '#475569' }}>
+                        26 components &amp; 2 hooks composed into a live comic spread. Click any
+                        trigger to play.
                     </div>
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
                     <button
                         type="button"
                         style={controlBtnStyle()}
@@ -95,14 +99,14 @@ const InteractiveMangaPageComponent = () => {
                         style={controlBtnStyle()}
                         onClick={() => setFlashToken((n) => n + 1)}
                     >
-                        Whiteout Flash
+                        Whiteout
                     </button>
                     <button
                         type="button"
                         style={controlBtnStyle(!irisOpen)}
                         onClick={() => setIrisOpen((v) => !v)}
                     >
-                        Iris Wipe (Tame)
+                        Iris (Tame)
                     </button>
                     <button
                         type="button"
@@ -113,10 +117,10 @@ const InteractiveMangaPageComponent = () => {
                     </button>
                     <button
                         type="button"
-                        style={controlBtnStyle(!halftoneOpen)}
-                        onClick={() => setHalftoneOpen((v) => !v)}
+                        style={controlBtnStyle(!tearOpen)}
+                        onClick={() => setTearOpen((v) => !v)}
                     >
-                        Halftone Wipe
+                        Paper Tear
                     </button>
                     <button
                         type="button"
@@ -136,45 +140,86 @@ const InteractiveMangaPageComponent = () => {
             </div>
 
             <FlashFade active={flashToken > 0} trigger={flashToken} duration={650}>
-                <ScreenShake active={shakeToken > 0} trigger={shakeToken} intensity={55} duration={420}>
+                <ScreenShake
+                    active={shakeToken > 0}
+                    trigger={shakeToken}
+                    intensity={55}
+                    duration={420}
+                >
                     <PanelLayout
-                        columns="1.15fr 1fr"
+                        columns="1.12fr 1fr"
                         gutter={14}
                         borderWidth={4}
                         borderColor="#111111"
                         backgroundColor="#f8fafc"
                         padding={14}
                     >
-                        {/* Panel 1: Ominous setup with ScreenTone + Vertical Rumble + Manpu */}
-                        <MangaPanel clip="trapezoid-bottom" background="#fffbeb" style={{ minHeight: 220 }}>
-                            <IrisWipe isOpen={irisOpen} duration={1000} holdAt={22} holdDuration={450}>
+                        {/* Panel 1: Ominous setup with ScreenTone + Thought SpeechBubble + Vertical Rumble + Manpu */}
+                        <MangaPanel
+                            clip="trapezoid-bottom"
+                            background="#fffbeb"
+                            style={{ minHeight: 226 }}
+                        >
+                            <IrisWipe
+                                isOpen={irisOpen}
+                                duration={1000}
+                                holdAt={22}
+                                holdDuration={450}
+                            >
                                 <ScreenTone
                                     pattern="dots"
                                     density={35}
                                     opacity={0.28}
                                     backgroundColor="#fffbeb"
-                                    style={{ height: 220 }}
+                                    style={{ height: 226 }}
                                 >
                                     <div
                                         style={{
                                             height: '100%',
-                                            padding: '20px 28px',
+                                            padding: '18px 26px',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'space-between',
                                             boxSizing: 'border-box',
                                         }}
                                     >
-                                        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                                            <span style={{ fontWeight: 900, fontSize: '0.78rem', background: '#111', color: '#fff', padding: '2px 8px', width: 'fit-content' }}>
-                                                SCENE 01
-                                            </span>
-                                            <div style={{ fontWeight: 900, fontSize: '1.35rem', lineHeight: 1.3 }}>
-                                                Something is coming...
-                                            </div>
-                                            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                                                <MoyamoyaMark size={44} mode={manpuMode} variant="anime" />
-                                                <SweatMark size={40} mode={manpuMode} variant="anime" />
+                                        <div
+                                            style={{
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                gap: 28,
+                                            }}
+                                        >
+                                            <SpeechBubble
+                                                variant="thought"
+                                                tailPosition="bottom-left"
+                                                style={{ fontSize: '0.95rem' }}
+                                            >
+                                                なにか来る…！？
+                                            </SpeechBubble>
+                                            <div
+                                                style={{
+                                                    display: 'flex',
+                                                    gap: 10,
+                                                    alignItems: 'center',
+                                                    paddingLeft: 10,
+                                                }}
+                                            >
+                                                <QuestionMark
+                                                    size={40}
+                                                    mode={manpuMode}
+                                                    variant="anime"
+                                                />
+                                                <MoyamoyaMark
+                                                    size={42}
+                                                    mode={manpuMode}
+                                                    variant="anime"
+                                                />
+                                                <SweatMark
+                                                    size={38}
+                                                    mode={manpuMode}
+                                                    variant="anime"
+                                                />
                                             </div>
                                         </div>
                                         <Onomatopoeia
@@ -184,37 +229,76 @@ const InteractiveMangaPageComponent = () => {
                                             color="#4c1d95"
                                             strokeColor="#ffffff"
                                             strokeWidth={5}
-                                            fontSize="2.2rem"
+                                            fontSize="2.15rem"
                                         />
                                     </div>
                                 </ScreenTone>
                             </IrisWipe>
                         </MangaPanel>
 
-                        {/* Panel 2: High-speed dash with LinearSpeedLines + SlashCut */}
-                        <MangaPanel clip="slant-left" background="#f8fafc" style={{ minHeight: 220 }}>
-                            <SlashCut isOpen={slashOpen} curtainColor="#0f172a" slashColor="#38bdf8" style={{ height: 220 }}>
-                                <div style={{ position: 'relative', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        {/* Panel 2: High-speed dash with LinearSpeedLines + Shout SpeechBubble + SlashCut */}
+                        <MangaPanel
+                            clip="slant-left"
+                            background="#f8fafc"
+                            style={{ minHeight: 226 }}
+                        >
+                            <SlashCut
+                                isOpen={slashOpen}
+                                curtainColor="#0f172a"
+                                slashColor="#38bdf8"
+                                style={{ height: 226 }}
+                            >
+                                <div
+                                    style={{
+                                        position: 'relative',
+                                        height: '100%',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                    }}
+                                >
                                     <LinearSpeedLines
-                                        angle={-18}
-                                        lineCount={65}
+                                        angle={-16}
+                                        lineCount={55}
                                         speed={2}
-                                        color="rgba(15, 23, 42, 0.55)"
+                                        color="rgba(15, 23, 42, 0.52)"
                                         style={{ position: 'absolute', inset: 0 }}
                                     />
-                                    <div style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
-                                        <Onomatopoeia
-                                            text="キキーッ!!"
-                                            variant="brake"
-                                            color="#dc2626"
-                                            strokeColor="#ffffff"
-                                            strokeWidth={6}
-                                            fontSize="2.4rem"
-                                            angle={-10}
-                                            loop
-                                        />
-                                        <div style={{ display: 'flex', justifyContent: 'center', gap: 10, marginTop: 8 }}>
-                                            <SparkleMark size={38} mode={manpuMode} variant="anime" />
+                                    <div
+                                        style={{
+                                            position: 'relative',
+                                            zIndex: 1,
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            alignItems: 'center',
+                                            gap: 6,
+                                        }}
+                                    >
+                                        <SpeechBubble
+                                            variant="shout"
+                                            backgroundColor="#fef08a"
+                                            style={{ fontSize: '1.05rem' }}
+                                        >
+                                            なんだとッ！？
+                                        </SpeechBubble>
+                                        <div
+                                            style={{
+                                                display: 'flex',
+                                                justifyContent: 'center',
+                                                gap: 10,
+                                            }}
+                                        >
+                                            <ExclamationMark
+                                                size={42}
+                                                symbol="!?"
+                                                mode={manpuMode}
+                                                variant="anime"
+                                            />
+                                            <SparkleMark
+                                                size={38}
+                                                mode={manpuMode}
+                                                variant="anime"
+                                            />
                                             <AngerMark size={38} mode={manpuMode} variant="anime" />
                                         </div>
                                     </div>
@@ -222,14 +306,28 @@ const InteractiveMangaPageComponent = () => {
                             </SlashCut>
                         </MangaPanel>
 
-                        {/* Panel 3: Climax wide panel with ConcentrationLines + Impact + Squash&Stretch */}
-                        <MangaPanel colSpan={2} background="#ffffff" style={{ minHeight: 240 }}>
-                            <HalftoneWipe isOpen={halftoneOpen} dotColor="#111111" duration={650} style={{ height: 240 }}>
-                                <div style={{ position: 'relative', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        {/* Panel 3: Climax wide panel with PaperTear + ConcentrationLines + Impact + SpeechBubble */}
+                        <MangaPanel colSpan={2} background="#ffffff" style={{ minHeight: 236 }}>
+                            <PaperTear
+                                isOpen={tearOpen}
+                                paperColor="#1e293b"
+                                tearEdgeColor="#f8fafc"
+                                duration={680}
+                                style={{ height: 236 }}
+                            >
+                                <div
+                                    style={{
+                                        position: 'relative',
+                                        height: '100%',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                    }}
+                                >
                                     <ConcentrationLines
                                         preset="intense"
-                                        lineCount={140}
-                                        innerRadius={32}
+                                        lineCount={150}
+                                        innerRadius={30}
                                         style={{ position: 'absolute', inset: 0 }}
                                     />
                                     <div
@@ -240,14 +338,14 @@ const InteractiveMangaPageComponent = () => {
                                             zIndex: 1,
                                             display: 'flex',
                                             alignItems: 'center',
-                                            gap: 20,
-                                            background: 'rgba(255,255,255,0.92)',
+                                            gap: 18,
+                                            background: 'rgba(255,255,255,0.94)',
                                             border: '4px solid #111',
-                                            padding: '16px 28px',
+                                            padding: '14px 26px',
                                             boxShadow: '8px 8px 0 #111',
                                         }}
                                     >
-                                        <HeartMark size={56} mode={manpuMode} variant="beat" />
+                                        <HeartMark size={54} mode={manpuMode} variant="beat" />
                                         <Onomatopoeia
                                             key={shakeToken}
                                             text="ドン!!"
@@ -256,17 +354,28 @@ const InteractiveMangaPageComponent = () => {
                                             color="#111111"
                                             strokeColor="#fde047"
                                             strokeWidth={7}
-                                            fontSize="3.4rem"
+                                            fontSize="3.3rem"
                                         />
-                                        <SparkleMark size={52} mode={manpuMode} variant="anime" />
+                                        <SpeechBubble
+                                            variant="normal"
+                                            tailPosition="left"
+                                            style={{ fontSize: '1rem' }}
+                                        >
+                                            いくぞ!!
+                                        </SpeechBubble>
                                     </div>
                                 </div>
-                            </HalftoneWipe>
+                            </PaperTear>
                         </MangaPanel>
 
                         {/* Panel 4: PageTurn teaser */}
-                        <MangaPanel colSpan={2} background="#f1f5f9" borderWidth={0} style={{ minHeight: 150 }}>
-                            <div style={{ height: 150 }}>
+                        <MangaPanel
+                            colSpan={2}
+                            background="#f1f5f9"
+                            borderWidth={0}
+                            style={{ minHeight: 144 }}
+                        >
+                            <div style={{ height: 144 }}>
                                 <PageTurn
                                     isFlipped={flipped}
                                     direction="rtl"
@@ -276,13 +385,33 @@ const InteractiveMangaPageComponent = () => {
                                             density={25}
                                             opacity={0.22}
                                             backgroundColor="#ffffff"
-                                            style={{ height: '100%', border: '4px solid #111', boxSizing: 'border-box' }}
+                                            style={{
+                                                height: '100%',
+                                                border: '4px solid #111',
+                                                boxSizing: 'border-box',
+                                            }}
                                         >
-                                            <div style={{ height: '100%', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                                                <div style={{ fontWeight: 900, fontSize: '1.3rem' }}>
-                                                    PAGE 1 — Click &quot;Flip Page&quot; to reveal the twist
-                                                </div>
-                                                <SleepBubble size={48} mode={manpuMode} variant="anime" />
+                                            <div
+                                                style={{
+                                                    height: '100%',
+                                                    padding: '0 24px',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'space-between',
+                                                }}
+                                            >
+                                                <SpeechBubble
+                                                    variant="narration"
+                                                    style={{ fontSize: '0.95rem' }}
+                                                >
+                                                    PAGE 1 — Click &quot;Flip Page&quot; to reveal
+                                                    the plot twist.
+                                                </SpeechBubble>
+                                                <SleepBubble
+                                                    size={46}
+                                                    mode={manpuMode}
+                                                    variant="anime"
+                                                />
                                             </div>
                                         </ScreenTone>
                                     }
@@ -293,15 +422,41 @@ const InteractiveMangaPageComponent = () => {
                                             opacity={0.3}
                                             backgroundColor="#fee2e2"
                                             color="#7f1d1d"
-                                            style={{ height: '100%', border: '4px solid #111', boxSizing: 'border-box' }}
+                                            style={{
+                                                height: '100%',
+                                                border: '4px solid #111',
+                                                boxSizing: 'border-box',
+                                            }}
                                         >
-                                            <div style={{ height: '100%', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                                                <div style={{ fontWeight: 900, fontSize: '1.4rem', color: '#7f1d1d' }}>
+                                            <div
+                                                style={{
+                                                    height: '100%',
+                                                    padding: '0 24px',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'space-between',
+                                                }}
+                                            >
+                                                <div
+                                                    style={{
+                                                        fontWeight: 900,
+                                                        fontSize: '1.4rem',
+                                                        color: '#7f1d1d',
+                                                    }}
+                                                >
                                                     TO BE CONTINUED...
                                                 </div>
                                                 <div style={{ display: 'flex', gap: 10 }}>
-                                                    <ShockMark size={48} mode={manpuMode} variant="anime" />
-                                                    <TearMark size={48} mode={manpuMode} variant="anime" />
+                                                    <ShockMark
+                                                        size={46}
+                                                        mode={manpuMode}
+                                                        variant="anime"
+                                                    />
+                                                    <TearMark
+                                                        size={46}
+                                                        mode={manpuMode}
+                                                        variant="anime"
+                                                    />
                                                 </div>
                                             </div>
                                         </ScreenTone>
@@ -321,48 +476,119 @@ const ManpuCatalogComponent = () => {
     const [animated, setAnimated] = useState(true);
 
     const items = [
-        { name: 'HeartMark', node: <HeartMark size={76} mode={mode} variant={animated ? 'beat' : 'static'} /> },
-        { name: 'AngerMark', node: <AngerMark size={76} mode={mode} variant={animated ? 'anime' : 'static'} /> },
-        { name: 'SweatMark', node: <SweatMark size={76} mode={mode} variant={animated ? 'anime' : 'static'} /> },
-        { name: 'MoyamoyaMark', node: <MoyamoyaMark size={76} mode={mode} variant={animated ? 'anime' : 'static'} /> },
-        { name: 'TearMark', node: <TearMark size={76} mode={mode} variant={animated ? 'anime' : 'static'} /> },
-        { name: 'SparkleMark', node: <SparkleMark size={76} mode={mode} variant={animated ? 'anime' : 'static'} /> },
-        { name: 'ShockMark', node: <ShockMark size={76} mode={mode} variant={animated ? 'anime' : 'static'} /> },
-        { name: 'SleepBubble', node: <SleepBubble size={76} mode={mode} variant={animated ? 'anime' : 'static'} /> },
+        {
+            name: 'HeartMark',
+            node: <HeartMark size={74} mode={mode} variant={animated ? 'beat' : 'static'} />,
+        },
+        {
+            name: 'AngerMark',
+            node: <AngerMark size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
+        },
+        {
+            name: 'SweatMark',
+            node: <SweatMark size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
+        },
+        {
+            name: 'MoyamoyaMark',
+            node: <MoyamoyaMark size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
+        },
+        {
+            name: 'TearMark',
+            node: <TearMark size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
+        },
+        {
+            name: 'SparkleMark',
+            node: <SparkleMark size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
+        },
+        {
+            name: 'ShockMark',
+            node: <ShockMark size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
+        },
+        {
+            name: 'SleepBubble',
+            node: <SleepBubble size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
+        },
+        {
+            name: 'ExclamationMark',
+            node: (
+                <ExclamationMark
+                    size={74}
+                    symbol="!?"
+                    mode={mode}
+                    variant={animated ? 'anime' : 'static'}
+                />
+            ),
+        },
+        {
+            name: 'QuestionMark',
+            node: <QuestionMark size={74} mode={mode} variant={animated ? 'anime' : 'static'} />,
+        },
     ];
 
     return (
-        <div style={{ maxWidth: 820, margin: '0 auto', padding: 20, fontFamily: 'system-ui, sans-serif' }}>
+        <div
+            style={{
+                maxWidth: 920,
+                margin: '0 auto',
+                padding: 20,
+                fontFamily: 'system-ui, sans-serif',
+            }}
+        >
             <div style={{ display: 'flex', gap: 10, marginBottom: 20, alignItems: 'center' }}>
-                <button type="button" style={controlBtnStyle(mode === '2d')} onClick={() => setMode('2d')}>
+                <button
+                    type="button"
+                    style={controlBtnStyle(mode === '2d')}
+                    onClick={() => setMode('2d')}
+                >
                     2D Flat
                 </button>
-                <button type="button" style={controlBtnStyle(mode === '3d')} onClick={() => setMode('3d')}>
+                <button
+                    type="button"
+                    style={controlBtnStyle(mode === '3d')}
+                    onClick={() => setMode('3d')}
+                >
                     3D Glossy
                 </button>
-                <button type="button" style={controlBtnStyle(animated)} onClick={() => setAnimated((v) => !v)}>
+                <button
+                    type="button"
+                    style={controlBtnStyle(animated)}
+                    onClick={() => setAnimated((v) => !v)}
+                >
                     {animated ? 'Animation: ON' : 'Animation: OFF'}
                 </button>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 16 }}>
+            <div
+                style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
+                    gap: 16,
+                }}
+            >
                 {items.map((item) => (
                     <div
                         key={item.name}
                         style={{
                             border: '3px solid #111',
                             background: '#fff',
-                            padding: '20px 12px 14px',
+                            padding: '18px 12px 14px',
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
-                            gap: 12,
+                            gap: 10,
                             boxShadow: '5px 5px 0 #111',
                         }}
                     >
-                        <div style={{ height: 86, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <div
+                            style={{
+                                height: 84,
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                            }}
+                        >
                             {item.node}
                         </div>
-                        <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>{item.name}</div>
+                        <div style={{ fontWeight: 800, fontSize: '0.88rem' }}>{item.name}</div>
                     </div>
                 ))}
             </div>

@@ -1,6 +1,6 @@
 # react-manga-effects
 
-> Lightweight React components and hooks for manga and anime visual effects — speed lines, transitions, manpu emotion marks, onomatopoeia, screen tones, and comic panels.
+> Lightweight React components and hooks for manga and anime visual effects — speed lines, speech bubbles, transitions, manpu emotion marks, onomatopoeia, screen tones, and comic panels.
 
 [![npm](https://img.shields.io/npm/v/react-manga-effects)](https://www.npmjs.com/package/react-manga-effects)
 [![license](https://img.shields.io/npm/l/react-manga-effects)](https://github.com/erutobusiness/react-manga-effects/blob/main/LICENSE)
@@ -10,24 +10,24 @@
 
 **Live Interactive Demo (Storybook):** https://erutobusiness.github.io/react-manga-effects/
 
-![Demo](./demo.webp)
+![react-manga-effects Interactive Showcase](https://raw.githubusercontent.com/erutobusiness/react-manga-effects/main/demo.png)
 
 ## Highlights
 
-- **Zero runtime dependencies** (React 17 / 18 / 19 peer dependency only, ~12 kB gzip JS + ~3.6 kB gzip CSS for the full suite)
-- **Full TypeScript support** with exported prop types and tree-shakeable flat named exports
+- **Zero runtime dependencies** (React 17 / 18 / 19 peer dependency only; full suite of 26 components + 2 hooks stays compact and tree-shakeable)
+- **Full TypeScript support** with exported prop types and flat named exports
 - **SSR & Next.js App Router ready** (`"use client"` bundle banner, `React.useId()` for SVG IDs, guarded browser APIs)
 - **Accessible by default** (`aria-hidden` on decorative layers, `role="img"` + customizable `ariaLabel` on emotion marks, `prefers-reduced-motion` support)
 
-## Component & Hook Catalog
+## Component & Hook Catalog (26 Components + 2 Hooks)
 
 | Category | Exports | Description |
 | --- | --- | --- |
-| **Speed & Focus Lines** | `SpeedLines`, `ConcentrationLines`, `LinearSpeedLines` | Canvas radial focus lines (with `subtle` / `intense` / `darkened` presets) and parallel directional dash lines |
-| **Impact & Lettering** | `Onomatopoeia`, `ScreenShake` | Outlined manga sound effects (6 motion presets, vertical Japanese support) and impact vibration wrapper |
-| **Textures & Layout** | `ScreenTone`, `PanelLayout`, `MangaPanel` | SVG halftone dots, ruled lines, cross-hatching, sand noise, and CSS Grid comic panels with skew & polygon cuts |
-| **Scene Transitions** | `IrisWipe`, `HalftoneWipe`, `FlashFade`, `SlashCut`, `PanelSlide`, `PageTurn` | Anime iris wipe (with dramatic `holdAt` pause), halftone dot wipe, whiteout flash, diagonal slice, sliding panel, and 3D page turn |
-| **Manpu (Emotion Marks)** | `HeartMark`, `AngerMark`, `SweatMark`, `MoyamoyaMark`, `TearMark`, `SparkleMark`, `ShockMark`, `SleepBubble` | 8 expressive SVG manga symbols supporting `2d` / `3d` styles, rotation, custom colors, and animations |
+| **Speed & Focus Lines** | `SpeedLines`, `ConcentrationLines`, `LinearSpeedLines` | Canvas radial focus lines (`subtle` / `intense` / `darkened` presets) and parallel directional dash lines |
+| **Dialogue, Impact & Lettering** | `SpeechBubble`, `Onomatopoeia`, `ScreenShake` | Manga dialogue balloons (`normal`, `shout`, `thought`, `whisper`, `narration`), outlined sound effects (6 presets, vertical Japanese support), and impact shake wrapper |
+| **Textures & Comic Layout** | `ScreenTone`, `PanelLayout`, `MangaPanel` | SVG halftone dots, ruled lines, cross-hatching, sand noise, and CSS Grid comic panels with skew & polygon cuts |
+| **Scene Transitions** | `IrisWipe`, `HalftoneWipe`, `FlashFade`, `SlashCut`, `PanelSlide`, `PageTurn`, `PaperTear` | Anime iris wipe (with dramatic `holdAt` pause), halftone dot wipe, whiteout flash, diagonal slice, sliding panel, 3D page turn, and paper tear |
+| **Manpu (10 Emotion Marks)** | `HeartMark`, `AngerMark`, `SweatMark`, `MoyamoyaMark`, `TearMark`, `SparkleMark`, `ShockMark`, `SleepBubble`, `ExclamationMark`, `QuestionMark` | 10 expressive SVG manga symbols supporting `2d` / `3d` styles, rotation, custom colors, and animations |
 | **Motion Hooks** | `useMangaShake`, `useSquashAndStretch` | Imperative animation hooks for impact recoil and squash-and-stretch physics on any element |
 
 ## Installation
@@ -52,8 +52,9 @@ import {
     MangaPanel,
     ConcentrationLines,
     Onomatopoeia,
+    SpeechBubble,
     ScreenShake,
-    HeartMark,
+    ExclamationMark,
     IrisWipe,
 } from 'react-manga-effects';
 
@@ -65,14 +66,17 @@ export function MangaHero() {
         <ScreenShake active={shakeCount > 0} trigger={shakeCount} intensity={55} duration={420}>
             <IrisWipe isOpen={isOpen} duration={1000} holdAt={20} holdDuration={450}>
                 <PanelLayout columns={1} borderWidth={4}>
-                    <MangaPanel style={{ position: 'relative', height: 320 }}>
+                    <MangaPanel style={{ position: 'relative', height: 340 }}>
                         <ConcentrationLines
                             preset="intense"
                             style={{ position: 'absolute', inset: 0 }}
                         />
-                        <div style={{ position: 'relative', zIndex: 1, textAlign: 'center', paddingTop: 90 }}>
+                        <div style={{ position: 'relative', zIndex: 1, display: 'flex', gap: 16, alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+                            <ExclamationMark size={64} symbol="!?" mode="3d" variant="anime" />
                             <Onomatopoeia text="ドン!!" variant="impact" fontSize="3.5rem" />
-                            <HeartMark size={64} mode="3d" variant="beat" />
+                            <SpeechBubble variant="shout" backgroundColor="#fef08a">
+                                いくぞ!!
+                            </SpeechBubble>
                         </div>
                     </MangaPanel>
                 </PanelLayout>
@@ -93,6 +97,12 @@ export function MangaHero() {
 - **`ConcentrationLines`**: extends `SpeedLinesProps` with `preset?: 'subtle' | 'intense' | 'darkened'` (default `'intense'`) and `vignette?: boolean`.
 - **`LinearSpeedLines`**: `direction?: 'horizontal' | 'vertical'`, `angle?: number`, `lineCount` (`50`), `color`, `minLength` (`20`), `maxLength` (`65`), `speed` (`1`), `animated` (`true`), `reverse` (`false`).
 
+### `SpeechBubble`, `Onomatopoeia`, `ScreenShake`
+
+- **`SpeechBubble`**: `children`, `variant` (`'normal' | 'shout' | 'thought' | 'whisper' | 'narration'`), `tailPosition` (`'bottom-left' | 'bottom-right' | 'top-left' | 'top-right' | 'left' | 'right' | 'none'`), `writingMode` (`'horizontal' | 'vertical'`), `animate` (`'none' | 'pop' | 'shake'`), `backgroundColor`, `borderColor`, `borderWidth` (`3`), `textColor`, `shadow` (`true`).
+- **`Onomatopoeia`**: `text` or `children`, `variant` (`'impact' | 'rumble' | 'brake' | 'bounce' | 'pulse' | 'float'`), `intensity` (`'low' | 'medium' | 'high'`), `color`, `strokeColor`, `strokeWidth` (`5`), `shadowColor`, `fontSize` (`'3rem'`), `fontFamily`, `angle` (`-6`), `writingMode` (`'horizontal' | 'vertical'`), `loop`.
+- **`ScreenShake`**: `children`, `active` (`true`), `intensity` (`40`, 0-100), `duration` (`400`), `direction` (`'random' | 'horizontal' | 'vertical'`), `loop` (`false`), `trigger`, `onComplete`.
+
 ### `IrisWipe` & Manga Transitions
 
 - **`IrisWipe`**: `isOpen` (required), `center` (`{ x: 50, y: 50 }`), `duration` (`1000`), `easing` (`'linear' | 'easeIn' | 'easeOut' | 'easeInOut' | CSS string | (t: number) => number`), `holdAt?: number` (`0-100`), `holdDuration` (`500`), `onComplete`.
@@ -101,11 +111,7 @@ export function MangaHero() {
 - **`SlashCut`**: `isOpen`, `angle` (`-12`), `curtainColor` (`'#111111'`), `slashColor` (`'#ffffff'`), `duration` (`650`), `onComplete`.
 - **`PanelSlide`**: `isOpen`, `direction` (`'left' | 'right' | 'up' | 'down'`), `duration` (`450`), `borderColor`, `borderWidth` (`4`), `onComplete`.
 - **`PageTurn`**: `isFlipped`, `front`, `back`, `direction` (`'rtl' | 'ltr'`), `duration` (`700`), `paperShadow` (`true`), `onComplete`.
-
-### `Onomatopoeia` & `ScreenShake`
-
-- **`Onomatopoeia`**: `text` or `children`, `variant` (`'impact' | 'rumble' | 'brake' | 'bounce' | 'pulse' | 'float'`), `intensity` (`'low' | 'medium' | 'high'`), `color`, `strokeColor`, `strokeWidth` (`5`), `shadowColor`, `fontSize` (`'3rem'`), `fontFamily`, `angle` (`-6`), `writingMode` (`'horizontal' | 'vertical'`), `loop`.
-- **`ScreenShake`**: `children`, `active` (`true`), `intensity` (`40`, 0-100), `duration` (`400`), `direction` (`'random' | 'horizontal' | 'vertical'`), `loop` (`false`), `trigger`, `onComplete`.
+- **`PaperTear`**: `isOpen`, `paperColor` (`'#1e293b'`), `tearEdgeColor` (`'#f8fafc'`), `duration` (`700`), `onComplete`.
 
 ### `ScreenTone`, `PanelLayout`, `MangaPanel`
 
@@ -113,11 +119,12 @@ export function MangaHero() {
 - **`PanelLayout`**: `columns` (`2`), `rows`, `gutter` (`12`), `borderWidth` (`4`), `borderColor` (`'#111111'`), `backgroundColor` (`'#ffffff'`), `padding` (`12`).
 - **`MangaPanel`**: `colSpan`, `rowSpan`, `skew` (`0`), `counterSkew` (`true`), `clip` (`'none' | 'slant-left' | 'slant-right' | 'trapezoid-top' | 'trapezoid-bottom'`), `background`, `borderWidth`, `borderColor`.
 
-### Manpu Emotion Marks
+### Manpu Emotion Marks (10 Marks)
 
-All 8 marks (`HeartMark`, `AngerMark`, `SweatMark`, `MoyamoyaMark`, `TearMark`, `SparkleMark`, `ShockMark`, `SleepBubble`) share:
+All 10 marks (`HeartMark`, `AngerMark`, `SweatMark`, `MoyamoyaMark`, `TearMark`, `SparkleMark`, `ShockMark`, `SleepBubble`, `ExclamationMark`, `QuestionMark`) share:
 - `size` (`100`), `color`, `mode` (`'2d' | '3d'`), `angle` (`0`), `ariaLabel`, `className`, `style`.
 - `variant`: `'static' | 'anime'` (`HeartMark` supports `'static' | 'beat' | 'pop' | 'float'`).
+- `ExclamationMark` additionally supports `symbol?: '!' | '!!' | '!?'`.
 
 ### Motion Hooks
 
@@ -132,6 +139,7 @@ cd react-manga-effects
 npm ci
 
 npm run storybook       # Local interactive playground on http://localhost:6006
+npm run format:check    # Prettier formatting check
 npm run lint            # ESLint 10 (--max-warnings 0)
 npm test                # Vitest unit & component tests
 npm run build           # TypeScript + Vite library build (ESM, CJS, d.ts, style.css)

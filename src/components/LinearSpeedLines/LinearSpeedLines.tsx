@@ -103,11 +103,7 @@ export const LinearSpeedLines: React.FC<LinearSpeedLinesProps> = ({
     const [safeMinLength, safeMaxLength] = sanitizeRange(minLength, maxLength, 1, 100, 20, 65);
     const safeSpeed = sanitizePositive(speed, 0.05, 1);
     const resolvedAngle =
-        angle !== undefined && Number.isFinite(angle)
-            ? angle
-            : direction === 'vertical'
-              ? 90
-              : 0;
+        angle !== undefined && Number.isFinite(angle) ? angle : direction === 'vertical' ? 90 : 0;
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -234,7 +230,11 @@ export const LinearSpeedLines: React.FC<LinearSpeedLinesProps> = ({
     return (
         <div
             ref={containerRef}
-            className={className ? `linear-speed-lines-container ${className}` : 'linear-speed-lines-container'}
+            className={
+                className
+                    ? `linear-speed-lines-container ${className}`
+                    : 'linear-speed-lines-container'
+            }
             data-direction={direction}
             aria-hidden="true"
             style={{

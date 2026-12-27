@@ -30,3 +30,7 @@ jobs:
       # Storybook is the only place several props are exercised, and it broke
       # silently across the 8 -> 10 upgrade until it was built by hand.
       - run: npm run build-storybook
+
+      # Real-browser Visual QA gate: audits SVG viewBox clipping, text clearance,
+      # sibling ink-box overlaps, miterlimit, and whisper dash pixel continuity.
+      - run: npm run qa:visual

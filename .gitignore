@@ -12,6 +12,7 @@ yarn-error.log*
 pnpm-debug.log*
 coverage
 storybook-static
+qa-artifacts
 
 # Local Tool Configuration
 .claude

@@ -1,0 +1,40 @@
+{
+  "$schema": "./contracts.schema.json",
+  "version": "1.0.0",
+  "description": "Quantitative visual craft and geometric proportion contracts for react-manga-effects procedural SVG components, calibrated against professional Japanese manga references (fukidesign.com, sakuga-vfx).",
+  "speechBubble": {
+    "svgBleedPx": 68,
+    "minViewBoxMarginPx": 4,
+    "tail": {
+      "rootWidthToHeightMin": 0.10,
+      "rootWidthToHeightMax": 0.22,
+      "lengthToHeightMin": 0.18,
+      "lengthToHeightMax": 0.36
+    },
+    "shout": {
+      "maxReachToHeightRatio": 0.25,
+      "minSpikeTipAngleDeg": 24,
+      "minStrokeMiterlimit": 15
+    },
+    "explosion": {
+      "maxReachToHeightRatio": 0.40,
+      "minMajorToMinorRatio": 1.45,
+      "minSpikeTipAngleDeg": 20,
+      "minStrokeMiterlimit": 15
+    },
+    "thought": {
+      "dotCount": 3,
+      "minInterDotVisualGapPx": 3.0,
+      "maxTotalTrailReachPx": 38,
+      "firstDotHorizontalInsetRatioMin": 0.04,
+      "firstDotHorizontalInsetRatioMax": 0.96
+    },
+    "whisper": {
+      "maxPhaseErrorPx": 0.5,
+      "requireInkAtRootAndTip": true
+    },
+    "textClearance": {
+      "minPaddingInsideShapePx": 4
+    }
+  }
+}

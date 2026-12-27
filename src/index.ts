@@ -45,6 +45,8 @@ export type {
     SpeechBubbleProps,
     SpeechBubbleVariant,
     SpeechBubbleTailPosition,
+    SpeechBubbleTailStyle,
+    SpeechBubbleShadowStyle,
     SpeechBubbleAnimation,
 } from './components/SpeechBubble';
 export type { ScreenToneProps, ScreenTonePattern } from './components/ScreenTone';

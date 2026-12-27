@@ -16,20 +16,45 @@
     text-align: center;
 }
 
-.normal {
-    padding: 1.05em 1.75em;
+.normal,
+.whisper,
+.handdrawn,
+.cheerful {
+    padding: 1em 1.7em;
 }
 
-.whisper {
-    padding: 1.05em 1.75em;
+.rounded,
+.rect {
+    padding: 0.9em 1.45em;
+}
+
+.polygon {
+    padding: 0.95em 1.65em;
 }
 
 .shout {
-    padding: 1.45em 2.05em;
+    padding: 1.3em 1.9em;
 }
 
+.explosion {
+    padding: 1.45em 2.1em;
+}
+
+.cloud,
 .thought {
-    padding: 1.25em 1.85em;
+    padding: 1.2em 1.8em;
+}
+
+.flash {
+    padding: 1.2em 1.85em;
+}
+
+.wavy {
+    padding: 1.15em 1.75em;
+}
+
+.underline {
+    padding: 0.55em 1.15em 0.7em;
 }
 
 .narration {

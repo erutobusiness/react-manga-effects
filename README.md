@@ -24,7 +24,7 @@
 | Category | Exports | Description |
 | --- | --- | --- |
 | **Speed & Focus Lines** | `SpeedLines`, `ConcentrationLines`, `LinearSpeedLines` | Canvas radial focus lines (`subtle` / `intense` / `darkened` presets) and parallel directional dash lines |
-| **Dialogue, Impact & Lettering** | `SpeechBubble`, `Onomatopoeia`, `ScreenShake` | Manga dialogue balloons (`normal`, `shout`, `thought`, `whisper`, `narration`), outlined sound effects (6 presets, vertical Japanese support), and impact shake wrapper |
+| **Dialogue, Impact & Lettering** | `SpeechBubble`, `Onomatopoeia`, `ScreenShake` | 15 procedural manga dialogue balloons (`normal`, `rounded`, `rect`, `polygon`, `cloud`, `thought`, `shout`, `explosion`, `flash`, `whisper`, `wavy`, `handdrawn`, `underline`, `cheerful`, `narration`) with composable `tailStyle` & `shadowStyle`, outlined sound effects (6 presets, vertical Japanese support), and impact shake wrapper |
 | **Textures & Comic Layout** | `ScreenTone`, `PanelLayout`, `MangaPanel` | SVG halftone dots, ruled lines, cross-hatching, sand noise, and CSS Grid comic panels with skew & polygon cuts |
 | **Scene Transitions** | `IrisWipe`, `HalftoneWipe`, `FlashFade`, `SlashCut`, `PanelSlide`, `PageTurn`, `PaperTear` | Anime iris wipe (with dramatic `holdAt` pause), halftone dot wipe, whiteout flash, diagonal slice, sliding panel, 3D page turn, and paper tear |
 | **Manpu (10 Emotion Marks)** | `HeartMark`, `AngerMark`, `SweatMark`, `MoyamoyaMark`, `TearMark`, `SparkleMark`, `ShockMark`, `SleepBubble`, `ExclamationMark`, `QuestionMark` | 10 expressive SVG manga symbols supporting `2d` / `3d` styles, rotation, custom colors, and animations |
@@ -99,7 +99,7 @@ export function MangaHero() {
 
 ### `SpeechBubble`, `Onomatopoeia`, `ScreenShake`
 
-- **`SpeechBubble`**: `children`, `variant` (`'normal' | 'shout' | 'thought' | 'whisper' | 'narration'`), `tailPosition` (`'bottom-left' | 'bottom-right' | 'top-left' | 'top-right' | 'left' | 'right' | 'none'`), `writingMode` (`'horizontal' | 'vertical'`), `animate` (`'none' | 'pop' | 'shake'`), `backgroundColor`, `borderColor`, `borderWidth` (`3`), `textColor`, `shadow` (`true`). Dynamically measures content via `ResizeObserver` and renders seamless unified SVG paths with zero aspect-ratio distortion.
+- **`SpeechBubble`**: `children`, `variant` (`'normal' | 'rounded' | 'rect' | 'polygon' | 'cloud' | 'thought' | 'shout' | 'explosion' | 'flash' | 'whisper' | 'wavy' | 'handdrawn' | 'underline' | 'cheerful' | 'narration'`), `tailPosition` (`'bottom-left' | 'bottom-right' | 'top-left' | 'top-right' | 'left' | 'right' | 'none'`), `tailStyle` (`'auto' | 'curved' | 'straight' | 'slash' | 'lightning' | 'wavy' | 'dots' | 'none'`), `writingMode` (`'horizontal' | 'vertical'`), `animate` (`'none' | 'pop' | 'shake'`), `backgroundColor`, `borderColor`, `borderWidth` (`3`), `textColor`, `shadow` (`true`), `shadowStyle` (`'solid' | 'hatched' | 'offset-fill'`), `doubleBorder` (`false`). Dynamically measures content via `ResizeObserver` and renders seamless unified SVG paths with zero aspect-ratio distortion.
 - **`Onomatopoeia`**: `text` or `children`, `variant` (`'impact' | 'rumble' | 'brake' | 'bounce' | 'pulse' | 'float'`), `intensity` (`'low' | 'medium' | 'high'`), `color`, `strokeColor`, `strokeWidth` (`6`), `outerOutlineColor`, `shadowColor`, `fontSize` (`'3rem'`), `fontFamily`, `angle` (`-6`), `writingMode` (`'horizontal' | 'vertical'`), `stagger` (`true`), `roughInk` (`false`), `loop`.
 - **`ScreenShake`**: `children`, `active` (`true`), `intensity` (`40`, 0-100), `duration` (`400`), `direction` (`'random' | 'horizontal' | 'vertical'`), `loop` (`false`), `trigger`, `onComplete`.
 
@@ -145,6 +145,7 @@ npm test                # Vitest unit & component tests
 npm run build           # TypeScript + Vite library build (ESM, CJS, d.ts, style.css)
 npm run typecheck:next  # TypeScript 7 compatibility check
 npm run build-storybook # Static Storybook build
+npm run qa:visual       # Real-browser SVG geometry, pixel continuity & 2x contact-sheet QA
 ```
 
 ## License

@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'storybook-static']),
+  globalIgnores(['dist', 'storybook-static', 'qa-artifacts']),
   {
     // A suppression that no longer suppresses anything is dead weight. Fail on
     // it rather than emitting a warning nobody reads.

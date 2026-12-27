@@ -2,6 +2,22 @@
 
 All notable changes to `react-manga-effects` are documented in this file.
 
+## [0.7.0] - 2026-12-27
+
+### Added
+- **Full Japanese manga balloon suite on `SpeechBubble` (15 variants)**: expanded from 5 to 15 procedural SVG balloon silhouettes covering classic Japanese manga and `fukidesign.com` styles — `normal`, `rounded`, `rect`, `polygon`, `cloud`, `thought`, `shout`, `explosion`, `flash` (dense radiating "gejigeji" bristles), `whisper`, `wavy`, `handdrawn`, `underline`, `cheerful`, and `narration`.
+- **Composable balloon modifiers on `SpeechBubble`**:
+  - `tailStyle`: `'auto' | 'curved' | 'straight' | 'slash' | 'lightning' | 'wavy' | 'dots' | 'none'` (mix modern diagonal slash cuts, radio/electronic zigzag lightning bolts, squiggly trembling tails, or thought dots onto any silhouette).
+  - `shadowStyle`: `'solid' | 'hatched' | 'offset-fill'` (alongside `shadow={false}` for crisp flat Japanese ink outlines).
+  - `doubleBorder?: boolean` for clean inset double-line comic emphasis on any closed balloon.
+- **Automated 3-tier Visual QA Harness (`npm run qa:visual`)**:
+  - Quantitative proportion & geometry contract (`visual-qa/contracts.json`) and inspection rubric (`visual-qa/RUBRIC.md`) verified in Vitest (`bubblePaths.test.ts`).
+  - Real headless Chromium audit (`scripts/visual-qa.mjs` via `playwright-core`) wired into CI, checking SVG `getBBox()` viewBox containment, text clearance, sibling ink-box collisions (`getScreenCTM()`), `strokeMiterlimit`, Canvas pixel continuity at dashed `whisper` tail junctions, and auto-generating 2× close-up contact sheets.
+- New Storybook catalogs: `FukidesignFullCatalog` (all 15 variants), `TailAndShadowStyles`, `ExplosionBurst`, and `FlashInnerVoice`.
+
+### Changed
+- **Refined `SpeechBubble` proportions**: slimmed spoken tail roots on `normal`, `whisper`, and other tailed shapes down to `~13–17%` of bubble height; tucked `thought` dots compactly underneath the lower curve; calibrated `shout` to clean, restrained comic spikes while separating intense punk bursts into `explosion`.
+
 ## [0.6.1] - 2026-12-27
 
 ### Fixed

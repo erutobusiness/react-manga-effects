@@ -2,6 +2,17 @@
 
 All notable changes to `react-manga-effects` are documented in this file.
 
+## [0.5.1] - 2026-12-27
+
+### Fixed
+- `ScreenTone` (`noise` pattern): composited turbulence alpha with `SourceGraphic` (`feComposite operator="in"`) so the `color` prop accurately tints the sand grain texture, and adjusted default contrast for clearer visibility.
+- `SpeedLines`, `ConcentrationLines`, and `LinearSpeedLines`: painted the initial frame immediately on mount even when `animated` is `true`, eliminating the brief blank flash before the first animation frame.
+- `SlashCut` and `PaperTear`: overlapped closed-state polygons slightly and hid torn white seam strips while closed so no background gap or center stripe leaks before opening.
+- `SpeechBubble` (`whisper` variant): softened shadow behind dashed borders and tightened dashed tail stroke continuity.
+- `SleepBubble` (2D mode): added subtle tinted fill and specular highlight arc so the bubble reads clearly on white backgrounds.
+- `SweatMark` and `TearMark`: refined drop/flow animation range and opacity so animated marks stay clearly visible without colliding with labels below.
+- Storybook: fixed `HalftoneWipe` story heading sizing and disabled mount-clip animation in `ScreenTone` `All Patterns Gallery`.
+
 ## [0.5.0] - 2026-12-27
 
 ### Added

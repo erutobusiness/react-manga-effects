@@ -62,14 +62,28 @@ export const SleepBubble: React.FC<SleepBubbleProps> = ({
                 cx="50"
                 cy="50"
                 r="45"
-                fill={is3D ? `url(#${gradientId}-body)` : 'rgba(255,255,255,0.8)'}
+                fill={
+                    is3D
+                        ? `url(#${gradientId}-body)`
+                        : color === '#ffffff'
+                          ? 'rgba(186, 230, 253, 0.42)'
+                          : color
+                }
+                fillOpacity={!is3D && color !== '#ffffff' ? 0.28 : 1}
                 stroke={strokeColor}
-                strokeWidth="2.5"
+                strokeWidth="3"
                 filter={is3D ? `url(#${gradientId}-shadow)` : 'none'}
             />
 
-            <circle cx="70" cy="30" r="8" fill="white" opacity="0.85" />
-            <circle cx="78" cy="42" r="3" fill="white" opacity="0.7" />
+            <path
+                d="M 62 20 A 28 28 0 0 1 78 36"
+                fill="none"
+                stroke="white"
+                strokeWidth="5"
+                strokeLinecap="round"
+                opacity="0.92"
+            />
+            <circle cx="80" cy="46" r="3.5" fill="white" opacity="0.85" />
         </ManpuContainer>
     );
 };

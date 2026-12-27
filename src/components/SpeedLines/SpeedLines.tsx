@@ -159,11 +159,9 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
 
     useAnimationLoop(draw, animated);
 
-    // Initial draw for static state
+    // Always draw immediately on mount, resize, or config changes so animated mode never flashes blank
     useEffect(() => {
-        if (!animated) {
-            draw(0);
-        }
+        draw(0);
     }, [
         draw,
         animated,

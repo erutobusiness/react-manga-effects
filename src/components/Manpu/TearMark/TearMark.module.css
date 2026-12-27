@@ -1,24 +1,26 @@
 /* Animations */
 .animate-flow {
-    animation: flow 1s linear infinite;
+    animation: flow 1.1s ease-in-out infinite;
 }
 
 @keyframes flow {
     0% {
-        transform: translateY(-10px);
-        opacity: 0;
+        transform: translateY(-4px) scale(0.95);
+        opacity: 0.75;
     }
 
-    20% {
+    45% {
+        transform: translateY(4px) scale(1.04);
         opacity: 1;
     }
 
     80% {
-        opacity: 1;
+        transform: translateY(9px) scale(0.96);
+        opacity: 0.85;
     }
 
     100% {
-        transform: translateY(20px);
-        opacity: 0;
+        transform: translateY(-4px) scale(0.95);
+        opacity: 0.75;
     }
 }

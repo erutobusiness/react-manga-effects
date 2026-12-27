@@ -26,4 +26,13 @@ describe('ScreenTone', () => {
         const svg = container.querySelector('svg') as SVGSVGElement;
         expect(svg.style.opacity).toBe('1');
     });
+
+    it('composites noise pattern with SourceGraphic so color prop tints the grain', () => {
+        const { container } = render(<ScreenTone pattern="noise" color="#ef4444" density={70} />);
+        const composite = container.querySelector('feComposite');
+        const rect = container.querySelector('rect');
+        expect(composite?.getAttribute('in')).toBe('SourceGraphic');
+        expect(composite?.getAttribute('operator')).toBe('in');
+        expect(rect?.getAttribute('fill')).toBe('#ef4444');
+    });
 });

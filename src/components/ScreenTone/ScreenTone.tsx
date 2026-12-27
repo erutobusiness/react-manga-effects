@@ -84,9 +84,10 @@ export const ScreenTone: React.FC<ScreenToneProps> = ({
     const dotRadius = Number(((0.12 + (safeDensity / 100) * 0.36) * tile).toFixed(2));
     const lineStroke = Number(((0.08 + (safeDensity / 100) * 0.42) * tile).toFixed(2));
     const hatchStroke = Number(((0.05 + (safeDensity / 100) * 0.22) * tile).toFixed(2));
-    const noiseFreq = Number((0.45 / safeScale).toFixed(3));
-    const noiseSlope = Number((1.4 + (safeDensity / 100) * 2.2).toFixed(2));
-    const noiseIntercept = Number((-0.45 - (1 - safeDensity / 100) * 0.4).toFixed(2));
+    const noiseFreq = Number((0.55 / safeScale).toFixed(3));
+    const noiseSlope = 8;
+    const noiseThreshold = 0.78 - (safeDensity / 100) * 0.52;
+    const noiseIntercept = Number((0.5 - noiseSlope * noiseThreshold).toFixed(2));
 
     const layerStyle: React.CSSProperties & Record<string, string | number> = {
         opacity: safeOpacity,
@@ -173,27 +174,35 @@ export const ScreenTone: React.FC<ScreenToneProps> = ({
                     )}
 
                     {pattern === 'noise' && (
-                        <filter id={filterId} x="0" y="0" width="100%" height="100%">
+                        <filter
+                            id={filterId}
+                            x="0"
+                            y="0"
+                            width="100%"
+                            height="100%"
+                            colorInterpolationFilters="sRGB"
+                        >
                             <feTurbulence
                                 type="fractalNoise"
                                 baseFrequency={noiseFreq}
-                                numOctaves={2}
+                                numOctaves={3}
                                 stitchTiles="stitch"
                                 result="turbulence"
                             />
                             <feColorMatrix
-                                type="saturate"
-                                values="0"
+                                type="matrix"
+                                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.33 0.34 0.33 0 0"
                                 in="turbulence"
-                                result="gray"
+                                result="noiseAlpha"
                             />
-                            <feComponentTransfer in="gray">
+                            <feComponentTransfer in="noiseAlpha" result="shapedAlpha">
                                 <feFuncA
                                     type="linear"
                                     slope={noiseSlope}
                                     intercept={noiseIntercept}
                                 />
                             </feComponentTransfer>
+                            <feComposite in="SourceGraphic" in2="shapedAlpha" operator="in" />
                         </filter>
                     )}
                 </defs>

@@ -116,8 +116,9 @@ export const CrossHatching: Story = {
 export const GrainNoise: Story = {
     args: {
         pattern: 'noise',
-        density: 55,
-        opacity: 0.4,
+        density: 45,
+        opacity: 0.55,
+        color: '#1e293b',
         backgroundColor: '#f5f5f4',
         style: toneCardStyle,
     },
@@ -136,9 +137,8 @@ export const AllPatternsGallery: Story = {
                     key={pattern}
                     pattern={pattern}
                     density={45}
-                    opacity={0.4}
+                    opacity={pattern === 'noise' ? 0.55 : 0.4}
                     backgroundColor="#ffffff"
-                    animate
                     style={{ height: 150, border: '3px solid #111' }}
                 >
                     <div

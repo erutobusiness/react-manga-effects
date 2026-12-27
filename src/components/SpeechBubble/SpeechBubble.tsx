@@ -115,7 +115,12 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
         color: textColor,
         '--bubble-border': borderColor,
         ...(shadow && variant !== 'shout' && variant !== 'thought'
-            ? { boxShadow: `4px 4px 0 ${borderColor}` }
+            ? {
+                  boxShadow:
+                      variant === 'whisper'
+                          ? '3px 3px 0 rgba(17, 17, 17, 0.16)'
+                          : `4px 4px 0 ${borderColor}`,
+              }
             : {}),
     };
 
@@ -184,7 +189,8 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
                             fill="none"
                             stroke={borderColor}
                             strokeWidth={safeBorderWidth}
-                            strokeDasharray={variant === 'whisper' ? '4 3' : undefined}
+                            strokeDasharray={variant === 'whisper' ? '3 2.5' : undefined}
+                            strokeLinecap="round"
                             strokeLinejoin="round"
                         />
                     </svg>

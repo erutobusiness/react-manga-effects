@@ -221,10 +221,9 @@ export const LinearSpeedLines: React.FC<LinearSpeedLinesProps> = ({
 
     useAnimationLoop(draw, animated);
 
+    // Always paint the initial frame immediately so animated mode never flashes blank
     useEffect(() => {
-        if (!animated) {
-            draw(0);
-        }
+        draw(0);
     }, [draw, animated, safeLineCount, safeMinLength, safeMaxLength]);
 
     return (

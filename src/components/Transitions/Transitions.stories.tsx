@@ -81,7 +81,8 @@ export const HalftoneWipeDemo: Story = {
                                     <Onomatopoeia
                                         text="NEXT EPISODE!"
                                         variant="impact"
-                                        fontSize="2.2rem"
+                                        fontSize="1.65rem"
+                                        angle={-4}
                                     />
                                 </div>
                             </ScreenTone>

@@ -1,169 +1,143 @@
-# 🎬 react-manga-effects
+# react-manga-effects
 
-> Add dramatic anime/manga impact effects to your React applications with zero fuss.
+> Lightweight React components and hooks for manga and anime visual effects — speed lines, transitions, manpu emotion marks, onomatopoeia, screen tones, and comic panels.
 
 [![npm](https://img.shields.io/npm/v/react-manga-effects)](https://www.npmjs.com/package/react-manga-effects)
 [![license](https://img.shields.io/npm/l/react-manga-effects)](https://github.com/erutobusiness/react-manga-effects/blob/main/LICENSE)
 [![size](https://img.shields.io/bundlephobia/minzip/react-manga-effects)](https://bundlephobia.com/package/react-manga-effects)
 [![CI](https://github.com/erutobusiness/react-manga-effects/actions/workflows/ci.yml/badge.svg)](https://github.com/erutobusiness/react-manga-effects/actions/workflows/ci.yml)
+[![Storybook](https://img.shields.io/badge/Storybook-Live%20Demo-ff4785?logo=storybook&logoColor=white)](https://erutobusiness.github.io/react-manga-effects/)
 
-**react-manga-effects** provides lightweight, customizable high-impact visual effects common in anime and manga, such as circular iris wipes and dynamic focus lines. Built with TypeScript and optimizing for performance.
-
-## Demo
+**Live Interactive Demo (Storybook):** https://erutobusiness.github.io/react-manga-effects/
 
 ![Demo](./demo.webp)
 
-## Features
+## Highlights
 
-- **🌀 IrisWipe**: Classic anime-style circular transition to open/close scenes.
-- **⚡ SpeedLines**: Dynamic focus/concentration lines (motion lines) to emphasize action or shock.
-- **📘 TypeScript Support**: Fully typed props and exports.
-- **🎈 Lightweight**: Zero runtime dependencies (other than React).
-- **🚀 SSR Compatible**: Works with Next.js, Remix, and Gatsby.
-- **🎨 Highly Customizable**: Control colors, density, speed, easing, and positioning.
+- **Zero runtime dependencies** (React 17 / 18 / 19 peer dependency only, ~12 kB gzip JS + ~3.6 kB gzip CSS for the full suite)
+- **Full TypeScript support** with exported prop types and tree-shakeable flat named exports
+- **SSR & Next.js App Router ready** (`"use client"` bundle banner, `React.useId()` for SVG IDs, guarded browser APIs)
+- **Accessible by default** (`aria-hidden` on decorative layers, `role="img"` + customizable `ariaLabel` on emotion marks, `prefers-reduced-motion` support)
+
+## Component & Hook Catalog
+
+| Category | Exports | Description |
+| --- | --- | --- |
+| **Speed & Focus Lines** | `SpeedLines`, `ConcentrationLines`, `LinearSpeedLines` | Canvas radial focus lines (with `subtle` / `intense` / `darkened` presets) and parallel directional dash lines |
+| **Impact & Lettering** | `Onomatopoeia`, `ScreenShake` | Outlined manga sound effects (6 motion presets, vertical Japanese support) and impact vibration wrapper |
+| **Textures & Layout** | `ScreenTone`, `PanelLayout`, `MangaPanel` | SVG halftone dots, ruled lines, cross-hatching, sand noise, and CSS Grid comic panels with skew & polygon cuts |
+| **Scene Transitions** | `IrisWipe`, `HalftoneWipe`, `FlashFade`, `SlashCut`, `PanelSlide`, `PageTurn` | Anime iris wipe (with dramatic `holdAt` pause), halftone dot wipe, whiteout flash, diagonal slice, sliding panel, and 3D page turn |
+| **Manpu (Emotion Marks)** | `HeartMark`, `AngerMark`, `SweatMark`, `MoyamoyaMark`, `TearMark`, `SparkleMark`, `ShockMark`, `SleepBubble` | 8 expressive SVG manga symbols supporting `2d` / `3d` styles, rotation, custom colors, and animations |
+| **Motion Hooks** | `useMangaShake`, `useSquashAndStretch` | Imperative animation hooks for impact recoil and squash-and-stretch physics on any element |
 
 ## Installation
 
-[View on npm](https://www.npmjs.com/package/react-manga-effects)
-
 ```bash
 npm install react-manga-effects
-# or
-yarn add react-manga-effects
-# or
-pnpm add react-manga-effects
+```
+
+Import the stylesheet once at your app entry point:
+
+```tsx
+import 'react-manga-effects/style.css';
 ```
 
 ## Quick Start
 
-Import the components and use them in your React app:
-
 ```tsx
-import React, { useState } from 'react';
-import { IrisWipe, SpeedLines } from 'react-manga-effects';
+import { useState } from 'react';
+import 'react-manga-effects/style.css';
+import {
+    PanelLayout,
+    MangaPanel,
+    ConcentrationLines,
+    Onomatopoeia,
+    ScreenShake,
+    HeartMark,
+    IrisWipe,
+} from 'react-manga-effects';
 
-const App = () => {
+export function MangaHero() {
     const [isOpen, setIsOpen] = useState(true);
+    const [shakeCount, setShakeCount] = useState(0);
 
     return (
-        <div style={{ width: '100vw', height: '100vh', position: 'relative' }}>
-            {/* Background Content */}
-            <img src="/my-manga-scene.jpg" alt="Scene" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-
-            {/* Overlay Effects */}
-            <SpeedLines 
-                animated 
-                color="rgba(0,0,0,0.5)" 
-                center={{ x: 50, y: 50 }} 
-            />
-
-            <IrisWipe 
-                isOpen={isOpen} 
-                duration={1000} 
-                center={{ x: 50, y: 50 }}
-                onComplete={() => console.log('Transition Complete')}
-            >
-                {/* Content to be revealed/hidden inside the wipe can go here if needed, 
-                    typically IrisWipe is used as an overlay. */}
+        <ScreenShake active={shakeCount > 0} trigger={shakeCount} intensity={55} duration={420}>
+            <IrisWipe isOpen={isOpen} duration={1000} holdAt={20} holdDuration={450}>
+                <PanelLayout columns={1} borderWidth={4}>
+                    <MangaPanel style={{ position: 'relative', height: 320 }}>
+                        <ConcentrationLines
+                            preset="intense"
+                            style={{ position: 'absolute', inset: 0 }}
+                        />
+                        <div style={{ position: 'relative', zIndex: 1, textAlign: 'center', paddingTop: 90 }}>
+                            <Onomatopoeia text="ドン!!" variant="impact" fontSize="3.5rem" />
+                            <HeartMark size={64} mode="3d" variant="beat" />
+                        </div>
+                    </MangaPanel>
+                </PanelLayout>
             </IrisWipe>
-            
-            <button 
-                onClick={() => setIsOpen(!isOpen)}
-                style={{ position: 'absolute', bottom: 20, left: 20, zIndex: 100 }}
-            >
-                Toggle Transition
-            </button>
-        </div>
+
+            <button onClick={() => setShakeCount((n) => n + 1)}>Trigger Impact</button>
+            <button onClick={() => setIsOpen((v) => !v)}>Toggle Iris</button>
+        </ScreenShake>
     );
-};
-
-export default App;
+}
 ```
 
-## Components API
+## Key Component APIs
 
-### IrisWipe
+### `SpeedLines` / `ConcentrationLines` / `LinearSpeedLines`
 
-A circular masking transition effect.
+- **`SpeedLines`**: `center` (`{ x: 50, y: 50 }`), `lineCount` (`60`), `color` (`'rgba(0, 0, 0, 0.6)'`), `minLength` (`30`), `maxLength` (`60`), `innerRadius` (`0`), `animated` (`false`), `animationSpeed` (`1`).
+- **`ConcentrationLines`**: extends `SpeedLinesProps` with `preset?: 'subtle' | 'intense' | 'darkened'` (default `'intense'`) and `vignette?: boolean`.
+- **`LinearSpeedLines`**: `direction?: 'horizontal' | 'vertical'`, `angle?: number`, `lineCount` (`50`), `color`, `minLength` (`20`), `maxLength` (`65`), `speed` (`1`), `animated` (`true`), `reverse` (`false`).
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `isOpen` | `boolean` | **Required** | `true` to reveal content (open iris), `false` to hide (close iris). |
-| `duration` | `number` | `500` | Animation duration in milliseconds. |
-| `center` | `{ x: number, y: number }` | `{ x: 50, y: 50 }` | Center point of the iris in percentage (0-100). |
-| `easing` | `string` | `'easeInOut'` | CSS transition timing function (e.g., `'linear'`, `'ease-out'`, `'cubic-bezier(...)`'). |
-| `onComplete` | `() => void` | `undefined` | Callback function fired when the transition finishes. |
-| `className` | `string` | `''` | Additional CSS classes for the container. |
-| `style` | `CSSProperties` | `{}` | Inline styles for the container. |
+### `IrisWipe` & Manga Transitions
 
-#### Example: Custom Center
-```tsx
-<IrisWipe 
-  isOpen={show} 
-  center={{ x: 80, y: 20 }} // Focus on top-right
-  duration={1200}
-/>
-```
+- **`IrisWipe`**: `isOpen` (required), `center` (`{ x: 50, y: 50 }`), `duration` (`1000`), `easing` (`'linear' | 'easeIn' | 'easeOut' | 'easeInOut' | CSS string | (t: number) => number`), `holdAt?: number` (`0-100`), `holdDuration` (`500`), `onComplete`.
+- **`HalftoneWipe`**: `isOpen`, `dotColor` (`'#111111'`), `columns` (`12`), `rows` (`8`), `duration` (`700`), `onComplete`.
+- **`FlashFade`**: `active`, `color` (`'#ffffff'`), `duration` (`600`), `trigger`, `onPeak`, `onComplete`.
+- **`SlashCut`**: `isOpen`, `angle` (`-12`), `curtainColor` (`'#111111'`), `slashColor` (`'#ffffff'`), `duration` (`650`), `onComplete`.
+- **`PanelSlide`**: `isOpen`, `direction` (`'left' | 'right' | 'up' | 'down'`), `duration` (`450`), `borderColor`, `borderWidth` (`4`), `onComplete`.
+- **`PageTurn`**: `isFlipped`, `front`, `back`, `direction` (`'rtl' | 'ltr'`), `duration` (`700`), `paperShadow` (`true`), `onComplete`.
 
-### SpeedLines
+### `Onomatopoeia` & `ScreenShake`
 
-Concentration lines typically used to show speed, shock, or intense focus.
+- **`Onomatopoeia`**: `text` or `children`, `variant` (`'impact' | 'rumble' | 'brake' | 'bounce' | 'pulse' | 'float'`), `intensity` (`'low' | 'medium' | 'high'`), `color`, `strokeColor`, `strokeWidth` (`5`), `shadowColor`, `fontSize` (`'3rem'`), `fontFamily`, `angle` (`-6`), `writingMode` (`'horizontal' | 'vertical'`), `loop`.
+- **`ScreenShake`**: `children`, `active` (`true`), `intensity` (`40`, 0-100), `duration` (`400`), `direction` (`'random' | 'horizontal' | 'vertical'`), `loop` (`false`), `trigger`, `onComplete`.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `lineCount` | `number` | `60` | Number of lines to draw. Higher values create a denser effect. |
-| `color` | `string` | `'rgba(0, 0, 0, 0.6)'` | Color of the lines. Supports valid CSS colors. |
-| `minLength` | `number` | `10` | Minimum length of lines as a percentage of the container size. |
-| `maxLength` | `number` | `30` | Maximum length of lines as a percentage of the container size. |
-| `innerRadius` | `number` | `0` | Radius of the empty safe zone in the center (percentage). |
-| `center` | `{ x: number, y: number }` | `{ x: 50, y: 50 }` | The convergence point of the lines. |
-| `animated` | `boolean` | `false` | If `true`, lines will animate (opacity pulse/shake). |
-| `animationSpeed`| `number` | `1` | Speed multiplier for the animation. |
-| `className` | `string` | `''` | Additional CSS classes. |
-| `style` | `CSSProperties` | `{}` | Inline styles. |
+### `ScreenTone`, `PanelLayout`, `MangaPanel`
 
-#### Example: Intense Action
-```tsx
-<SpeedLines 
-  lineCount={120} 
-  color="red" 
-  innerRadius={10} 
-  animated={true}
-  animationSpeed={1.5}
-/>
-```
+- **`ScreenTone`**: `pattern` (`'dots' | 'lines' | 'hatching' | 'noise'`), `density` (`40`), `scale` (`1`), `color`, `backgroundColor`, `angle` (`45`), `opacity` (`0.35`), `animate` (`false`).
+- **`PanelLayout`**: `columns` (`2`), `rows`, `gutter` (`12`), `borderWidth` (`4`), `borderColor` (`'#111111'`), `backgroundColor` (`'#ffffff'`), `padding` (`12`).
+- **`MangaPanel`**: `colSpan`, `rowSpan`, `skew` (`0`), `counterSkew` (`true`), `clip` (`'none' | 'slant-left' | 'slant-right' | 'trapezoid-top' | 'trapezoid-bottom'`), `background`, `borderWidth`, `borderColor`.
 
-## Storybook
+### Manpu Emotion Marks
 
-We use Storybook for development and testing.
+All 8 marks (`HeartMark`, `AngerMark`, `SweatMark`, `MoyamoyaMark`, `TearMark`, `SparkleMark`, `ShockMark`, `SleepBubble`) share:
+- `size` (`100`), `color`, `mode` (`'2d' | '3d'`), `angle` (`0`), `ariaLabel`, `className`, `style`.
+- `variant`: `'static' | 'anime'` (`HeartMark` supports `'static' | 'beat' | 'pop' | 'float'`).
 
-1. Clone the repository
-2. Install dependencies: `npm install`
-3. Run Storybook:
-   ```bash
-   npm run storybook
-   ```
-4. Open [http://localhost:6006](http://localhost:6006) to view the components.
+### Motion Hooks
+
+- **`useMangaShake({ intensity, duration, direction })`**: returns `{ isShaking, trigger, stop, className, style }`.
+- **`useSquashAndStretch({ preset, intensity, duration })`**: presets `'land' | 'jump' | 'impact' | 'brake'`; returns `{ isAnimating, trigger, className, style }`.
 
 ## Development
 
-Contributions are welcome!
+```bash
+git clone https://github.com/erutobusiness/react-manga-effects.git
+cd react-manga-effects
+npm ci
 
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/erutobusiness/react-manga-effects.git
-   cd react-manga-effects
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start development server (Storybook):
-   ```bash
-   npm run storybook
-   ```
+npm run storybook       # Local interactive playground on http://localhost:6006
+npm run lint            # ESLint 10 (--max-warnings 0)
+npm test                # Vitest unit & component tests
+npm run build           # TypeScript + Vite library build (ESM, CJS, d.ts, style.css)
+npm run typecheck:next  # TypeScript 7 compatibility check
+npm run build-storybook # Static Storybook build
+```
 
 ## License
 

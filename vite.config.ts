@@ -14,7 +14,7 @@ export default defineConfig({
     react(),
     dts({
       include: ['src'],
-      exclude: ['**/*.stories.tsx', '**/*.test.tsx', 'src/test'],
+      exclude: ['**/*.stories.tsx', '**/*.test.ts', '**/*.test.tsx', 'src/test'],
     })
   ],
   build: {

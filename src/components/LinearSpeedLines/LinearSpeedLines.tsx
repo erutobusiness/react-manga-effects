@@ -173,8 +173,12 @@ export const LinearSpeedLines: React.FC<LinearSpeedLinesProps> = ({
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.restore();
 
-            const span = Math.hypot(width, height) * 1.15;
             const rad = (resolvedAngle * Math.PI) / 180;
+            const absCos = Math.abs(Math.cos(rad));
+            const absSin = Math.abs(Math.sin(rad));
+            // Exact bounding projection along travel and lane axes so lineCount stays dense at any aspect ratio
+            const travelSpan = (width * absCos + height * absSin) * 1.1;
+            const laneSpan = width * absSin + height * absCos;
             const dirSign = reverse ? -1 : 1;
             // Seconds elapsed, clamped to avoid big jumps after tab switch
             const dtSec = Math.min(0.1, Math.max(0, deltaTime / 1000));
@@ -185,7 +189,8 @@ export const LinearSpeedLines: React.FC<LinearSpeedLinesProps> = ({
             ctx.rotate(rad);
             ctx.fillStyle = color;
 
-            const halfSpan = span / 2;
+            const halfTravel = travelSpan / 2;
+            const halfLane = laneSpan / 2;
             if (animated && dtSec > 0) {
                 elapsedRef.current += dtSec * safeSpeed * 1.8;
             }
@@ -195,9 +200,9 @@ export const LinearSpeedLines: React.FC<LinearSpeedLinesProps> = ({
                 const rawProgress = streak.initialProgress + dirSign * streak.velocity * travel;
                 const wrapped = (((rawProgress % 1.4) + 1.4) % 1.4) - 0.2;
 
-                const lineLen = streak.length * span;
-                const centerX = -halfSpan + wrapped * span;
-                const y = -halfSpan + streak.lane * span;
+                const lineLen = streak.length * travelSpan;
+                const centerX = -halfTravel + wrapped * travelSpan;
+                const y = -halfLane + streak.lane * laneSpan;
                 const halfLen = lineLen / 2;
                 const halfThick = streak.thickness / 2;
 

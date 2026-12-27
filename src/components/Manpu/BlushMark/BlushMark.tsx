@@ -27,6 +27,7 @@ export const BlushMark: React.FC<BlushMarkProps> = ({
     ariaLabel = 'Blush Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('blush');
     const animationClass = variant === 'anime' ? styles['animate-blush'] : '';
@@ -34,6 +35,7 @@ export const BlushMark: React.FC<BlushMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

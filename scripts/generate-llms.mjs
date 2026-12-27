@@ -96,11 +96,11 @@ export function Example() {
 }
 \`\`\`
 
-## Component & Hook Index (35 Components + 3 Hooks)
+## Component & Hook Index (37 Components + 3 Hooks)
 
-- **Speed Lines & Dramatic Backgrounds**: \`SpeedLines\`, \`ConcentrationLines\`, \`LinearSpeedLines\`, \`BetaFlash\`, \`SparkleAura\`, \`MangaAura\`, \`ScreenTone\`
-- **Dialogue & Lettering**: \`SpeechBubble\` (15 Japanese manga shapes + 7 tail styles + shadow/doubleBorder), \`Onomatopoeia\` (6 motion presets, vertical text, stagger, roughInk), \`ScreenShake\`
-- **DX Wrappers & Theme**: \`MangaTheme\` (monochrome/shonen/shoujo/cyber/sepia/dark CSS variables), \`ManpuAnchor\` (pin marks to corners), \`MangaReaction\` (click/hover/inView VFX trigger)
+- **Speed Lines, Filters & Dramatic Backgrounds**: \`SpeedLines\`, \`ConcentrationLines\`, \`LinearSpeedLines\`, \`BetaFlash\`, \`SparkleAura\`, \`MangaAura\`, \`ImpactFrame\`, \`MangaToneFilter\`, \`ScreenTone\`
+- **Dialogue & Lettering**: \`SpeechBubble\` (15 Japanese manga shapes + 7 tail styles + vertical writing + shadow/doubleBorder), \`Onomatopoeia\` (6 motion presets, vertical text, stagger, roughInk), \`ScreenShake\`
+- **DX Wrappers & Theme**: \`MangaTheme\` (monochrome/shonen/shoujo/cyber/sepia/dark CSS variables synced across SVG & Canvas), \`ManpuAnchor\` (pin marks to corners), \`MangaReaction\` (click/hover/inView VFX trigger)
 - **Scene Transitions**: \`IrisWipe\`, \`HalftoneWipe\`, \`FlashFade\`, \`SlashCut\`, \`PanelSlide\`, \`PageTurn\`, \`PaperTear\`
 - **Manpu Emotion Marks (14 Symbols)**: \`HeartMark\`, \`AngerMark\`, \`SweatMark\`, \`MoyamoyaMark\`, \`TearMark\`, \`SparkleMark\`, \`ShockMark\`, \`SleepBubble\`, \`ExclamationMark\`, \`QuestionMark\`, \`BlushMark\`, \`LightbulbMark\`, \`MusicNoteMark\`, \`BrokenHeartMark\`
 - **Helper Panel Frames**: \`PanelLayout\`, \`MangaPanel\`

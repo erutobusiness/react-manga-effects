@@ -55,13 +55,15 @@ export interface ScreenToneProps {
     className?: string;
     /** Inline styles for the outer container */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the outer container */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 export const ScreenTone: React.FC<ScreenToneProps> = ({
     pattern = 'dots',
     density = 40,
     scale = 1,
-    color = '#111111',
+    color = 'var(--manga-ink, #111111)',
     backgroundColor = 'transparent',
     angle = 45,
     opacity = 0.35,
@@ -69,6 +71,7 @@ export const ScreenTone: React.FC<ScreenToneProps> = ({
     children,
     className = '',
     style,
+    ref,
 }) => {
     const uid = useId().replace(/:/g, '');
     const patternId = `screentone-pat-${uid}`;
@@ -96,6 +99,7 @@ export const ScreenTone: React.FC<ScreenToneProps> = ({
 
     return (
         <div
+            ref={ref}
             className={className ? `${styles.container} ${className}` : styles.container}
             data-pattern={pattern}
             data-animated={animate ? 'true' : 'false'}

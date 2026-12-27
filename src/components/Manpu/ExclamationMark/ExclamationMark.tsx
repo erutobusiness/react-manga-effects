@@ -46,6 +46,7 @@ export const ExclamationMark: React.FC<ExclamationMarkProps> = ({
     ariaLabel = 'Exclamation Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('exclamation');
     const animationClass = variant === 'anime' ? styles['animate-bang'] : '';
@@ -73,6 +74,7 @@ export const ExclamationMark: React.FC<ExclamationMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

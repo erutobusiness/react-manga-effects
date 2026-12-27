@@ -1,17 +1,26 @@
 import React, { createRef } from 'react';
-import { render, fireEvent, cleanup } from '@testing-library/react';
+import { act, render, fireEvent, cleanup } from '@testing-library/react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { BetaFlash } from './BetaFlash';
 import { SparkleAura } from './SparkleAura';
 import { MangaAura } from './MangaAura';
+import { ImpactFrame } from './ImpactFrame';
+import { MangaToneFilter } from './MangaToneFilter';
 import { MangaTheme } from './MangaTheme';
 import { ManpuAnchor } from './ManpuAnchor';
 import { MangaReaction } from './MangaReaction';
 import { SpeechBubble } from './SpeechBubble';
+import { IrisWipe } from './IrisWipe';
+import { SpeedLines } from './SpeedLines';
+import { LinearSpeedLines } from './LinearSpeedLines';
+import { ScreenTone } from './ScreenTone';
+import { PanelLayout, MangaPanel } from './PanelLayout';
+import { HalftoneWipe, SlashCut, PanelSlide, PageTurn, PaperTear, FlashFade } from './Transitions';
 import { useMangaBurst } from '../hooks/useMangaBurst';
 
 afterEach(() => {
     cleanup();
+    vi.useRealTimers();
     document.querySelectorAll('[data-manga-burst-overlay]').forEach((el) => el.remove());
 });
 
@@ -149,5 +158,96 @@ describe('DX wrappers, theme, React 19 refs, and useMangaBurst', () => {
         expect(document.querySelector('[data-manga-burst-overlay="true"]')).not.toBeNull();
         unmount();
         expect(document.querySelector('[data-manga-burst-overlay="true"]')).toBeNull();
+    });
+});
+
+describe('ImpactFrame and MangaToneFilter', () => {
+    it('renders ImpactFrame presets, fires onComplete after single beat, and supports holdPreview', () => {
+        vi.useFakeTimers();
+        const onComplete = vi.fn();
+        const ref = createRef<HTMLDivElement>();
+        const { container, rerender } = render(
+            <ImpactFrame ref={ref} active variant="shatter" duration={220} onComplete={onComplete}>
+                <span>Strike</span>
+            </ImpactFrame>,
+        );
+        expect(ref.current).toBe(container.firstElementChild);
+        expect(ref.current?.getAttribute('data-active')).toBe('true');
+        expect(container.querySelectorAll('svg path').length).toBeGreaterThan(10);
+
+        act(() => {
+            vi.advanceTimersByTime(220);
+        });
+        expect(onComplete).toHaveBeenCalledTimes(1);
+        expect(ref.current?.getAttribute('data-active')).toBe('false');
+
+        rerender(
+            <ImpactFrame variant="flash" holdPreview>
+                <span>Hold</span>
+            </ImpactFrame>,
+        );
+        expect(container.firstElementChild?.getAttribute('data-active')).toBe('true');
+    });
+
+    it('renders MangaToneFilter across ink, halftone, duotone, and sketch presets', () => {
+        for (const preset of ['ink', 'halftone', 'duotone', 'sketch'] as const) {
+            const ref = createRef<HTMLDivElement>();
+            const { container, unmount } = render(
+                <MangaToneFilter ref={ref} preset={preset} framed>
+                    <div>Artwork</div>
+                </MangaToneFilter>,
+            );
+            expect(ref.current).toBe(container.firstElementChild);
+            expect(ref.current?.getAttribute('data-preset')).toBe(preset);
+            expect(container.querySelector('filter')).not.toBeNull();
+            expect(container.querySelector('pattern')).not.toBeNull();
+            unmount();
+        }
+    });
+
+    it('forwards React 19 ref consistently across core effects, layout, and transitions', () => {
+        const refs = Array.from({ length: 11 }, () => createRef<HTMLDivElement>());
+        render(
+            <div>
+                <IrisWipe ref={refs[0]} isOpen>
+                    <span>a</span>
+                </IrisWipe>
+                <SpeedLines ref={refs[1]} />
+                <LinearSpeedLines ref={refs[2]} />
+                <ScreenTone ref={refs[3]} />
+                <PanelLayout ref={refs[4]}>
+                    <MangaPanel ref={refs[5]}>p</MangaPanel>
+                </PanelLayout>
+                <HalftoneWipe ref={refs[6]} isOpen>
+                    <span>h</span>
+                </HalftoneWipe>
+                <SlashCut ref={refs[7]} isOpen>
+                    <span>s</span>
+                </SlashCut>
+                <PanelSlide ref={refs[8]} isOpen>
+                    <span>ps</span>
+                </PanelSlide>
+                <PageTurn
+                    ref={refs[9]}
+                    isFlipped={false}
+                    front={<span>f</span>}
+                    back={<span>b</span>}
+                />
+                <PaperTear ref={refs[10]} isOpen>
+                    <span>pt</span>
+                </PaperTear>
+            </div>,
+        );
+        for (const r of refs) {
+            expect(r.current).toBeInstanceOf(HTMLDivElement);
+        }
+
+        const flashRef = createRef<HTMLDivElement>();
+        render(
+            <FlashFade ref={flashRef} active={false}>
+                <span>ff</span>
+            </FlashFade>,
+        );
+        expect(flashRef.current).toBeInstanceOf(HTMLDivElement);
     });
 });

@@ -28,6 +28,7 @@ export const HeartMark: React.FC<HeartMarkProps> = ({
     ariaLabel = 'Heart Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('heart');
 
@@ -44,6 +45,7 @@ export const HeartMark: React.FC<HeartMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

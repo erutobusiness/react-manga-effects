@@ -32,6 +32,8 @@ export interface FlashFadeProps {
     className?: string;
     /** Inline styles */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the stage container */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 type FlashPhase = 'idle' | 'rising' | 'fading';
@@ -39,13 +41,14 @@ type FlashPhase = 'idle' | 'rising' | 'fading';
 export const FlashFade: React.FC<FlashFadeProps> = ({
     children,
     active,
-    color = '#ffffff',
+    color = 'var(--manga-paper, #ffffff)',
     duration = 600,
     trigger,
     onPeak,
     onComplete,
     className = '',
     style,
+    ref,
 }) => {
     const safeDuration = sanitizeNonNegative(duration, 600);
     const riseMs = Math.round(safeDuration * 0.35);
@@ -100,6 +103,7 @@ export const FlashFade: React.FC<FlashFadeProps> = ({
 
     return (
         <div
+            ref={ref}
             className={className ? `${styles.stage} ${className}` : styles.stage}
             data-phase={phase}
             style={style}

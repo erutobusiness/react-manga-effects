@@ -24,6 +24,7 @@ export const SleepBubble: React.FC<SleepBubbleProps> = ({
     ariaLabel = 'Sleep Bubble',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('sleep');
     const animationClass = variant === 'anime' ? styles['animate-breathe'] : '';
@@ -33,6 +34,7 @@ export const SleepBubble: React.FC<SleepBubbleProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

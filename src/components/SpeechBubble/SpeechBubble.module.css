@@ -82,7 +82,17 @@
     writing-mode: vertical-rl;
     text-orientation: upright;
     letter-spacing: 0.08em;
-    padding: 1.4em 1.05em;
+    line-height: 1.5;
+    padding: 1.45em 1.15em;
+}
+
+.shout.vertical,
+.explosion.vertical,
+.cloud.vertical,
+.thought.vertical,
+.flash.vertical,
+.wavy.vertical {
+    padding: 1.65em 1.45em;
 }
 
 .animatePop {

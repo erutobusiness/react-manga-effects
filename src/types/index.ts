@@ -52,6 +52,8 @@ export interface IrisWipeProps {
     className?: string;
     /** Additional inline styles for the container */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the container element */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 /**
@@ -83,4 +85,6 @@ export interface SpeedLinesProps {
     className?: string;
     /** Additional inline styles for the container */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the container element */
+    ref?: React.Ref<HTMLDivElement>;
 }

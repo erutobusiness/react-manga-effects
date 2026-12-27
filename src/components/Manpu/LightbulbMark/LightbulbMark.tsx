@@ -30,6 +30,7 @@ export const LightbulbMark: React.FC<LightbulbMarkProps> = ({
     ariaLabel = 'Lightbulb Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('bulb');
     const animationClass = variant === 'anime' ? styles['animate-bulb'] : '';
@@ -37,6 +38,7 @@ export const LightbulbMark: React.FC<LightbulbMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

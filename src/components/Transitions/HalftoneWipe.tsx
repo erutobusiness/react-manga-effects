@@ -33,18 +33,21 @@ export interface HalftoneWipeProps {
     className?: string;
     /** Inline styles */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the stage container */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 export const HalftoneWipe: React.FC<HalftoneWipeProps> = ({
     children,
     isOpen,
-    dotColor = '#111111',
+    dotColor = 'var(--manga-ink, #111111)',
     columns = 12,
     rows = 8,
     duration = 700,
     onComplete,
     className = '',
     style,
+    ref,
 }) => {
     const safeCols = Math.round(clamp(columns, 4, 24, 12));
     const safeRows = Math.round(clamp(rows, 4, 16, 8));
@@ -98,6 +101,7 @@ export const HalftoneWipe: React.FC<HalftoneWipeProps> = ({
 
     return (
         <div
+            ref={ref}
             className={className ? `${styles.stage} ${className}` : styles.stage}
             data-state={isOpen ? 'open' : 'closed'}
             style={style}

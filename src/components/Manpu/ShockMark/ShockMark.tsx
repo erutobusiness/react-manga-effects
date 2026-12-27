@@ -41,6 +41,7 @@ export const ShockMark: React.FC<ShockMarkProps> = ({
     ariaLabel = 'Shock Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('shock');
     const animationClass = variant === 'anime' ? styles['animate-shock'] : '';
@@ -48,6 +49,7 @@ export const ShockMark: React.FC<ShockMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

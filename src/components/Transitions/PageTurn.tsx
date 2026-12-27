@@ -33,6 +33,8 @@ export interface PageTurnProps {
     className?: string;
     /** Inline styles */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the page stage */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 export const PageTurn: React.FC<PageTurnProps> = ({
@@ -45,6 +47,7 @@ export const PageTurn: React.FC<PageTurnProps> = ({
     onComplete,
     className = '',
     style,
+    ref,
 }) => {
     const safeDuration = sanitizeNonNegative(duration, 700);
 
@@ -68,6 +71,7 @@ export const PageTurn: React.FC<PageTurnProps> = ({
 
     return (
         <div
+            ref={ref}
             className={className ? `${styles.pageStage} ${className}` : styles.pageStage}
             data-flipped={isFlipped ? 'true' : 'false'}
             data-direction={direction}

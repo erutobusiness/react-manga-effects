@@ -1,5 +1,5 @@
-import React, { useRef, useEffect, useCallback, useState } from 'react';
-import { resolveCssColor } from '../../utils/theme';
+import React, { useRef, useEffect, useCallback, useContext, useState } from 'react';
+import { assignRef, MangaThemeContext, resolveCssColor } from '../../utils/theme';
 import { clamp, sanitizePositive, sanitizeRange } from '../../utils/validation';
 import { useAnimationLoop } from '../SpeedLines/hooks/useAnimationLoop';
 
@@ -55,6 +55,8 @@ export interface LinearSpeedLinesProps {
     className?: string;
     /** Inline styles for the container */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the container element */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 interface LinearStreak {
@@ -91,7 +93,7 @@ export const LinearSpeedLines: React.FC<LinearSpeedLinesProps> = ({
     direction = 'horizontal',
     angle,
     lineCount = 50,
-    color = 'rgba(0, 0, 0, 0.65)',
+    color = 'var(--manga-ink, rgba(0, 0, 0, 0.65))',
     minLength = 20,
     maxLength = 65,
     speed = 1,
@@ -99,7 +101,9 @@ export const LinearSpeedLines: React.FC<LinearSpeedLinesProps> = ({
     reverse = false,
     className = '',
     style,
+    ref,
 }) => {
+    const themeKey = useContext(MangaThemeContext);
     const safeLineCount = Math.round(clamp(lineCount, 0, 600, 50));
     const [safeMinLength, safeMaxLength] = sanitizeRange(minLength, maxLength, 1, 100, 20, 65);
     const safeSpeed = sanitizePositive(speed, 0.05, 1);
@@ -108,6 +112,13 @@ export const LinearSpeedLines: React.FC<LinearSpeedLinesProps> = ({
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
+    const setContainerRef = useCallback(
+        (node: HTMLDivElement | null) => {
+            containerRef.current = node;
+            assignRef(ref, node);
+        },
+        [ref],
+    );
     const streaksRef = useRef<LinearStreak[]>([]);
     const elapsedRef = useRef<number>(0);
     const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
@@ -225,11 +236,11 @@ export const LinearSpeedLines: React.FC<LinearSpeedLinesProps> = ({
     // Always paint the initial frame immediately so animated mode never flashes blank
     useEffect(() => {
         draw(0);
-    }, [draw, animated, safeLineCount, safeMinLength, safeMaxLength]);
+    }, [draw, animated, safeLineCount, safeMinLength, safeMaxLength, themeKey]);
 
     return (
         <div
-            ref={containerRef}
+            ref={setContainerRef}
             className={
                 className
                     ? `linear-speed-lines-container ${className}`

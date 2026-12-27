@@ -27,6 +27,7 @@ export const SparkleMark: React.FC<SparkleMarkProps> = ({
     ariaLabel = 'Sparkle Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('sparkle');
     const animationClass = variant === 'anime' ? styles['animate-twinkle'] : '';
@@ -34,6 +35,7 @@ export const SparkleMark: React.FC<SparkleMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

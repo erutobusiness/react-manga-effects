@@ -346,3 +346,38 @@ export const TailAndShadowStyles: Story = {
         </div>
     ),
 };
+
+export const VerticalMangaDialogue: Story = {
+    args: { children: '' },
+    render: () => (
+        <div
+            style={{
+                display: 'flex',
+                gap: 44,
+                padding: '44px 48px',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexWrap: 'wrap',
+            }}
+        >
+            <SpeechBubble variant="normal" writingMode="vertical" tailPosition="bottom-left">
+                ここからが本番だ
+            </SpeechBubble>
+            <SpeechBubble variant="shout" writingMode="vertical" backgroundColor="#fef08a">
+                なんだとッ！？
+            </SpeechBubble>
+            <SpeechBubble variant="thought" writingMode="vertical" tailPosition="bottom-left">
+                まずい展開だ…
+            </SpeechBubble>
+            <SpeechBubble variant="whisper" writingMode="vertical" tailPosition="bottom-right">
+                ここだけの話
+            </SpeechBubble>
+            <SpeechBubble variant="flash" writingMode="vertical">
+                まさかあの時の
+            </SpeechBubble>
+            <SpeechBubble variant="narration" writingMode="vertical">
+                その瞬間だった
+            </SpeechBubble>
+        </div>
+    ),
+};

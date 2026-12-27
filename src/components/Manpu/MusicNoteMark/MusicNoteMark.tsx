@@ -25,6 +25,7 @@ export const MusicNoteMark: React.FC<MusicNoteMarkProps> = ({
     ariaLabel = 'Music Note Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('note');
     const animationClass = variant === 'anime' ? styles['animate-note'] : '';
@@ -32,6 +33,7 @@ export const MusicNoteMark: React.FC<MusicNoteMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

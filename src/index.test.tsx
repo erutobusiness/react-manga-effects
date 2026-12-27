@@ -42,6 +42,8 @@ describe('published exports', () => {
             'BetaFlash',
             'SparkleAura',
             'MangaAura',
+            'ImpactFrame',
+            'MangaToneFilter',
             'IrisWipe',
             'ScreenShake',
             'Onomatopoeia',
@@ -148,5 +150,11 @@ describe.each(MARKS)('%s', (name) => {
         const { container } = render(<Mark variant={animatedVariant} />);
         const inner = container.firstElementChild?.firstElementChild as HTMLElement;
         expect(inner.className.trim().split(/\s+/).length).toBeGreaterThan(1);
+    });
+
+    it('forwards React 19 ref to the outer container', () => {
+        const ref = { current: null as HTMLDivElement | null };
+        const { container } = render(<Mark ref={ref} />);
+        expect(ref.current).toBe(container.firstElementChild);
     });
 });

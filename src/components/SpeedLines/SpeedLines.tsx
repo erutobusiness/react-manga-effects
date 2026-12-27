@@ -1,6 +1,6 @@
-import React, { useRef, useEffect, useCallback } from 'react';
+import React, { useRef, useEffect, useCallback, useContext } from 'react';
 import { SpeedLinesProps, Point } from '../../types';
-import { resolveCssColor } from '../../utils/theme';
+import { assignRef, MangaThemeContext, resolveCssColor } from '../../utils/theme';
 import { clamp, sanitizePoint, sanitizePositive, sanitizeRange } from '../../utils/validation';
 import { useAnimationLoop } from './hooks/useAnimationLoop';
 import { generateLines, drawLine } from './utils/lineGenerator';
@@ -9,7 +9,7 @@ import { Line } from './types';
 export const SpeedLines: React.FC<SpeedLinesProps> = ({
     center = { x: 50, y: 50 },
     lineCount = 60,
-    color = 'rgba(0, 0, 0, 0.6)',
+    color = 'var(--manga-ink, rgba(0, 0, 0, 0.6))',
     accentColors,
     minLength = 30,
     maxLength = 60,
@@ -18,7 +18,9 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
     animationSpeed = 1,
     className = '',
     style,
+    ref,
 }) => {
+    const themeKey = useContext(MangaThemeContext);
     const accentKey = accentColors?.join('|') ?? '';
     const safeCenter = sanitizePoint(center);
     const safeLineCount = Math.round(clamp(lineCount, 0, 1000, 60));
@@ -28,6 +30,13 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
+    const setContainerRef = useCallback(
+        (node: HTMLDivElement | null) => {
+            containerRef.current = node;
+            assignRef(ref, node);
+        },
+        [ref],
+    );
     // Store multiple frames of lines for chaotic animation
     const framesRef = useRef<Line[][]>([]);
     const currentFrameRef = useRef<number>(0);
@@ -188,11 +197,12 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
         dimensions,
         centerX,
         centerY,
+        themeKey,
     ]);
 
     return (
         <div
-            ref={containerRef}
+            ref={setContainerRef}
             className={className ? `speed-lines-container ${className}` : 'speed-lines-container'}
             aria-hidden="true"
             style={{

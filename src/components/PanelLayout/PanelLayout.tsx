@@ -46,6 +46,8 @@ export interface PanelLayoutProps {
     className?: string;
     /** Inline styles */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the grid container */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 export interface MangaPanelProps {
@@ -83,6 +85,8 @@ export interface MangaPanelProps {
     className?: string;
     /** Inline styles */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the panel element */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 const CLIP_POLYGONS: Record<Exclude<MangaPanelClip, 'none'>, string> = {
@@ -107,11 +111,12 @@ export const PanelLayout: React.FC<PanelLayoutProps> = ({
     rows,
     gutter = 12,
     borderWidth = 4,
-    borderColor = '#111111',
-    backgroundColor = '#ffffff',
+    borderColor = 'var(--manga-ink, #111111)',
+    backgroundColor = 'var(--manga-paper, #ffffff)',
     padding = 12,
     className = '',
     style,
+    ref,
 }) => {
     const safeBorderWidth = sanitizeNonNegative(borderWidth, 4);
 
@@ -128,6 +133,7 @@ export const PanelLayout: React.FC<PanelLayoutProps> = ({
 
     return (
         <div
+            ref={ref}
             className={className ? `${styles.layout} ${className}` : styles.layout}
             style={layoutStyle}
         >
@@ -143,11 +149,12 @@ export const MangaPanel: React.FC<MangaPanelProps> = ({
     skew = 0,
     counterSkew = true,
     clip = 'none',
-    background = '#ffffff',
+    background = 'var(--manga-paper, #ffffff)',
     borderWidth,
     borderColor,
     className = '',
     style,
+    ref,
 }) => {
     const safeSkew = clamp(skew, -25, 25, 0);
     const polygon = clip !== 'none' ? CLIP_POLYGONS[clip] : undefined;
@@ -182,7 +189,7 @@ export const MangaPanel: React.FC<MangaPanelProps> = ({
         );
 
     return (
-        <div className={frameClass} data-clip={clip} style={frameStyle}>
+        <div ref={ref} className={frameClass} data-clip={clip} style={frameStyle}>
             {polygon ? (
                 <div className={styles.panelInner} style={{ background, clipPath: polygon }}>
                     {body}

@@ -191,6 +191,15 @@ const STORIES = [
         checkCollisions: true,
     },
     {
+        id: 'effects-speechbubble--vertical-manga-dialogue',
+        file: 'catalog-vertical-manga.png',
+        label: 'Vertical Japanese Dialogue (縦書き)',
+        viewport: { width: 960, height: 440 },
+        cropRoot: true,
+        checkCollisions: true,
+        checkWhisperPixels: true,
+    },
+    {
         id: 'showcase-bubble-studio--interactive-builder',
         file: 'showcase-bubble-studio.png',
         label: 'Bubble Studio Interactive Builder',
@@ -341,7 +350,23 @@ const STORIES = [
         sheet: 'effects',
         viewport: { width: 700, height: 240 },
     },
-    // --- Sheet 4: DX Wrappers & Theme ---
+    {
+        id: 'effects-impactframe--preset-gallery',
+        file: 'effect-impactframe.png',
+        label: 'ImpactFrame (インパクトフレーム)',
+        sheet: 'effects',
+        viewport: { width: 720, height: 240 },
+        cropRoot: true,
+    },
+    {
+        id: 'effects-mangatonefilter--preset-gallery',
+        file: 'effect-mangatonefilter.png',
+        label: 'MangaToneFilter (漫画調フィルタ)',
+        sheet: 'effects',
+        viewport: { width: 820, height: 230 },
+        cropRoot: true,
+    },
+    // --- Sheet 4: DX Wrappers, Theme & Real-World Recipes ---
     {
         id: 'dx-manpuanchor--anchor-gallery',
         file: 'dx-manpuanchor.png',
@@ -366,6 +391,14 @@ const STORIES = [
         viewport: { width: 640, height: 380 },
         cropRoot: true,
         checkCanvasPainted: true,
+    },
+    {
+        id: 'showcase-realworldrecipes--ui-recipes',
+        file: 'dx-realworld-recipes.png',
+        label: 'Real-World UI Recipes (実アプリ例)',
+        sheet: 'dx',
+        viewport: { width: 960, height: 520 },
+        cropRoot: true,
     },
     {
         id: 'effects-speedlines--default',
@@ -917,6 +950,8 @@ async function runAudit() {
             '/r/registry.json',
             '/r/speech-bubble.json',
             '/r/beta-flash.json',
+            '/r/impact-frame.json',
+            '/r/manga-tone-filter.json',
             '/r/manga-reaction.json',
         ];
         for (const ep of staticEndpoints) {
@@ -926,12 +961,41 @@ async function runAudit() {
             }
         }
 
-        // Verify built dist/style.css wraps rules in @layer manga-effects for Tailwind v4 compatibility
+        // Verify built dist/style.css wraps rules in @layer manga-effects AND confirm in real Chromium
+        // that Tailwind v4 @layer utilities cleanly overrides @layer manga-effects without !important.
         const distCssPath = path.join(ROOT, 'dist', 'style.css');
         if (fs.existsSync(distCssPath)) {
             const distCss = fs.readFileSync(distCssPath, 'utf8').trim();
             if (!distCss.startsWith('@layer manga-effects')) {
                 report.failures.push('dist/style.css is not wrapped in @layer manga-effects');
+            } else {
+                const layerPage = await context.newPage();
+                await layerPage.setContent(`
+                    <!doctype html>
+                    <html>
+                    <head>
+                        <style>
+                            @layer manga-effects, utilities;
+                            ${distCss}
+                            @layer utilities {
+                                .tw-override { overflow: visible; }
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div id="probe" class="iris-wipe tw-override" data-state="open">ok</div>
+                    </body>
+                    </html>
+                `);
+                const overflow = await layerPage.evaluate(
+                    () => getComputedStyle(document.getElementById('probe')).overflow,
+                );
+                if (overflow !== 'visible') {
+                    report.failures.push(
+                        `@layer utilities failed to override @layer manga-effects (got overflow=${overflow})`,
+                    );
+                }
+                await layerPage.close();
             }
         }
 
@@ -954,19 +1018,19 @@ async function runAudit() {
         );
         await renderContactSheet(
             context,
-            'Sheet 3: BetaFlash, Auras, SpeedLines, ScreenTone, Onomatopoeia & Transitions',
+            'Sheet 3: BetaFlash, Auras, ImpactFrame, MangaToneFilter, SpeedLines & Transitions',
             'contact-sheet-effects.png',
             STORIES.filter((s) => s.sheet === 'effects'),
             3,
-            210,
+            205,
         );
         await renderContactSheet(
             context,
-            'Sheet 4: DX Wrappers & Theme (ManpuAnchor, MangaReaction, MangaTheme)',
+            'Sheet 4: DX Wrappers, Theme & Real-World UI Recipes',
             'contact-sheet-dx.png',
             STORIES.filter((s) => s.sheet === 'dx'),
-            3,
-            250,
+            2,
+            270,
         );
 
         await context.close();

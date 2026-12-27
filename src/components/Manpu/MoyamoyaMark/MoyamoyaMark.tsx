@@ -26,6 +26,7 @@ export const MoyamoyaMark: React.FC<MoyamoyaMarkProps> = ({
     ariaLabel = 'Moyamoya Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('moyamoya');
     const animationClass = variant === 'anime' ? styles['animate-float'] : '';
@@ -33,6 +34,7 @@ export const MoyamoyaMark: React.FC<MoyamoyaMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

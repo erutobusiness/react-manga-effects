@@ -1,4 +1,5 @@
 import React from 'react';
+import { MangaThemeContext } from '../../utils/theme';
 import styles from './MangaTheme.module.css';
 
 export type MangaThemePreset = 'monochrome' | 'shonen' | 'shoujo' | 'cyber' | 'sepia' | 'dark';
@@ -81,11 +82,17 @@ export const MangaTheme: React.FC<MangaThemeProps> = ({
     ref,
 }) => {
     const base = THEME_TOKENS[preset] ?? THEME_TOKENS.monochrome;
+    const resolvedInk = ink ?? base.ink;
+    const resolvedPaper = paper ?? base.paper;
+    const resolvedAccent = accent ?? base.accent;
+    const resolvedFont = fontFamily ?? base.font;
+    const themeKey = `${preset}|${resolvedInk}|${resolvedPaper}|${resolvedAccent}`;
+
     const themeVars: React.CSSProperties & Record<`--${string}`, string> = {
-        '--manga-ink': ink ?? base.ink,
-        '--manga-paper': paper ?? base.paper,
-        '--manga-accent': accent ?? base.accent,
-        '--manga-font': fontFamily ?? base.font,
+        '--manga-ink': resolvedInk,
+        '--manga-paper': resolvedPaper,
+        '--manga-accent': resolvedAccent,
+        '--manga-font': resolvedFont,
         color: 'var(--manga-ink)',
         fontFamily: 'var(--manga-font)',
         ...style,
@@ -94,8 +101,10 @@ export const MangaTheme: React.FC<MangaThemeProps> = ({
     const outerClass = className ? `${styles.root} ${className}` : styles.root;
 
     return (
-        <div ref={ref} className={outerClass} data-manga-theme={preset} style={themeVars}>
-            {children}
-        </div>
+        <MangaThemeContext.Provider value={themeKey}>
+            <div ref={ref} className={outerClass} data-manga-theme={preset} style={themeVars}>
+                {children}
+            </div>
+        </MangaThemeContext.Provider>
     );
 };

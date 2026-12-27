@@ -33,18 +33,21 @@ export interface SlashCutProps {
     className?: string;
     /** Inline styles */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the stage container */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 export const SlashCut: React.FC<SlashCutProps> = ({
     children,
     isOpen,
     angle = -12,
-    curtainColor = '#111111',
-    slashColor = '#ffffff',
+    curtainColor = 'var(--manga-ink, #111111)',
+    slashColor = 'var(--manga-paper, #ffffff)',
     duration = 650,
     onComplete,
     className = '',
     style,
+    ref,
 }) => {
     const safeAngle = clamp(angle, -35, 35, -12);
     const safeDuration = sanitizeNonNegative(duration, 650);
@@ -80,6 +83,7 @@ export const SlashCut: React.FC<SlashCutProps> = ({
 
     return (
         <div
+            ref={ref}
             className={className ? `${styles.stage} ${className}` : styles.stage}
             data-state={isOpen ? 'open' : 'closed'}
             style={style}

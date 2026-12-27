@@ -2,6 +2,26 @@
 
 All notable changes to `react-manga-effects` are documented in this file.
 
+## [1.0.0] - 2026-12-28
+
+First stable production release — **37 components + 3 hooks**, unified React 19 `ref` passthrough, reactive `<MangaTheme>` tokens across SVG & HTML5 Canvas, full deterministic SSR verification, isolated `shadcn` registry strict-TypeScript verification, and 52-story real-browser Visual QA.
+
+### Added
+- **`ImpactFrame` (インパクトフレーム)**: Sakuga-style high-contrast anime/manga impact frame overlay (`shatter`, `invert`, `flash` presets) with single non-strobing beat (WCAG 2.3.1 photosensitivity safe), `holdPreview` static poster mode, and calm `prefers-reduced-motion` degradation.
+- **`MangaToneFilter` (漫画調フィルタ)**: Pure SVG filter + 45° halftone dot screen wrapper transforming photos, avatars, or UI cards into Japanese manga print (`ink`, `halftone`, `duotone`, `sketch` presets) with optional comic panel framing (`framed`).
+- **`Showcase / RealWorldRecipes` in Storybook**: Copy-ready UI recipes for Manga CTA Buttons, Manga-Filtered Profile Avatars, Hero Banners with Vertical Japanese Balloons & `ImpactFrame`, and 404/Empty States with `MangaAura`.
+- **`README.ja.md`**: Dedicated Japanese developer guide alongside refreshed English `README.md` (with 1-line DX Quick Start, Tailwind v4 / Next.js App Router / Reduced Motion notes, and `v1.0.0` upgrade guidance).
+- **Production verification gates**:
+  - `src/ssr.test.tsx`: Deterministic `react-dom/server` `renderToString` SSR verification covering all 37 components + 3 hooks (zero hydration mismatch risk).
+  - `npm run verify:pkg` (`scripts/verify-package.mjs`): Verifies `package.json` `exports`, `"use client"` directives, `@layer manga-effects` CSS wrapping & balanced braces, and compiles all 14 `shadcn` registry JSON items (`public/r/*.json`) in isolated strict `tsc --noEmit` sandboxes.
+  - Real Chromium `@layer utilities` vs `@layer manga-effects` specificity override test & vertical Japanese dialogue (`writingMode="vertical"`) QA inside `npm run qa:visual` (52 stories, 4 high-DPI contact sheets).
+
+### Changed
+- **Unified React 19 `ref` passthrough across all 37 components** (`IrisWipe`, `SpeedLines`, `ConcentrationLines`, `LinearSpeedLines`, `ScreenTone`, `PanelLayout`, `MangaPanel`, all 6 Transitions, all 14 Manpu emotion marks, plus `v0.9.0` & `v1.0.0` components).
+- **Reactive `<MangaTheme>` across the entire suite**: `<MangaTheme>` now broadcasts theme updates via lightweight `MangaThemeContext`, so even static (`animated={false}`) Canvas `SpeedLines` / `LinearSpeedLines` repaint immediately on theme switches, and `ScreenTone`, `Onomatopoeia`, `PanelLayout`, `MangaPanel`, and Transitions inherit `--manga-ink` / `--manga-paper` defaults seamlessly.
+- **Refined vertical Japanese `SpeechBubble` padding** (`writingMode="vertical"`) for `shout`, `explosion`, `cloud`, `thought`, `flash`, and `wavy` shapes.
+- Upgraded `Showcase / Interactive Manga Page` with live `<MangaTheme>` switching, `ImpactFrame`, `BetaFlash` toggle, `SparkleAura`, `MangaAura`, `MangaReaction`, and `ManpuAnchor`.
+
 ## [0.9.0] - 2026-12-28
 
 ### Added

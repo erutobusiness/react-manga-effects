@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type React from 'react';
 import { clamp, sanitizeNonNegative } from '../utils/validation';
-import type { ScreenShakeDirection } from '../components/ScreenShake';
 import styles from './MangaMotion.module.css';
+
+export type MangaShakeDirection = 'random' | 'horizontal' | 'vertical';
 
 export interface UseMangaShakeOptions {
     /** Shake strength (0-100). Default: 45 */
@@ -10,7 +11,7 @@ export interface UseMangaShakeOptions {
     /** Shake duration in milliseconds. Default: 380 */
     duration?: number;
     /** Axis of vibration. Default: 'random' */
-    direction?: ScreenShakeDirection;
+    direction?: MangaShakeDirection;
 }
 
 export interface UseMangaShakeResult {

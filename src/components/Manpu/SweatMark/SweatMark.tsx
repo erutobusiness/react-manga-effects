@@ -23,6 +23,7 @@ export const SweatMark: React.FC<SweatMarkProps> = ({
     ariaLabel = 'Sweat Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('sweat');
     const animationClass = variant === 'anime' ? styles['animate-drop'] : '';
@@ -30,6 +31,7 @@ export const SweatMark: React.FC<SweatMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

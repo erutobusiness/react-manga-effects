@@ -23,6 +23,7 @@ export const QuestionMark: React.FC<QuestionMarkProps> = ({
     ariaLabel = 'Question Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('question');
     const animationClass = variant === 'anime' ? styles['animate-tilt'] : '';
@@ -37,6 +38,7 @@ export const QuestionMark: React.FC<QuestionMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

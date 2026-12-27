@@ -1,10 +1,12 @@
-// Main component exports (35 Components)
+// Main component exports (37 Components)
 export { SpeedLines } from './components/SpeedLines';
 export { ConcentrationLines } from './components/ConcentrationLines';
 export { LinearSpeedLines } from './components/LinearSpeedLines';
 export { BetaFlash } from './components/BetaFlash';
 export { SparkleAura } from './components/SparkleAura';
 export { MangaAura } from './components/MangaAura';
+export { ImpactFrame } from './components/ImpactFrame';
+export { MangaToneFilter } from './components/MangaToneFilter';
 export { IrisWipe } from './components/IrisWipe';
 export { ScreenShake } from './components/ScreenShake';
 export { Onomatopoeia } from './components/Onomatopoeia';
@@ -47,6 +49,8 @@ export type { LinearSpeedLinesProps, LinearSpeedDirection } from './components/L
 export type { BetaFlashProps } from './components/BetaFlash';
 export type { SparkleAuraProps, SparkleAuraVariant } from './components/SparkleAura';
 export type { MangaAuraProps, MangaAuraVariant } from './components/MangaAura';
+export type { ImpactFrameProps, ImpactFrameVariant } from './components/ImpactFrame';
+export type { MangaToneFilterProps, MangaToneFilterPreset } from './components/MangaToneFilter';
 export type { ScreenShakeProps, ScreenShakeDirection } from './components/ScreenShake';
 export type {
     OnomatopoeiaProps,

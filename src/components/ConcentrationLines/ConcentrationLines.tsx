@@ -92,6 +92,7 @@ export const ConcentrationLines: React.FC<ConcentrationLinesProps> = ({
     animationSpeed,
     className = '',
     style,
+    ref,
 }) => {
     const defaults = PRESETS[preset] ?? PRESETS.intense;
     const showVignette = vignette ?? defaults.vignette;
@@ -118,6 +119,7 @@ export const ConcentrationLines: React.FC<ConcentrationLinesProps> = ({
             animationSpeed={animationSpeed ?? defaults.animationSpeed}
             className={className ? `concentration-lines ${className}` : 'concentration-lines'}
             style={mergedStyle}
+            ref={ref}
         />
     );
 };

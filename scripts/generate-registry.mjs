@@ -82,12 +82,39 @@ const ITEMS = [
         ],
     },
     {
+        name: 'impact-frame',
+        type: 'registry:component',
+        title: 'ImpactFrame',
+        description:
+            'Sakuga-style high-contrast anime/manga impact frame overlay (shatter, invert, flash) with WCAG 2.3.1 non-strobing safety and prefers-reduced-motion fallback.',
+        files: [
+            'utils/validation.ts',
+            'components/ImpactFrame/ImpactFrame.module.css',
+            'components/ImpactFrame/ImpactFrame.tsx',
+            'components/ImpactFrame/index.ts',
+        ],
+    },
+    {
+        name: 'manga-tone-filter',
+        type: 'registry:component',
+        title: 'MangaToneFilter',
+        description:
+            'Pure SVG filter + halftone screen wrapper that transforms photos, avatars, or cards into monochrome G-pen ink, halftone print, 2-color shonen duotone, or sketch contours.',
+        files: [
+            'utils/validation.ts',
+            'components/MangaToneFilter/MangaToneFilter.module.css',
+            'components/MangaToneFilter/MangaToneFilter.tsx',
+            'components/MangaToneFilter/index.ts',
+        ],
+    },
+    {
         name: 'manga-theme',
         type: 'registry:component',
         title: 'MangaTheme',
         description:
             'CSS variable theme provider (--manga-ink, --manga-paper, --manga-accent, --manga-font) with monochrome, shonen, shoujo, cyber, sepia, and dark presets.',
         files: [
+            'utils/theme.ts',
             'components/MangaTheme/MangaTheme.module.css',
             'components/MangaTheme/MangaTheme.tsx',
             'components/MangaTheme/index.ts',

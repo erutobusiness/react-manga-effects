@@ -87,21 +87,20 @@ export const SparkleAura: React.FC<SparkleAuraProps> = ({
             variant === 'sparkles' ? 0 : Math.max(8, Math.round((safeDensity / 100) * 24));
 
         const generatedStars = Array.from({ length: starCount }, (_, i) => {
-            // Bias slightly toward edges & corners so center subject remains legible
             const rawX = hash01(i * 3 + 1);
             const rawY = hash01(i * 5 + 2);
-            const x = 6 + rawX * 88;
+            const x = 8 + rawX * 144;
             const y = 8 + rawY * 84;
-            const r = 2.6 + hash01(i * 7 + 3) * 6.4;
+            const r = 1.8 + hash01(i * 7 + 3) * 3.8;
             const delay = (hash01(i * 11 + 4) * 2.2).toFixed(2);
             const isAlt = i % 3 === 0;
             return { x, y, r, delay, isAlt };
         });
 
         const generatedOrbs = Array.from({ length: orbCount }, (_, i) => {
-            const x = 5 + hash01(i * 13 + 7) * 90;
+            const x = 6 + hash01(i * 13 + 7) * 148;
             const y = 6 + hash01(i * 17 + 9) * 88;
-            const r = 2.2 + hash01(i * 19 + 11) * 7.2;
+            const r = 2.0 + hash01(i * 19 + 11) * 5.6;
             const opacity = 0.25 + hash01(i * 23 + 13) * 0.48;
             const delay = (hash01(i * 29 + 15) * 2.6).toFixed(2);
             const isAlt = i % 2 === 0;
@@ -124,7 +123,7 @@ export const SparkleAura: React.FC<SparkleAuraProps> = ({
             <svg
                 aria-hidden="true"
                 className={styles.svg}
-                viewBox="0 0 100 100"
+                viewBox="0 0 160 100"
                 preserveAspectRatio="xMidYMid slice"
             >
                 <defs>
@@ -148,8 +147,8 @@ export const SparkleAura: React.FC<SparkleAuraProps> = ({
                 {/* Dreamy shoujo diagonal light shafts */}
                 {variant === 'shoujo' && (
                     <g opacity="0.65">
-                        <polygon points="-10,15 35,-10 55,-10 -10,42" fill={`url(#${uid}-beam)`} />
-                        <polygon points="35,110 110,25 110,55 62,110" fill={`url(#${uid}-beam)`} />
+                        <polygon points="-10,18 52,-10 82,-10 -10,48" fill={`url(#${uid}-beam)`} />
+                        <polygon points="78,110 170,22 170,56 112,110" fill={`url(#${uid}-beam)`} />
                     </g>
                 )}
 

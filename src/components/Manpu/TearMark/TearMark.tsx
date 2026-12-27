@@ -26,6 +26,7 @@ export const TearMark: React.FC<TearMarkProps> = ({
     ariaLabel = 'Tear Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('tear');
     const animationClass = variant === 'anime' ? styles['animate-flow'] : '';
@@ -33,6 +34,7 @@ export const TearMark: React.FC<TearMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

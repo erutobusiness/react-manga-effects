@@ -28,6 +28,8 @@ export interface PaperTearProps {
     className?: string;
     /** Inline styles */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the stage container */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 export const PaperTear: React.FC<PaperTearProps> = ({
@@ -39,6 +41,7 @@ export const PaperTear: React.FC<PaperTearProps> = ({
     onComplete,
     className = '',
     style,
+    ref,
 }) => {
     const safeDuration = sanitizeNonNegative(duration, 700);
 
@@ -54,6 +57,7 @@ export const PaperTear: React.FC<PaperTearProps> = ({
 
     return (
         <div
+            ref={ref}
             className={className ? `${styles.stage} ${className}` : styles.stage}
             data-state={isOpen ? 'open' : 'closed'}
             style={style}

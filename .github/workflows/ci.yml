@@ -31,10 +31,14 @@ jobs:
       # silently across the 8 -> 10 upgrade until it was built by hand.
       - run: npm run build-storybook
 
-      # Real-browser Visual QA gate: audits all 35 components + 3 hooks (48 stories)
-      # (SVG viewBox clipping, text clearance, sibling ink-box overlaps,
+      # Verify package exports, "use client" banner, @layer wrapper, and strict tsc
+      # compilation for every generated shadcn registry JSON item in isolation.
+      - run: npm run verify:pkg
+
+      # Real-browser Visual QA gate: audits all 37 components + 3 hooks (52 stories)
+      # (SVG viewBox clipping, vertical bubbles, text clearance, sibling ink-box overlaps,
       # miterlimit, whisper dash pixel continuity, Canvas non-blank, llms.txt,
-      # shadcn registry JSON, and Tailwind v4 @layer manga-effects check).
+      # shadcn registry JSON, and live Chromium @layer manga-effects override check).
       - run: npm run qa:visual
 
       - name: Upload Visual QA contact sheets

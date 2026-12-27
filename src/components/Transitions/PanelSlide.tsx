@@ -35,6 +35,8 @@ export interface PanelSlideProps {
     className?: string;
     /** Inline styles */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the outer container */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 const CLOSED_CLASS: Record<PanelSlideDirection, string> = {
@@ -49,11 +51,12 @@ export const PanelSlide: React.FC<PanelSlideProps> = ({
     isOpen,
     direction = 'left',
     duration = 450,
-    borderColor = '#111111',
+    borderColor = 'var(--manga-ink, #111111)',
     borderWidth = 4,
     onComplete,
     className = '',
     style,
+    ref,
 }) => {
     const safeDuration = sanitizeNonNegative(duration, 450);
     const safeBorderWidth = sanitizeNonNegative(borderWidth, 4);
@@ -72,6 +75,7 @@ export const PanelSlide: React.FC<PanelSlideProps> = ({
 
     return (
         <div
+            ref={ref}
             className={
                 className ? `${styles.panelSlideOuter} ${className}` : styles.panelSlideOuter
             }

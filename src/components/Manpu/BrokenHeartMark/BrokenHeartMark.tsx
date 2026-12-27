@@ -25,6 +25,7 @@ export const BrokenHeartMark: React.FC<BrokenHeartMarkProps> = ({
     ariaLabel = 'Broken Heart Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('broken-heart');
     const animationClass = variant === 'anime' ? styles['animate-broken-heart'] : '';
@@ -32,6 +33,7 @@ export const BrokenHeartMark: React.FC<BrokenHeartMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

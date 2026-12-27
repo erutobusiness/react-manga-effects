@@ -1,6 +1,7 @@
-import React, { CSSProperties, useEffect, useRef, useState } from 'react';
+import React, { CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import { IrisWipeProps } from '../../types';
 import { easingToCss } from '../../utils/easing';
+import { assignRef } from '../../utils/theme';
 import { clamp, sanitizeNonNegative, sanitizePoint } from '../../utils/validation';
 import './IrisWipe.css';
 
@@ -17,8 +18,16 @@ export const IrisWipe: React.FC<IrisWipeProps> = ({
     onComplete,
     className = '',
     style,
+    ref,
 }) => {
     const containerRef = useRef<HTMLDivElement>(null);
+    const setContainerRef = useCallback(
+        (node: HTMLDivElement | null) => {
+            containerRef.current = node;
+            assignRef(ref, node);
+        },
+        [ref],
+    );
 
     const safeCenter = sanitizePoint(center);
     const safeDuration = sanitizeNonNegative(duration, 1000);
@@ -79,7 +88,7 @@ export const IrisWipe: React.FC<IrisWipeProps> = ({
 
     return (
         <div
-            ref={containerRef}
+            ref={setContainerRef}
             className={className ? `iris-wipe ${className}` : 'iris-wipe'}
             data-state={dataState}
             data-holding={phase === 'holding' ? 'true' : undefined}

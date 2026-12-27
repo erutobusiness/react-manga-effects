@@ -37,6 +37,8 @@ export interface ManpuBaseProps {
     className?: string;
     /** Inline styles for the outer container */
     style?: React.CSSProperties;
+    /** Optional React 19 ref to the outer container */
+    ref?: React.Ref<HTMLDivElement>;
 }
 
 /**
@@ -55,6 +57,7 @@ interface ManpuContainerProps {
     className?: string;
     style?: React.CSSProperties;
     viewBox?: string;
+    ref?: React.Ref<HTMLDivElement>;
     children: React.ReactNode;
 }
 
@@ -66,6 +69,7 @@ export const ManpuContainer: React.FC<ManpuContainerProps> = ({
     className = '',
     style,
     viewBox = '0 0 100 100',
+    ref,
     children,
 }) => {
     const safeAngle = Number.isFinite(angle) ? angle : 0;
@@ -74,6 +78,7 @@ export const ManpuContainer: React.FC<ManpuContainerProps> = ({
 
     return (
         <div
+            ref={ref}
             className={outerClass}
             style={{
                 width: size,

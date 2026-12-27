@@ -31,6 +31,7 @@ export const AngerMark: React.FC<AngerMarkProps> = ({
     ariaLabel = 'Anger Mark',
     className = '',
     style,
+    ref,
 }) => {
     const uid = useManpuId('anger');
     const animationClass = variant === 'anime' ? styles['animate-pulse'] : '';
@@ -38,6 +39,7 @@ export const AngerMark: React.FC<AngerMarkProps> = ({
 
     return (
         <ManpuContainer
+            ref={ref}
             size={size}
             angle={angle}
             ariaLabel={ariaLabel}

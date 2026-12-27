@@ -1,4 +1,4 @@
-import { render, fireEvent, cleanup } from '@testing-library/react';
+import { render, fireEvent, cleanup, act } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { IrisWipe } from './IrisWipe';
 
@@ -95,5 +95,56 @@ describe('IrisWipe', () => {
     it('does not throw when onComplete is omitted', () => {
         const { container } = render(<IrisWipe isOpen>x</IrisWipe>);
         expect(() => fireEvent.transitionEnd(root(container), { propertyName: 'clip-path' })).not.toThrow();
+    });
+
+    it('supports custom JS easing functions via CSS linear() sampling', () => {
+        const { container } = render(
+            <IrisWipe isOpen easing={(t) => t * t}>
+                x
+            </IrisWipe>,
+        );
+        expect(root(container).style.getPropertyValue('--iris-easing')).toMatch(/^linear\(/);
+    });
+
+    it('pauses at holdAt for holdDuration before completing when isOpen toggles', () => {
+        vi.useFakeTimers();
+        try {
+            const onComplete = vi.fn();
+            const { container, rerender } = render(
+                <IrisWipe isOpen duration={800} holdAt={20} holdDuration={500} onComplete={onComplete}>
+                    x
+                </IrisWipe>,
+            );
+            expect(root(container).getAttribute('data-state')).toBe('open');
+
+            rerender(
+                <IrisWipe isOpen={false} duration={800} holdAt={20} holdDuration={500} onComplete={onComplete}>
+                    x
+                </IrisWipe>,
+            );
+
+            // Stage 1: moves to hold state with half duration
+            expect(root(container).getAttribute('data-state')).toBe('hold');
+            expect(root(container).style.getPropertyValue('--iris-hold-radius')).toBe('20%');
+            expect(root(container).style.getPropertyValue('--iris-duration')).toBe('400ms');
+
+            // Stage 1 transition completes -> enters hold pause
+            fireEvent.transitionEnd(root(container), { propertyName: 'clip-path' });
+            expect(root(container).getAttribute('data-holding')).toBe('true');
+            expect(onComplete).not.toHaveBeenCalled();
+
+            // Hold duration elapses -> resumes to closed
+            act(() => {
+                vi.advanceTimersByTime(500);
+            });
+            expect(root(container).getAttribute('data-state')).toBe('closed');
+            expect(root(container).getAttribute('data-holding')).toBeNull();
+
+            // Stage 2 transition completes -> calls onComplete once
+            fireEvent.transitionEnd(root(container), { propertyName: 'clip-path' });
+            expect(onComplete).toHaveBeenCalledTimes(1);
+        } finally {
+            vi.useRealTimers();
+        }
     });
 });

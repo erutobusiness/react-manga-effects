@@ -1,6 +1,10 @@
-import React, { CSSProperties, useRef } from 'react';
+import React, { CSSProperties, useEffect, useRef, useState } from 'react';
 import { IrisWipeProps } from '../../types';
+import { easingToCss } from '../../utils/easing';
+import { clamp, sanitizeNonNegative, sanitizePoint } from '../../utils/validation';
 import './IrisWipe.css';
+
+type HoldPhase = 'idle' | 'to-hold' | 'holding' | 'to-target';
 
 export const IrisWipe: React.FC<IrisWipeProps> = ({
     children,
@@ -8,55 +12,79 @@ export const IrisWipe: React.FC<IrisWipeProps> = ({
     center = { x: 50, y: 50 },
     duration = 1000,
     easing = 'easeInOut',
+    holdAt,
+    holdDuration = 500,
     onComplete,
     className = '',
     style,
 }) => {
     const containerRef = useRef<HTMLDivElement>(null);
 
-    // Convert easing function to string if possible, or fallback/custom logic
-    // Since CSS transition-timing-function requires a string (bezier/keyword),
-    // we primarily support string values. If a function is passed, we might need JS animation,
-    // but requirements said "handled entirely by CSS transitions".
-    // So we will assume 'easing' prop is primarily a string for CSS, 
-    // or mapped to a cubic-bezier if it's a known preset.
+    const safeCenter = sanitizePoint(center);
+    const safeDuration = sanitizeNonNegative(duration, 1000);
+    const safeHoldAt = holdAt !== undefined ? clamp(holdAt, 0, 100, 20) : undefined;
+    const safeHoldDuration = sanitizeNonNegative(holdDuration, 500);
+    const easingString = easingToCss(easing);
 
-    // Note: True JS-based easing functions (t => number) cannot be directly used in CSS.
-    // We will respect the string preset names. If a function is passed, we default to ease-in-out
-    // for CSS compliance unless we implement a JS-driven animation loop (which contradicts requirements).
+    const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+    const [phase, setPhase] = useState<HoldPhase>('idle');
 
-    let easingString = 'ease-in-out';
-    if (typeof easing === 'string') {
-        // Map generic names to CSS equivalents if needed, or pass through
-        switch (easing) {
-            case 'linear': easingString = 'linear'; break;
-            case 'easeIn': easingString = 'ease-in'; break;
-            case 'easeOut': easingString = 'ease-out'; break;
-            case 'easeInOut': easingString = 'ease-in-out'; break;
-            default: easingString = easing; // Allow custom cubic-bezier strings
+    if (isOpen !== prevIsOpen) {
+        setPrevIsOpen(isOpen);
+        if (safeHoldAt !== undefined) {
+            setPhase('to-hold');
+        } else if (phase !== 'idle') {
+            setPhase('idle');
         }
     }
 
+    useEffect(() => {
+        if (phase !== 'holding') return;
+        const timer = window.setTimeout(() => {
+            setPhase('to-target');
+        }, safeHoldDuration);
+        return () => window.clearTimeout(timer);
+    }, [phase, safeHoldDuration]);
+
     const handleTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
-        // Only trigger if correct property finished
-        if (e.propertyName === 'clip-path' && onComplete) {
-            onComplete();
+        if (e.propertyName !== 'clip-path') return;
+
+        if (phase === 'to-hold') {
+            setPhase('holding');
+            return;
         }
+
+        if (phase === 'to-target') {
+            setPhase('idle');
+            onComplete?.();
+            return;
+        }
+
+        onComplete?.();
     };
 
+    const isHoldingState = phase === 'to-hold' || phase === 'holding';
+    const dataState = isHoldingState ? 'hold' : isOpen ? 'open' : 'closed';
+    const effectiveDuration =
+        safeHoldAt !== undefined && phase !== 'idle'
+            ? Math.round(safeDuration / 2)
+            : safeDuration;
+
     const dynamicStyles: CSSProperties & Record<string, string | number> = {
-        '--iris-cx': `${center.x}%`,
-        '--iris-cy': `${center.y}%`,
-        '--iris-duration': `${duration}ms`,
+        '--iris-cx': `${safeCenter.x}%`,
+        '--iris-cy': `${safeCenter.y}%`,
+        '--iris-duration': `${effectiveDuration}ms`,
         '--iris-easing': easingString,
+        ...(safeHoldAt !== undefined ? { '--iris-hold-radius': `${safeHoldAt}%` } : {}),
         ...style,
     };
 
     return (
         <div
             ref={containerRef}
-            className={`iris-wipe ${className}`}
-            data-state={isOpen ? 'open' : 'closed'}
+            className={className ? `iris-wipe ${className}` : 'iris-wipe'}
+            data-state={dataState}
+            data-holding={phase === 'holding' ? 'true' : undefined}
             style={dynamicStyles}
             onTransitionEnd={handleTransitionEnd}
         >

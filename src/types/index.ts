@@ -32,10 +32,20 @@ export interface IrisWipeProps {
     isOpen: boolean;
     /** Center point of the iris (0-100 percentage). Default: { x: 50, y: 50 } */
     center?: Point;
-    /** Animation duration in milliseconds. Default: 500 */
+    /** Animation duration in milliseconds. Default: 1000 */
     duration?: number;
     /** Easing function or preset name for the animation. Default: 'easeInOut' */
-    easing?: EasingPreset | EasingFunction;
+    easing?: EasingPreset | EasingFunction | (string & {});
+    /**
+     * Optional radius percentage (0-100) where the wipe pauses briefly for a
+     * classic anime "tame" (dramatic pause) effect before completing.
+     */
+    holdAt?: number;
+    /**
+     * Duration in milliseconds to hold at `holdAt` before continuing.
+     * Only used when `holdAt` is specified. Default: 500
+     */
+    holdDuration?: number;
     /** Callback fired when animation completes */
     onComplete?: () => void;
     /** Additional CSS class for the container */

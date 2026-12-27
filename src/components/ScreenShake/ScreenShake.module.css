@@ -1,0 +1,51 @@
+.container {
+    display: block;
+    will-change: transform;
+}
+
+.shake-random {
+    animation: shake-random var(--shake-cycle, 140ms) steps(1, end) infinite;
+}
+
+.shake-horizontal {
+    animation: shake-horizontal var(--shake-cycle, 110ms) linear infinite;
+}
+
+.shake-vertical {
+    animation: shake-vertical var(--shake-cycle, 110ms) linear infinite;
+}
+
+@keyframes shake-random {
+    0%   { transform: translate3d(calc(var(--shake-amp, 8px) * 1), calc(var(--shake-amp, 8px) * -0.6), 0) rotate(calc(var(--shake-rot, 1deg) * 1)); }
+    15%  { transform: translate3d(calc(var(--shake-amp, 8px) * -0.9), calc(var(--shake-amp, 8px) * 0.8), 0) rotate(calc(var(--shake-rot, 1deg) * -1)); }
+    30%  { transform: translate3d(calc(var(--shake-amp, 8px) * 0.7), calc(var(--shake-amp, 8px) * 0.9), 0) rotate(calc(var(--shake-rot, 1deg) * 0.7)); }
+    45%  { transform: translate3d(calc(var(--shake-amp, 8px) * -1), calc(var(--shake-amp, 8px) * -0.5), 0) rotate(calc(var(--shake-rot, 1deg) * -0.8)); }
+    60%  { transform: translate3d(calc(var(--shake-amp, 8px) * 0.8), calc(var(--shake-amp, 8px) * -0.9), 0) rotate(calc(var(--shake-rot, 1deg) * 0.5)); }
+    75%  { transform: translate3d(calc(var(--shake-amp, 8px) * -0.6), calc(var(--shake-amp, 8px) * 0.6), 0) rotate(calc(var(--shake-rot, 1deg) * -0.5)); }
+    90%  { transform: translate3d(calc(var(--shake-amp, 8px) * 0.4), calc(var(--shake-amp, 8px) * -0.3), 0) rotate(calc(var(--shake-rot, 1deg) * 0.3)); }
+    100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes shake-horizontal {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    20%      { transform: translate3d(calc(var(--shake-amp, 8px) * -1), 0, 0); }
+    40%      { transform: translate3d(var(--shake-amp, 8px), 0, 0); }
+    60%      { transform: translate3d(calc(var(--shake-amp, 8px) * -0.7), 0, 0); }
+    80%      { transform: translate3d(calc(var(--shake-amp, 8px) * 0.7), 0, 0); }
+}
+
+@keyframes shake-vertical {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    20%      { transform: translate3d(0, calc(var(--shake-amp, 8px) * -1), 0); }
+    40%      { transform: translate3d(0, var(--shake-amp, 8px), 0); }
+    60%      { transform: translate3d(0, calc(var(--shake-amp, 8px) * -0.7), 0); }
+    80%      { transform: translate3d(0, calc(var(--shake-amp, 8px) * 0.7), 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shake-random,
+    .shake-horizontal,
+    .shake-vertical {
+        animation: none !important;
+    }
+}

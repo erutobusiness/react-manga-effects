@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { linear, easeIn, easeOut, easeInOut, getEasing } from './easing';
+import { linear, easeIn, easeOut, easeInOut, getEasing, easingToCss } from './easing';
 
 describe('easing utilities', () => {
     it('evaluates boundary values accurately', () => {
@@ -27,5 +27,17 @@ describe('easing utilities', () => {
 
         const custom = (t: number) => t * t * t;
         expect(getEasing(custom)).toBe(custom);
+    });
+
+    it('converts presets, raw CSS timing functions, and JS functions to CSS values', () => {
+        expect(easingToCss('linear')).toBe('linear');
+        expect(easingToCss('easeIn')).toBe('ease-in');
+        expect(easingToCss('easeOut')).toBe('ease-out');
+        expect(easingToCss('easeInOut')).toBe('ease-in-out');
+        expect(easingToCss('cubic-bezier(0.2, 0.8, 0.2, 1)')).toBe('cubic-bezier(0.2, 0.8, 0.2, 1)');
+        expect(easingToCss(undefined)).toBe('ease-in-out');
+
+        const sampled = easingToCss((t) => t * t, 4);
+        expect(sampled).toBe('linear(0, 0.0625, 0.25, 0.5625, 1)');
     });
 });

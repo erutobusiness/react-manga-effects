@@ -7,6 +7,12 @@ const meta = {
     component: SpeedLines,
     parameters: {
         layout: 'fullscreen',
+        docs: {
+            description: {
+                component:
+                    'Canvas-based radial manga focus/speed lines (集中線). Supports static emphasis or chaotic multi-frame animation with customizable center, inner clear zone, and line lengths.',
+            },
+        },
     },
     tags: ['autodocs'],
     argTypes: {

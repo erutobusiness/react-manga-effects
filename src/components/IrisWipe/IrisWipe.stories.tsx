@@ -31,6 +31,16 @@ const meta = {
             description: 'Center point {x, y} in %',
             table: { category: 'Positioning', defaultValue: { summary: '{ x: 50, y: 50 }' } },
         },
+        holdAt: {
+            control: { type: 'range', min: 0, max: 100, step: 5 },
+            description: 'Optional radius % where the iris pauses briefly ("tame" effect)',
+            table: { category: 'Dramatic Pause', defaultValue: { summary: 'undefined' } },
+        },
+        holdDuration: {
+            control: { type: 'range', min: 0, max: 2000, step: 100 },
+            description: 'Pause duration in ms when holdAt is set',
+            table: { category: 'Dramatic Pause', defaultValue: { summary: '500' } },
+        },
         onComplete: { action: 'transition completed' },
     },
 } satisfies Meta<typeof IrisWipe>;
@@ -231,4 +241,18 @@ export const DramaticEntry: Story = {
         center: { x: 50, y: 80 },
     },
     render: (args) => <InteractiveWrapper args={args} bg="#220000" text="BOSS BATTLE" />
+};
+
+export const AnimeTamePause: Story = {
+    name: 'UseCase: Anime Tame Pause (holdAt)',
+    args: {
+        isOpen: true,
+        children: null,
+        duration: 1200,
+        holdAt: 18,
+        holdDuration: 700,
+        easing: 'easeInOut',
+        center: { x: 50, y: 50 },
+    },
+    render: (args) => <InteractiveWrapper args={args} bg="#0b0b10" text="TO BE CONTINUED..." />
 };

@@ -28,7 +28,15 @@ afterEach(cleanup);
 
 describe('published exports', () => {
     it('exports every documented component', () => {
-        for (const name of [...MARKS, 'SpeedLines', 'IrisWipe']) {
+        for (const name of [
+            ...MARKS,
+            'SpeedLines',
+            'ConcentrationLines',
+            'LinearSpeedLines',
+            'IrisWipe',
+            'ScreenShake',
+            'Onomatopoeia',
+        ]) {
             expect(api, `${name} is missing from the package entry point`).toHaveProperty(name);
         }
     });

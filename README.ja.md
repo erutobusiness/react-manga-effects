@@ -6,6 +6,13 @@
 - **English README**: [README.md](README.md)
 - **AI エージェント向け仕様書**: [llms.txt](https://erutobusiness.github.io/react-manga-effects/llms.txt) / [llms-full.txt](https://erutobusiness.github.io/react-manga-effects/llms-full.txt)
 
+## コマ割りレイアウト用コンパニオンライブラリ
+
+- **`react-manga-effects`**（本パッケージ）: 吹き出し・集中線・ベタフラッシュ・インパクトフレーム・トーンフィルタ・漫符・オノマトペ・トランジションなどの演出・装飾エフェクトに特化しています（同梱の `PanelLayout` / `MangaPanel` は簡易デモ用の軽量枠です）。
+- **[`react-manga-layouts`](https://github.com/erutobusiness/react-manga-layouts)**（[npm](https://www.npmjs.com/package/react-manga-layouts) / [Storybook](https://erutobusiness.github.io/react-manga-layouts/)）: 日本の商業漫画向けコマ割り、等幅の斜めガター、右→左の読み順とスマホ縦積み、統合見開き、半クリップはみ出し、紙質、統合リーダー、縦読み Webtoon を担う独立したゼロ依存レイアウトエンジンです。
+
+両パッケージはランタイム依存ゼロで独立しており、通常の JSX と共通の `--manga-*` CSS 変数でそのまま組み合わせて使えます。
+
 ## 特徴
 
 - **外部依存ゼロ・軽量**: React 17 / 18 / 19 対応、ESM / CJS 両対応、Tree-shaking 対応。

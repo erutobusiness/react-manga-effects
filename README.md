@@ -12,6 +12,13 @@
 
 ![react-manga-effects Interactive Showcase](https://raw.githubusercontent.com/erutobusiness/react-manga-effects/main/demo.png)
 
+## Companion Layout Library
+
+- **`react-manga-effects`** (this package): decorative visual effects — speech bubbles, speed lines, beta flash, impact frames, tone filters, manpu, onomatopoeia, and transitions. (Built-in `PanelLayout` / `MangaPanel` remain as lightweight helpers for quick demos.)
+- **[`react-manga-layouts`](https://github.com/erutobusiness/react-manga-layouts)** ([npm](https://www.npmjs.com/package/react-manga-layouts) / [Storybook](https://erutobusiness.github.io/react-manga-layouts/)): dedicated zero-dependency layout engine for commercial Japanese manga panel geometry, slanted equal-width gutters, RTL reading order, unified spreads, half-clipped breakouts, paper textures, integrated reader, and vertical-scroll Webtoons.
+
+Both packages have zero runtime dependencies on each other and compose cleanly via JSX and shared `--manga-*` CSS variables.
+
 ## Highlights
 
 - **Zero runtime dependencies** — React 17 / 18 / 19 peer dependency only; **37 components + 3 hooks**, tree-shakeable ESM & CJS
